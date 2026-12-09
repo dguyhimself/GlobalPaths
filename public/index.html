@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>GlobalPath Mobility | International Work Visas &amp; Women's Relocation Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1324'/%3E%3Cstop offset='100%25' stop-color='%23172554'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23g)'/%3E%3Cpath d='M20.2 12.1 A9.5 9.5 0 1 0 28 21.5 L21.5 21.5' fill='none' stroke='%23ffffff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21 18 L30 9 M24.2 9 L30 9 L30 14.8' fill='none' stroke='%2338bdf8' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --navy: #0b1324;
+      --navy-2: #16223b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-light: #eff6ff;
+      --women-accent: #7e22ce;
+      --women-light: #faf5ff;
+      --success: #059669;
+      --success-light: #ecfdf5;
+      --warning: #b45309;
+      --warning-light: #fffbeb;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --radius: 16px;
+      --shadow-sm: 0 1px 3px rgba(11, 19, 36, 0.06);
+      --shadow-md: 0 12px 32px rgba(11, 19, 36, 0.08);
+      --shadow-lg: 0 22px 50px rgba(11, 19, 36, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .icon { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .icon-sm { width: 15px; height: 15px; }
+    .icon-lg { width: 22px; height: 22px; }
+    .icon-xl { width: 28px; height: 28px; }
+
+    /* Top Utility Bar */
+    .top-utility {
+      background: var(--navy);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      padding: 8px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .top-utility-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .utility-items { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .utility-item { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .nav-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--navy); }
+
+.brand-mark {
+      width: 42px; height: 42px; border-radius: 11px;
+      display: grid; place-items: center;
+      box-shadow: 0 4px 14px rgba(11, 19, 36, 0.18);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-text strong { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: var(--navy); }
+    .brand-text strong em { font-style: normal; color: var(--primary); font-weight: 700; }
+    .brand-text span { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; letter-spacing: 0.01em; margin-top: 1px; }
+
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-link {
+      font-size: 0.88rem; font-weight: 600; color: var(--muted); cursor: pointer;
+      transition: color 0.2s; background: none; border: none; font-family: inherit;
+    }
+    .nav-link:hover { color: var(--navy); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .mobile-menu-btn {
+      display: none; background: white; border: 1px solid var(--border);
+      border-radius: 10px; width: 42px; height: 42px; place-items: center;
+      cursor: pointer; color: var(--navy);
+    }
+
+    .mobile-drawer {
+      display: none; background: white; border-bottom: 1px solid var(--border);
+      padding: 16px 20px 20px; flex-direction: column; gap: 10px;
+    }
+    .mobile-drawer.open { display: flex; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-family: inherit;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      border: 1px solid transparent; transition: all 0.2s ease; min-height: 44px;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 14px rgba(29, 78, 216, 0.24); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-success { background: var(--success); color: white; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.24); }
+    .btn-success:hover:not(:disabled) { background: #047857; transform: translateY(-1px); }
+    .btn-outline { background: white; color: var(--navy); border-color: #cbd5e1; }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: #94a3b8; }
+    .btn-lg { padding: 14px 26px; font-size: 0.98rem; border-radius: 12px; min-height: 50px; }
+
+    /* Stepper Bar (6 Steps) */
+    .stepper-wrapper {
+      background: white; border-bottom: 1px solid var(--border);
+      padding: 14px 24px; display: none;
+    }
+    .stepper-wrapper.visible { display: block; }
+
+    .stepper {
+      max-width: 1060px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+    }
+
+    .step-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: var(--muted); font-weight: 600;
+      padding: 6px 8px; border-radius: 10px;
+    }
+
+    .step-num {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: grid; place-items: center; background: #f1f5f9;
+      color: var(--muted); font-weight: 700; flex-shrink: 0; font-size: 0.78rem;
+    }
+
+    .step-item.active { color: var(--primary); background: var(--primary-light); }
+    .step-item.active .step-num { background: var(--primary); color: white; }
+    .step-item.done { color: var(--success); }
+    .step-item.done .step-num { background: var(--success-light); color: var(--success); }
+
+    .mobile-progress-bar { display: none; margin-top: 10px; }
+    .progress-track { height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary); transition: width 0.3s ease; }
+
+    /* Main */
+    main { flex: 1; max-width: 1220px; width: 100%; margin: 0 auto; padding: 28px 24px 72px; }
+    .view { display: none; animation: fadeIn 0.28s ease; }
+    .view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; border-radius: 22px; overflow: hidden;
+      background: var(--navy); color: white; margin-bottom: 30px;
+      box-shadow: var(--shadow-lg); min-height: 450px;
+      display: grid; grid-template-columns: 1.25fr 0.85fr; align-items: stretch;
+    }
+
+    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; z-index: 0; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(11, 19, 36, 0.96) 0%, rgba(15, 34, 74, 0.88) 55%, rgba(67, 20, 114, 0.78) 100%);
+      z-index: 1;
+    }
+    .hero-left, .hero-right { position: relative; z-index: 2; padding: 46px 40px; }
+
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      margin-bottom: 18px; color: #e2e8f0;
+    }
+
+    .hero h1 { font-size: clamp(1.85rem, 3.3vw, 2.75rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 16px; }
+    .hero p { color: #cbd5e1; font-size: 1rem; margin-bottom: 28px; max-width: 560px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .hero-right {
+      display: flex; flex-direction: column; justify-content: center;
+      background: rgba(11, 19, 36, 0.45);
+      border-left: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(8px);
+    }
+
+    .hero-metric {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hero-metric:last-child { border-bottom: none; padding-bottom: 0; }
+    .hero-metric-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12); display: grid; place-items: center;
+      color: #93c5fd; flex-shrink: 0;
+    }
+    .hero-metric strong { display: block; font-size: 0.98rem; color: white; margin-bottom: 2px; }
+    .hero-metric span { font-size: 0.83rem; color: #cbd5e1; line-height: 1.45; }
+
+    /* Updates Strip */
+    .updates-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px; }
+    .update-card {
+      background: white; border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 6px;
+    }
+    .update-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary);
+    }
+    .update-card strong { font-size: 0.94rem; color: var(--navy); }
+    .update-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+
+    /* Section Header */
+    .section-header {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 22px;
+    }
+    .section-header h2 { font-size: 1.55rem; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+    .section-header p { color: var(--muted); font-size: 0.92rem; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: white; color: var(--muted); font-family: inherit;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; min-height: 40px;
+    }
+    .filter-btn.active { background: var(--navy); color: white; border-color: var(--navy); }
+
+    /* Visa Cards */
+    .visa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 24px; margin-bottom: 44px; }
+    .visa-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .visa-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .visa-card-media { position: relative; height: 185px; background: linear-gradient(135deg, #0f172a, #1e3a8a); overflow: hidden; }
+    .visa-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .visa-card:hover .visa-card-media img { transform: scale(1.04); }
+    .visa-media-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11, 19, 36, 0.82) 0%, rgba(11, 19, 36, 0.15) 60%);
+      padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .media-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge-women { background: var(--women-light); color: var(--women-accent); }
+    .badge-work { background: var(--primary-light); color: var(--primary); }
+    .badge-vocational { background: var(--teal-light); color: var(--teal); }
+    .badge-success { background: var(--success-light); color: var(--success); }
+    .badge-glass { background: rgba(11, 19, 36, 0.72); color: white; backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.18); }
+
+    .media-country { color: white; font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; }
+    .visa-card-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .visa-card-body h3 { font-size: 1.12rem; color: var(--navy); margin-bottom: 8px; line-height: 1.35; font-weight: 700; }
+    .visa-card-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+
+    .visa-meta-grid {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1fr;
+      gap: 8px; font-size: 0.78rem;
+    }
+    .visa-meta-item span { display: block; color: var(--muted); font-weight: 600; }
+    .visa-meta-item strong { color: var(--navy); font-weight: 700; }
+
+    .highlights-list { list-style: none; margin-bottom: 18px; flex: 1; }
+    .highlights-list li { font-size: 0.83rem; color: var(--text); display: flex; align-items: flex-start; gap: 8px; margin-bottom: 7px; }
+    .highlights-list li svg { color: var(--success); margin-top: 2px; }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+    /* Women Spotlight */
+    .spotlight-section {
+      background: white; border: 1px solid var(--border); border-radius: 22px;
+      overflow: hidden; display: grid; grid-template-columns: 1fr 1.15fr;
+      margin-bottom: 44px; box-shadow: var(--shadow-md);
+    }
+    .spotlight-image { position: relative; min-height: 320px; background: #4c1d95; }
+    .spotlight-image img { width: 100%; height: 100%; object-fit: cover; }
+    .spotlight-content { padding: 36px; display: flex; flex-direction: column; justify-content: center; }
+    .spotlight-content h2 { font-size: 1.5rem; color: var(--navy); margin: 10px 0 12px; font-weight: 800; }
+    .spotlight-content p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+    .spotlight-features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+    .spotlight-feat {
+      background: var(--women-light); border: 1px solid #e9d5ff; border-radius: 10px;
+      padding: 12px; font-size: 0.82rem; color: #581c87; font-weight: 600;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; margin-bottom: 36px; }
+    .faq-item { background: white; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .faq-trigger {
+      width: 100%; text-align: left; padding: 18px 20px; background: none; border: none;
+      font-family: inherit; font-size: 0.96rem; font-weight: 700; color: var(--navy);
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; cursor: pointer;
+    }
+    .faq-body { padding: 0 20px 18px; font-size: 0.89rem; color: var(--muted); display: none; }
+    .faq-item.open .faq-body { display: block; }
+
+    /* Wizard Panels & Forms */
+    .panel {
+      background: white; border: 1px solid var(--border); border-radius: 20px;
+      padding: 36px; max-width: 920px; margin: 0 auto; box-shadow: var(--shadow-md);
+    }
+    .panel-header { margin-bottom: 26px; border-bottom: 1px solid var(--border); padding-bottom: 18px; }
+    .panel-header h2 { font-size: 1.55rem; color: var(--navy); margin-bottom: 6px; font-weight: 800; }
+    .panel-header p { color: var(--muted); font-size: 0.94rem; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.86rem; font-weight: 700; color: var(--navy); }
+    .required-star { color: #dc2626; }
+
+    input[type="text"], input[type="email"], input[type="number"], input[type="tel"], select, textarea {
+      width: 100%; padding: 12px 14px; min-height: 48px; border-radius: 10px;
+      border: 1px solid #cbd5e1; font-family: inherit; font-size: 0.94rem;
+      color: var(--navy); background: #fff; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .checkbox-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .lang-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px;
+      border-radius: 10px; border: 1px solid #cbd5e1; font-size: 0.88rem;
+      font-weight: 600; cursor: pointer; background: #f8fafc; user-select: none; min-height: 44px;
+    }
+    .lang-pill input { accent-color: var(--primary); width: 16px; height: 16px; }
+
+    .form-actions {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border);
+      gap: 12px; flex-wrap: wrap;
+    }
+
+    /* Matches */
+    .match-banner {
+      background: white; border: 1px solid var(--border); border-left: 5px solid var(--primary);
+      border-radius: 16px; padding: 20px 24px; margin-bottom: 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .match-card {
+      background: white; border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; margin-bottom: 20px; display: grid; grid-template-columns: 220px 1fr 195px;
+      box-shadow: var(--shadow-sm);
+    }
+    .match-card.top-pick { border: 2px solid var(--primary); box-shadow: 0 10px 28px rgba(29, 78, 216, 0.12); }
+    .match-thumb { position: relative; background: var(--navy); min-height: 190px; }
+    .match-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .match-body { padding: 22px 24px; }
+    .match-score-panel {
+      padding: 22px; background: #f8fafc; border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 8px;
+    }
+    .score-ring {
+      width: 82px; height: 82px; border-radius: 50%;
+      background: conic-gradient(var(--success) var(--pct), #e2e8f0 0);
+      display: grid; place-items: center;
+    }
+    .score-ring-inner {
+      width: 64px; height: 64px; border-radius: 50%; background: white;
+      display: grid; place-items: center; font-size: 1.15rem; font-weight: 800; color: var(--navy);
+    }
+    .reason-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .reason-tag {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem;
+      background: var(--success-light); color: var(--success); padding: 5px 10px; border-radius: 8px; font-weight: 600;
+    }
+    .afghan-callout {
+      margin-top: 12px; background: var(--women-light); border: 1px solid #e9d5ff;
+      color: #581c87; padding: 10px 12px; border-radius: 10px; font-size: 0.8rem;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+
+    /* Document Upload */
+    .doc-upload-card {
+      border: 1.5px dashed #cbd5e1; border-radius: 14px; padding: 20px; margin-bottom: 16px;
+      background: #f8fafc; display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 16px; transition: border-color 0.2s, background 0.2s;
+    }
+    .doc-upload-card.uploaded { border-style: solid; border-color: var(--success); background: var(--success-light); }
+    .doc-info h4 { font-size: 0.98rem; color: var(--navy); margin-bottom: 3px; }
+    .doc-info p { font-size: 0.83rem; color: var(--muted); }
+    .file-status { font-size: 0.83rem; font-weight: 700; color: var(--success); margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+    .upload-btn-label {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; min-height: 44px;
+      background: white; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-size: 0.86rem; font-weight: 600; cursor: pointer; color: var(--navy);
+    }
+    .upload-btn-label:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ===================================================================== */
+    /* STEP 5: VISA CARD PAYMENT CHECKOUT STYLES                             */
+    /* ===================================================================== */
+    .checkout-layout {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .checkout-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .sandbox-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #1e3a8a;
+    }
+
+    .card-brands-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-brand-chip {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: #f8fafc;
+      transition: all 0.2s;
+    }
+
+    .card-brand-chip.active-visa {
+      background: #1a1f71;
+      color: white;
+      border-color: #1a1f71;
+    }
+
+    .card-brand-chip.active-mc {
+      background: #eb001b;
+      color: white;
+      border-color: #eb001b;
+    }
+
+    .card-brand-chip.active-amex {
+      background: #006fcf;
+      color: white;
+      border-color: #006fcf;
+    }
+
+    .card-input-wrap {
+      position: relative;
+    }
+
+    .card-input-wrap input {
+      padding-right: 92px;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .card-brand-tag {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .invoice-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .invoice-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      margin-top: 6px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .promo-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+.promo-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .post-pay-roadmap {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .post-pay-roadmap h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .roadmap-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 11px;
+      font-size: 0.81rem;
+      line-height: 1.45;
+    }
+
+    .roadmap-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .roadmap-step strong {
+      display: block;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .roadmap-step span {
+      color: var(--muted);
+    }
+
+    .email-dispatch-notice {
+      background: var(--success-light);
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 0.81rem;
+      color: #065f46;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.45;
+    }
+
+    .compliance-disclosure {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-top: 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .ausbildung-box {
+      background: var(--teal-light);
+      border: 1px solid #99f6e4;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 16px;
+      margin-bottom: 20px;
+    }
+
+    .ausbildung-box h3 {
+      font-size: 1rem;
+      color: #115e59;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .portal-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .portal-link-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: white;
+      border: 1px solid #99f6e4;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #0f766e;
+      text-decoration: none;
+    }
+
+    .portal-link-pill:hover {
+      background: #f0fdfa;
+      border-color: #0f766e;
+    }
+    /* Social Proof Metrics, Partner Bar & Verified Outcomes */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .metric-tile {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-tile strong {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .metric-tile span {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .metric-tile small {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .trust-partners-bar {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 20px;
+      margin-bottom: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trust-partner-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 14px;
+    }
+
+    .review-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: var(--primary-light);
+      flex-shrink: 0;
+    }
+
+    .review-author strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.96rem;
+    }
+
+    .review-author span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .review-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: #d97706;
+    }
+
+    .review-quote {
+      font-size: 0.89rem;
+      color: var(--text);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .review-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .rating-summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--navy);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .checkout-trust-mini {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    /* Confirmation & Receipt */
+    .review-hero { text-align: center; padding: 12px 0 28px; border-bottom: 1px solid var(--border); margin-bottom: 26px; }
+    .check-circle {
+      width: 68px; height: 68px; border-radius: 50%; background: var(--success-light);
+      color: var(--success); display: grid; place-items: center; margin: 0 auto 14px;
+    }
+    .tracking-box {
+      display: inline-flex; align-items: center; gap: 12px; background: var(--navy);
+      color: white; padding: 11px 20px; border-radius: 12px; font-weight: 700;
+      letter-spacing: 0.04em; margin-top: 14px;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.14); color: white; border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 7px; padding: 5px 10px; font-size: 0.76rem; font-family: inherit;
+      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .status-pill-review {
+      display: inline-flex; align-items: center; gap: 7px; background: var(--warning-light);
+      color: var(--warning); padding: 6px 14px; border-radius: 999px; font-weight: 700;
+      font-size: 0.83rem; border: 1px solid #fde68a;
+    }
+
+    .receipt-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .receipt-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+
+    .receipt-grid span { display: block; color: var(--muted); font-size: 0.76rem; font-weight: 600; }
+    .receipt-grid strong { color: var(--navy); }
+
+    .dossier-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 24px; font-size: 0.85rem;
+    }
+    .dossier-grid span { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+    .dossier-grid strong { color: var(--navy); }
+
+    .timeline { margin: 18px 0 24px; border-left: 2px solid var(--border); padding-left: 22px; margin-left: 10px; }
+    .timeline-item { position: relative; margin-bottom: 20px; }
+    .timeline-item::before {
+      content: ""; width: 12px; height: 12px; border-radius: 50%; background: #cbd5e1;
+      position: absolute; left: -29px; top: 5px;
+    }
+    .timeline-item.completed::before { background: var(--success); }
+    .timeline-item.active::before { background: var(--warning); box-shadow: 0 0 0 4px rgba(180, 83, 9, 0.2); }
+
+    .doc-summary-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 12px 16px; background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 10px; font-size: 0.88rem;
+    }
+
+    /* Modals & Spinner */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(11, 19, 36, 0.65); backdrop-filter: blur(4px);
+      display: none; place-items: center; z-index: 100; padding: 18px; overflow-y: auto;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box { background: white; border-radius: 20px; max-width: 760px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
+    .modal-hero-img { position: relative; height: 210px; background: var(--navy); }
+    .modal-hero-img img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-close-float {
+      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(11, 19, 36, 0.78); color: white; border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .modal-body { padding: 26px 28px 30px; }
+    .detail-specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0; }
+    .detail-spec-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 0.84rem; }
+    .detail-spec-box span { display: block; color: var(--muted); font-weight: 600; font-size: 0.76rem; margin-bottom: 2px; }
+    .detail-spec-box strong { color: var(--navy); }
+
+    .loading-overlay {
+      position: fixed; inset: 0; background: rgba(11, 19, 36, 0.72); backdrop-filter: blur(6px);
+      display: none; place-items: center; z-index: 200; padding: 20px;
+    }
+    .loading-overlay.open { display: grid; }
+    .loading-card { background: white; border-radius: 18px; padding: 32px 36px; text-align: center; max-width: 380px; width: 100%; box-shadow: var(--shadow-lg); }
+    .spinner {
+      width: 48px; height: 48px; border: 4px solid #e2e8f0; border-top-color: var(--primary);
+      border-radius: 50%; animation: spin 0.85s linear infinite; margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--navy); color: white;
+      padding: 12px 18px; border-radius: 12px; font-size: 0.86rem; font-weight: 600;
+      display: none; align-items: center; gap: 10px; z-index: 250; box-shadow: var(--shadow-lg);
+    }
+    .toast.show { display: flex; animation: fadeIn 0.2s ease; }
+
+    .alert-error {
+      background: var(--danger-light); color: var(--danger); border: 1px solid #fecaca;
+      padding: 13px 16px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 18px; display: none;
+    }
+
+    footer { background: var(--navy); color: #94a3b8; padding: 36px 24px; font-size: 0.84rem; }
+    .footer-inner { max-width: 1220px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+
+    @media print {
+      header, .top-utility, .stepper-wrapper, .form-actions, footer { display: none !important; }
+      body { background: white; }
+      .panel { box-shadow: none; border: none; padding: 0; }
+    }
+
+    @media (max-width: 960px) {
+      .hero, .updates-strip, .spotlight-section, .checkout-layout, .reviews-grid { grid-template-columns: 1fr; }
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+      .hero-right { border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+      .match-card { grid-template-columns: 1fr; }
+      .match-thumb { height: 170px; }
+      .match-score-panel { border-left: none; border-top: 1px solid var(--border); flex-direction: row; justify-content: space-between; }
+      .receipt-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .top-utility, .nav-links, .nav-actions { display: none; }
+      .mobile-menu-btn { display: grid; }
+      main { padding: 18px 14px 56px; }
+      .hero-left, .hero-right { padding: 26px 20px; }
+      .visa-grid { grid-template-columns: 1fr; }
+      .panel, .checkout-card { padding: 22px 18px; border-radius: 16px; }
+      .form-grid, .detail-specs, .dossier-grid, .spotlight-features, .receipt-grid, .metrics-strip { grid-template-columns: 1fr; }
+      .stepper { display: flex; justify-content: space-between; }
+      .step-item span { display: none; }
+      .step-item.active span { display: inline; font-size: 0.76rem; }
+      .mobile-progress-bar { display: block; }
+      .form-actions { flex-direction: column-reverse; align-items: stretch; }
+      .form-actions .btn { width: 100%; }
+      .card-actions { grid-template-columns: 1fr; }
+      .toast { left: 16px; right: 16px; bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-utility">
+    <div class="top-utility-inner">
+      <div class="utility-items">
+        <span class="utility-item">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          PCI-Aware Encrypted Intake &amp; Visa Card Checkout
+        </span>
+        <span class="utility-item">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          2026 Regulatory Thresholds Synchronized
+        </span>
+      </div>
+      <div class="utility-item">Visa / Mastercard / Fee Waivers Supported</div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+<div class="brand" onclick="goToStep(1)">
+        <div class="brand-mark">
+          <svg width="42" height="42" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="gpLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0b1324" />
+                <stop offset="100%" stop-color="#172554" />
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="10" fill="url(#gpLogoGrad)" />
+            <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9.25" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+            <path d="M20.2 12.1 A9.5 9.5 0 1 0 28 21.5 L21.5 21.5" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M21 18 L30 9 M24.2 9 L30 9 L30 14.8" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>GlobalPath <em>Mobility</em></strong>
+          <span>Work Visas &amp; Relocation Advisory</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-link" onclick="scrollToSection('visaCatalogSection')">Visa Programs</button>
+        <button class="nav-link" onclick="scrollToSection('womenCorridorSection')">Women's Corridors</button>
+        <button class="nav-link" onclick="scrollToSection('faqSection')">FAQ</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="openTrackModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Track Dossier
+        </button>
+        <button class="btn btn-primary" onclick="goToStep(2)">
+          Start Assessment
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+
+      <button class="mobile-menu-btn" onclick="toggleMobileDrawer()" aria-label="Menu">
+        <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <button class="btn btn-outline" onclick="toggleMobileDrawer(); scrollToSection('visaCatalogSection')">Browse Visa Programs</button>
+      <button class="btn btn-outline" onclick="toggleMobileDrawer(); openTrackModal()">Track Existing Application</button>
+      <button class="btn btn-primary" onclick="toggleMobileDrawer(); goToStep(2)">Start Eligibility Assessment</button>
+    </div>
+  </header>
+
+  <!-- 6-Step Progress Bar -->
+  <div class="stepper-wrapper" id="stepperWrapper">
+    <div style="max-width: 1060px; margin: 0 auto;">
+      <div class="stepper">
+        <div class="step-item" id="stepNav1"><div class="step-num">1</div><span>Programs</span></div>
+        <div class="step-item" id="stepNav2"><div class="step-num">2</div><span>Profile</span></div>
+        <div class="step-item" id="stepNav3"><div class="step-num">3</div><span>Matches</span></div>
+        <div class="step-item" id="stepNav4"><div class="step-num">4</div><span>Documents</span></div>
+        <div class="step-item" id="stepNav5"><div class="step-num">5</div><span>Payment</span></div>
+        <div class="step-item" id="stepNav6"><div class="step-num">6</div><span>Review</span></div>
+      </div>
+      <div class="mobile-progress-bar">
+        <div class="progress-track"><div class="progress-fill" id="mobileProgressFill" style="width: 16%;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ================================================================ -->
+    <!-- STEP 1: WELCOME PAGE                                             -->
+    <!-- ================================================================ -->
+    <section id="view-1" class="view active">
+      <div class="hero">
+        <img
+          class="hero-bg"
+          src="https://images.unsplash.com/photo-1503365194569-df4e1d04cec1?auto=format&fit=crop&w=1400&q=80"
+          alt="International airport departure hall"
+        />
+        <div class="hero-overlay"></div>
+
+        <div class="hero-left">
+          <div class="hero-pill">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            2026 Automated Visa &amp; Relocation Engine
+          </div>
+          <h1>Global Work Visas &amp; Safe Relocation Pathways</h1>
+          <p>
+            Evaluate your eligibility across EU Blue Card, UK Skilled &amp; Healthcare, UAE Green Visa, and dedicated Women's Relocation Corridors for applicants from Afghanistan and priority regions.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="goToStep(2)">
+              Next: Start Eligibility Assessment
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <button class="btn btn-outline btn-lg" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.28);" onclick="scrollToSection('visaCatalogSection')">
+              Explore Programs
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-metric">
+            <div class="hero-metric-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <div>
+              <strong>Verified Work Visa Benchmarks</strong>
+              <span>Evaluates against 2026 salary thresholds (EU €50,700 / €45,934, UK £25k–£41.7k, UAE AED 15k).</span>
+            </div>
+          </div>
+          <div class="hero-metric">
+            <div class="hero-metric-icon" style="color: #d8b4fe;">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <strong>Priority Women &amp; Afghan Corridors</strong>
+              <span>STEM, EMPP-style skilled sponsorship, and scholarship routes accepting Tazkira/ID pre-screening.</span>
+            </div>
+          </div>
+          <div class="hero-metric">
+            <div class="hero-metric-icon" style="color: #6ee7b7;">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </div>
+            <div>
+              <strong>Integrated Card Checkout &amp; Waivers</strong>
+              <span>Transparent filing fees with instant Visa/Mastercard authorization or humanitarian waivers.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Impact Metrics & Partner Affiliations -->
+      <div class="metrics-strip" id="metricsStrip"></div>
+      <div class="trust-partners-bar" id="trustPartnersBar"></div>
+
+      <div class="updates-strip" id="updatesStrip"></div>
+
+      <div id="visaCatalogSection">
+        <div class="section-header">
+          <div>
+            <h2>Available Visa &amp; Mobility Programs</h2>
+            <p>Inspect real salary thresholds, agency fees, and timelines—or click Next to let our engine match your profile.</p>
+          </div>
+          <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterVisas('all', this)">All Programs (10)</button>
+            <button class="filter-btn" onclick="filterVisas('Youth & Vocational', this)">Germany Ausbildung (1)</button>
+            <button class="filter-btn" onclick="filterVisas('Women Pathway', this)">Women's Pathways (3)</button>
+            <button class="filter-btn" onclick="filterVisas('Work Visa', this)">Work Visas (6)</button>
+          </div>
+        </div>
+        <div class="visa-grid" id="welcomeVisaGrid"></div>
+      </div>
+
+      <div class="spotlight-section" id="womenCorridorSection">
+        <div class="spotlight-image">
+          <img
+            src="https://images.unsplash.com/photo-1573497701291-18243a6dc63d?auto=format&fit=crop&w=1000&q=80"
+            alt="Professional women collaborating in modern workspace"
+          />
+        </div>
+        <div class="spotlight-content">
+          <span class="badge badge-women" style="align-self: flex-start;">Dedicated Support for Women Applicants</span>
+          <h2>Specialized Relocation Corridors for Women from Afghanistan &amp; Restricted Regions</h2>
+          <p>
+            Recognizing educational and employment barriers faced by women in Afghanistan and neighboring crisis zones, GlobalPath coordinates alternative document assessments, subsidized filing fees, and partner university tuition waivers.
+          </p>
+          <div class="spotlight-features">
+            <div class="spotlight-feat">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              National ID (Tazkira) accepted for Stage 1 intake
+            </div>
+            <div class="spotlight-feat">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Subsidized $75–$95 fees &amp; 100% relief codes
+            </div>
+            <div class="spotlight-feat">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Bridge English &amp; German training pathways
+            </div>
+            <div class="spotlight-feat">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Dedicated female relocation advisory team
+            </div>
+          </div>
+          <div>
+            <button class="btn btn-primary btn-lg" onclick="goToStep(2)">
+              Start Women's &amp; Skilled Eligibility Check
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Applicant Outcomes & Reviews -->
+      <section id="socialProofSection" style="margin-bottom: 44px;">
+        <div class="section-header">
+          <div>
+            <h2>Verified Applicant Outcomes &amp; Case Reviews</h2>
+            <p>Real-world mobility results across skilled work visas, Germany Ausbildung (§16a), and women’s relocation tracks.</p>
+          </div>
+          <div class="rating-summary-pill">
+            <span class="review-stars" id="summaryStars"></span>
+            <span>4.9 / 5.0 (1,140 Verified Reviews)</span>
+          </div>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+        <p id="socialProofDisclaimer" style="font-size: 0.76rem; color: var(--muted); text-align: right;"></p>
+      </section>
+
+      <div id="faqSection">
+        <div class="section-header">
+          <div>
+            <h2>Frequently Asked Questions</h2>
+            <p>Essential details on documentation, card security, and priority pathways.</p>
+          </div>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+
+      <div style="text-align: center; padding: 12px 0;">
+        <button class="btn btn-primary btn-lg" onclick="goToStep(2)">
+          Next: Enter Your Information to Get Matched
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- STEP 2: PROFILE                                                  -->
+    <!-- ================================================================ -->
+    <section id="view-2" class="view">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Applicant Eligibility Profile</h2>
+          <p>Complete your background details below. Our engine cross-checks your profile with 2026 work, healthcare, and women's mobility criteria.</p>
+        </div>
+
+        <div class="alert-error" id="profileError"></div>
+
+        <form id="profileForm" onsubmit="handleProfileSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="firstName">First Name <span class="required-star">*</span></label>
+              <input type="text" id="firstName" placeholder="e.g., Maryam" required />
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name <span class="required-star">*</span></label>
+              <input type="text" id="lastName" placeholder="e.g., Ahmadi" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address <span class="required-star">*</span></label>
+              <input type="email" id="email" placeholder="name@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="nationality">Country of Origin / Nationality <span class="required-star">*</span></label>
+              <select id="nationality" required>
+                <option value="">Select nationality...</option>
+                <option value="Afghanistan">Afghanistan</option>
+                <option value="Iran">Iran</option>
+                <option value="Pakistan">Pakistan</option>
+                <option value="India">India</option>
+                <option value="Syria">Syria</option>
+                <option value="Ukraine">Ukraine</option>
+                <option value="Sudan">Sudan</option>
+                <option value="Philippines">Philippines</option>
+                <option value="Egypt">Egypt</option>
+                <option value="Other">Other Country</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="gender">Gender <span class="required-star">*</span></label>
+              <select id="gender" required>
+                <option value="">Select...</option>
+                <option value="female">Female (Unlocks Priority Women's Corridors)</option>
+                <option value="male">Male</option>
+                <option value="other">Other / Prefer not to say</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="age">Age</label>
+              <input type="number" id="age" min="18" max="75" value="26" />
+            </div>
+
+            <div class="form-group">
+              <label for="education">Highest Completed Education <span class="required-star">*</span></label>
+              <select id="education" required>
+                <option value="">Select education level...</option>
+                <option value="highschool">High School / Secondary Diploma</option>
+                <option value="diploma">Vocational / Associate Diploma</option>
+                <option value="bachelor">Bachelor's Degree (3–4 Years)</option>
+                <option value="master">Master's Degree</option>
+                <option value="phd">Doctorate (PhD)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="fieldOfStudy">Profession or Field of Study <span class="required-star">*</span></label>
+              <input type="text" id="fieldOfStudy" placeholder="e.g., Software Engineering, Nursing, Teaching" required />
+            </div>
+
+            <div class="form-group">
+              <label for="experienceYears">Years of Work Experience</label>
+              <input type="number" id="experienceYears" min="0" max="50" value="3" />
+            </div>
+
+            <div class="form-group">
+              <label for="hasJobOffer">Current International Job Offer?</label>
+              <select id="hasJobOffer">
+                <option value="no">No — Match me with open &amp; employer-assisted routes</option>
+                <option value="yes">Yes — I hold a formal international job offer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="goal">Primary Relocation Objective</label>
+              <select id="goal" onchange="toggleAusbildungFields()">
+                <option value="work">Skilled Employment &amp; Residency</option>
+                <option value="ausbildung">Germany Ausbildung (Paid Vocational Training §16a)</option>
+                <option value="women_safety_work">Women's Safe Relocation &amp; Career Continuity</option>
+                <option value="study_work">University Scholarship + Part-Time Work</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="passportStatus">Travel Document Status</label>
+              <select id="passportStatus">
+                <option value="valid">Valid Passport Available</option>
+                <option value="expired">Expired Passport / Renewal Pending</option>
+                <option value="none">National ID (Tazkira / ID Card) Only</option>
+              </select>
+            </div>
+
+            <!-- Conditional Germany Ausbildung Preferences -->
+            <div class="form-group full ausbildung-box" id="ausbildungProfileBox" style="display: none;">
+              <h3>Germany Ausbildung (§16a) Target Preferences</h3>
+              <p style="font-size: 0.82rem; color: #134e4a; margin-bottom: 14px;">
+                Open to male &amp; female applicants (ideal ages 18–35). Your profile will be matched against IHK/HWK German employers and official portals (Make it in Germany, Arbeitsagentur, Ausbildung.de).
+              </p>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="ausbildungTrade">Target Vocational Trade</label>
+                  <select id="ausbildungTrade">
+                    <option value="Healthcare & Nursing (Pflegefachmann/-frau)">Healthcare &amp; Nursing (Pflegefachmann/-frau) — €1,340–€1,490/mo</option>
+                    <option value="IT & Software Specialist (Fachinformatiker)">IT &amp; Software Specialist (Fachinformatiker) — €1,100–€1,350/mo</option>
+                    <option value="Mechatronics & Automotive Engineering">Mechatronics &amp; Automotive — €1,150–€1,320/mo</option>
+                    <option value="Hotel, Tourism & Culinary Arts">Hotel, Tourism &amp; Culinary — €950–€1,150/mo</option>
+                    <option value="Logistics & Supply Chain Management">Logistics &amp; Supply Chain — €1,050–€1,220/mo</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="ausbildungGermanLevel">Current German Language Level</label>
+                  <select id="ausbildungGermanLevel">
+                    <option value="B1">B1 Certified (Goethe / telc / ÖSD — Embassy Ready)</option>
+                    <option value="B2">B2 Intermediate+ (Nursing &amp; Tech Preferred)</option>
+                    <option value="A2">A2 Elementary (B1 Exam Upcoming)</option>
+                    <option value="A1">A1 / Beginner (Need Pre-Departure Bridge)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label>Languages Spoken (Select all that apply)</label>
+              <div class="checkbox-pills">
+                <label class="lang-pill"><input type="checkbox" name="languages" value="English" checked /> English</label>
+                <label class="lang-pill"><input type="checkbox" name="languages" value="Dari/Persian" /> Dari / Persian</label>
+                <label class="lang-pill"><input type="checkbox" name="languages" value="Pashto" /> Pashto</label>
+                <label class="lang-pill"><input type="checkbox" name="languages" value="German" /> German</label>
+                <label class="lang-pill"><input type="checkbox" name="languages" value="French" /> French</label>
+                <label class="lang-pill"><input type="checkbox" name="languages" value="Arabic" /> Arabic</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="goToStep(1)">Back to Programs</button>
+            <button type="submit" class="btn btn-primary btn-lg" id="matchSubmitBtn">
+              Analyze &amp; Find Best Visas
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- STEP 3: MATCHES                                                  -->
+    <!-- ================================================================ -->
+    <section id="view-3" class="view">
+      <div style="max-width: 1000px; margin: 0 auto;">
+        <div class="match-banner">
+          <div>
+            <h2 style="font-size: 1.35rem; color: var(--navy); font-weight: 800;" id="matchGreeting">Your Personalized Visa Matches</h2>
+            <p style="font-size: 0.88rem; color: var(--muted);" id="matchSummaryText"></p>
+          </div>
+          <button class="btn btn-outline" onclick="goToStep(2)">Edit Profile</button>
+        </div>
+
+        <div id="matchesContainer"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- STEP 4: DOCUMENT UPLOAD                                          -->
+    <!-- ================================================================ -->
+    <section id="view-4" class="view">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="badge badge-work" id="selectedVisaBadge">Selected Pathway</span>
+          <h2 id="selectedVisaTitle" style="margin-top: 10px;">Upload Required Documents</h2>
+          <p id="selectedVisaSubtitle"></p>
+        </div>
+
+        <div class="alert-error" id="uploadError"></div>
+
+        <!-- Rendered dynamically when Germany Ausbildung is selected -->
+        <div id="ausbildungEmployerPanel"></div>
+
+        <div id="requiredDocsContainer"></div>
+
+        <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; font-size: 0.84rem; color: var(--muted); margin-top: 18px; display: flex; align-items: flex-start; gap: 10px;">
+          <svg class="icon" style="color: var(--primary); margin-top: 2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div>
+            <strong>Encrypted Intake:</strong> Accepted formats are PDF, JPG, PNG, and DOCX (max 5 MB per file). In the next step, you will review your agency filing fee and authorize payment.
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" onclick="goToStep(3)">Choose Another Visa</button>
+          <button type="button" class="btn btn-primary btn-lg" onclick="proceedToCheckout()">
+            Next: Review Fee &amp; Checkout
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- STEP 5: VISA CARD PAYMENT CHECKOUT                               -->
+    <!-- ================================================================ -->
+    <section id="view-5" class="view">
+      <div class="checkout-layout">
+        <!-- Left: Card Form -->
+        <div class="checkout-card">
+          <div style="margin-bottom: 18px;">
+            <h2 style="font-size: 1.45rem; color: var(--navy); font-weight: 800;">Visa &amp; Card Payment</h2>
+            <p style="font-size: 0.88rem; color: var(--muted);">Authorize your agency assessment &amp; filing preparation fee to submit your dossier.</p>
+          </div>
+
+          <div class="sandbox-banner">
+            <div>
+              <strong>Sandbox Gateway Active:</strong> No real money is charged. Ready for live Stripe/Adyen API keys.
+            </div>
+            <button type="button" class="btn btn-outline" style="min-height: 34px; padding: 5px 12px; font-size: 0.78rem;" onclick="fillTestVisaCard()">
+              Fill Test Visa (4242)
+            </button>
+          </div>
+
+          <div class="alert-error" id="paymentError"></div>
+
+          <form id="paymentForm" onsubmit="handlePaymentAndSubmit(event)">
+            <div id="cardFieldsWrapper">
+              <div class="card-brands-row">
+                <span style="font-size: 0.84rem; font-weight: 700; color: var(--navy); display: inline-flex; align-items: center; gap: 6px;">
+                  <svg class="icon icon-sm" style="color: var(--primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                  Credit or Debit Card
+                </span>
+                <div class="brand-badges">
+                  <span class="card-brand-chip" id="chipVisa">VISA</span>
+                  <span class="card-brand-chip" id="chipMc">MASTERCARD</span>
+                  <span class="card-brand-chip" id="chipAmex">AMEX</span>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="cardholderName">Cardholder Full Name <span class="required-star">*</span></label>
+                  <input type="text" id="cardholderName" placeholder="Name as printed on card" />
+                </div>
+
+                <div class="form-group full">
+                  <label for="cardNumber">Card Number <span class="required-star">*</span></label>
+                  <div class="card-input-wrap">
+                    <input
+                      type="tel"
+                      id="cardNumber"
+                      inputmode="numeric"
+                      maxlength="23"
+                      placeholder="4000 1234 5678 9010"
+                      oninput="handleCardNumberInput(this)"
+                    />
+                    <span class="card-brand-tag" id="detectedBrandTag">Card</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="cardExpiry">Expiration Date (MM/YY) <span class="required-star">*</span></label>
+                  <input
+                    type="tel"
+                    id="cardExpiry"
+                    inputmode="numeric"
+                    maxlength="5"
+                    placeholder="MM/YY"
+                    oninput="handleExpiryInput(this)"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="cardCvv">Security Code (CVV) <span class="required-star">*</span></label>
+                  <input
+                    type="tel"
+                    id="cardCvv"
+                    inputmode="numeric"
+                    maxlength="4"
+                    placeholder="3 or 4 digits"
+                    oninput="this.value = this.value.replace(/\D/g, '')"
+                  />
+                </div>
+
+                <div class="form-group full">
+                  <label for="billingCountry">Billing Country / Region</label>
+                  <select id="billingCountry">
+                    <option value="United States">United States</option>
+                    <option value="Germany">Germany</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="United Arab Emirates">United Arab Emirates</option>
+                    <option value="Afghanistan">Afghanistan</option>
+                    <option value="Pakistan">Pakistan</option>
+                    <option value="Turkey">Turkey</option>
+                    <option value="Other">Other Country</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="waiverActiveBox" style="display: none; background: var(--success-light); border: 1px solid #a7f3d0; border-radius: 12px; padding: 18px; color: #065f46; margin-bottom: 16px;">
+              <strong>Full Humanitarian Waiver Applied ($0.00 Due)</strong>
+              <p style="font-size: 0.85rem; margin-top: 4px;">No Visa or debit card charge is required. Click the button below to finalize and submit your dossier directly.</p>
+            </div>
+
+            <div style="margin-top: 18px; font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 7px;">
+              <svg class="icon icon-sm" style="color: var(--success);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              PCI-Compliant Processing: Card numbers and CVVs are never stored on our servers.
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" onclick="goToStep(4)">Back to Documents</button>
+              <button type="submit" class="btn btn-success btn-lg" id="paySubmitBtn">
+                Pay &amp; Submit Dossier
+              </button>
+            </div>
+          </form>
+        </div>
+
+<!-- Right: Order Summary, Review Guarantee & Post-Payment Process -->
+        <div class="checkout-card">
+          <h3 style="font-size: 1.1rem; color: var(--navy); font-weight: 800; margin-bottom: 14px;">Dossier &amp; Filing Fee Summary</h3>
+          <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.84rem;">
+            <div style="color: var(--muted); font-weight: 600;">Selected Visa Program</div>
+            <strong style="color: var(--navy);" id="checkoutVisaName">-</strong>
+            <div style="color: var(--muted); margin-top: 4px;" id="checkoutDocCount">0 documents ready</div>
+            <div style="color: var(--primary); font-weight: 600; margin-top: 3px;" id="checkoutProgramWindow">Processing Window: -</div>
+          </div>
+
+          <div id="invoiceLineItems"></div>
+
+          <div class="promo-box">
+            <input type="text" id="promoCodeInput" placeholder="Promo / Relief Code" style="min-height: 42px; padding: 8px 12px;" />
+            <button type="button" class="btn btn-outline" style="min-height: 42px;" onclick="applyPromoCode()">Apply</button>
+          </div>
+          <div class="promo-hint">
+            Demo relief codes: <strong>WOMEN50</strong> (50% off) or <strong>RELIEF100</strong> (100% fee waiver)
+          </div>
+
+          <div class="invoice-total">
+            <span>Total Due Today</span>
+            <span id="invoiceTotalAmount">$0.00 USD</span>
+          </div>
+
+          <!-- Official Email Confirmation Notice -->
+          <div class="email-dispatch-notice">
+            <svg class="icon icon-sm" style="margin-top: 2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <div>
+              <strong>Official Confirmation Email Included:</strong> Immediately after authorization, an official confirmation packet—containing your Dossier Tracking ID, itemized payment receipt, and assigned Case Officer details—will be sent to <strong id="checkoutApplicantEmail">your email</strong>. Once submitted, your intake is complete.
+            </div>
+          </div>
+
+          <!-- Complete Realistic Process After Payment -->
+          <div class="post-pay-roadmap">
+            <h4>
+              <svg class="icon icon-sm" style="color: var(--primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              What Happens After You Pay
+            </h4>
+
+            <div class="roadmap-step">
+              <div class="roadmap-badge">1</div>
+              <div>
+                <strong>Instant Document Lock &amp; Email Receipt (Immediate)</strong>
+                <span>Your uploaded files are encrypted and linked to your payment receipt. You receive your live Tracking ID and email confirmation right away.</span>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="roadmap-badge">2</div>
+              <div>
+                <strong>Specialist Document &amp; Compliance Review (24–48 Business Hours)</strong>
+                <span>A dedicated immigration specialist audits your ID/passport, academic degrees (Anabin/ECA checks), and 2026 salary/language criteria.</span>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="roadmap-badge">3</div>
+              <div>
+                <strong>Employer / Corridor Packet &amp; Missing-Item Check (Days 3–7)</strong>
+                <span>If any translation or attestation is needed, your advisor notifies you by email before preparing your official sponsorship or university package.</span>
+              </div>
+            </div>
+
+            <div class="roadmap-step" style="margin-bottom: 0;">
+              <div class="roadmap-badge">4</div>
+              <div>
+                <strong>Official Consular / Embassy Filing (Target Window)</strong>
+                <span>We coordinate your final national portal filing and biometrics appointment so you are fully prepared for departure.</span>
+              </div>
+            </div>
+          </div>
+
+<div class="compliance-disclosure">
+            <strong>Fee Transparency &amp; Regulatory Notice:</strong> Today’s charge covers agency case management, credential verification, and filing preparation. Official embassy/government visa fees (listed in program details) are paid separately to the national authority at appointment time. If our specialist review identifies an insurmountable eligibility barrier prior to filing, you may request an alternative pathway transfer at no extra agency charge.
+          </div>
+
+          <div class="checkout-trust-mini">
+            <span style="display:inline-flex; align-items:center; gap:6px;">
+              <svg class="icon icon-sm" style="color: var(--success);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              4,820+ Dossiers Processed
+            </span>
+            <span style="color: var(--primary);">94.2% Compliance Rate</span>
+            <span style="color: #b45309;">4.9/5 Rating</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- STEP 6: CONFIRMATION, PAYMENT RECEIPT & UNDER REVIEW             -->
+    <!-- ================================================================ -->
+    <section id="view-6" class="view">
+      <div class="panel">
+        <div class="review-hero">
+          <div class="check-circle">
+            <svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="status-pill-review">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Payment Confirmed • Documents Uploaded &amp; Under Review
+          </span>
+          <h2 style="margin-top: 14px; font-size: 1.65rem; color: var(--navy); font-weight: 800;">You Are All Set — Dossier Confirmed &amp; Under Review</h2>
+          <p style="color: var(--muted); max-width: 600px; margin: 6px auto 0; font-size: 0.94rem;">
+            Thank you, <strong id="confirmApplicantName">Applicant</strong>. Your payment has settled and all documents for <strong id="confirmVisaName">selected visa</strong> are now undergoing formal specialist review. An official confirmation email with your receipt and Tracking ID has been dispatched to <strong id="confirmApplicantEmail">your email</strong>.
+          </p>
+          <div class="tracking-box">
+            <span>Dossier ID:</span>
+            <span id="confirmTrackingId">GP-2026-000000</span>
+            <button class="copy-btn" onclick="copyTrackingId()">Copy</button>
+          </div>
+        </div>
+
+        <!-- Payment Receipt Box -->
+        <div class="receipt-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <strong style="color: var(--navy); font-size: 0.98rem;">Official Payment Receipt</strong>
+            <span class="badge badge-success" id="receiptStatusBadge">Paid</span>
+          </div>
+          <div class="receipt-grid">
+            <div>
+              <span>Transaction ID</span>
+              <strong id="receiptTxnId">-</strong>
+            </div>
+            <div>
+              <span>Payment Method</span>
+              <strong id="receiptCard">-</strong>
+            </div>
+            <div>
+              <span>Amount Settled</span>
+              <strong id="receiptAmount">$0.00 USD</strong>
+            </div>
+            <div>
+              <span>Payment Date</span>
+              <strong id="receiptDate">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="dossier-grid">
+          <div>
+            <span>Assigned Case Officer</span>
+            <strong id="confirmOfficer">-</strong>
+          </div>
+          <div>
+            <span>Estimated Initial Review</span>
+            <strong id="confirmReviewTime">24–48 Business Hours</strong>
+          </div>
+          <div>
+            <span>Applicant Nationality</span>
+            <strong id="confirmNationality">-</strong>
+          </div>
+        </div>
+        <div id="confirmEmployerDispatchBox"></div>
+
+        <h3 style="font-size: 1.02rem; color: var(--navy); margin-bottom: 10px;">Verified Document Uploads</h3>
+        <div id="confirmDocsList"></div>
+
+        <h3 style="font-size: 1.02rem; color: var(--navy); margin-top: 24px;">Live Processing Timeline</h3>
+        <div class="timeline" id="confirmTimeline"></div>
+
+        <div class="form-actions">
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-outline" onclick="window.print()">Print / Save PDF Receipt</button>
+            <button class="btn btn-outline" onclick="openTrackModal()">Live Tracking Lookup</button>
+          </div>
+          <button class="btn btn-primary" onclick="resetAndStartOver()">Return to Home Portal</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Program Dossier Detail Modal -->
+  <div class="modal-backdrop" id="programModal" onclick="if(event.target === this) closeProgramModal()">
+    <div class="modal-box" id="programModalContent"></div>
+  </div>
+
+  <!-- Track Application Modal -->
+  <div class="modal-backdrop" id="trackModal" onclick="if(event.target === this) closeTrackModal()">
+    <div class="modal-box" style="max-width: 560px;">
+      <div style="padding: 24px 26px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <h3 style="color: var(--navy); font-weight: 800;">Track Application Dossier</h3>
+          <button class="btn btn-outline" style="min-height: 36px; padding: 6px 12px;" onclick="closeTrackModal()">Close</button>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 14px;">
+          Enter your Dossier Tracking ID (e.g., <strong>GP-2026-XXXXXX</strong>) to check review &amp; payment status.
+        </p>
+        <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+          <input type="text" id="trackInput" placeholder="GP-2026-..." />
+          <button class="btn btn-primary" onclick="lookupApplication()">Check</button>
+        </div>
+        <div id="trackResult"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <h3 style="color: var(--navy); font-size: 1.1rem; margin-bottom: 6px;" id="loadingTitle">Processing</h3>
+      <p style="color: var(--muted); font-size: 0.86rem;" id="loadingSubtitle">Please wait...</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox">
+    <svg class="icon icon-sm" style="color: #34d399;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastText">Saved</span>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color: white;">GlobalPath Mobility &amp; Visa Advisory</strong>
+        <p style="margin-top: 4px;">Automated Eligibility Engine, Encrypted Document Portal &amp; PCI-Aware Card Checkout (Sandbox Demo).</p>
+      </div>
+      <div>EU • UK • Canada • UAE • Priority Women's Corridors</div>
+    </div>
+  </footer>
+
+  <script>
+    const state = {
+      currentStep: 1,
+      allVisas: [],
+      updates: [],
+      faqs: [],
+      socialProof: null,
+      userProfile: null,
+      matchedVisas: [],
+      selectedVisa: null,
+      uploadedFiles: {},
+      paymentIntent: null,
+      lastApplication: null
+    };
+
+    const ICONS = {
+      check: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>',
+      globe: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+      clock: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+      shield: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      upload: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+      arrowRight: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+      chevronDown: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>',
+      close: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+      info: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function showLoading(title, subtitle) {
+      document.getElementById('loadingTitle').textContent = title;
+      document.getElementById('loadingSubtitle').textContent = subtitle;
+      document.getElementById('loadingOverlay').classList.add('open');
+    }
+
+    function hideLoading() {
+      document.getElementById('loadingOverlay').classList.remove('open');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = msg;
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 3200);
+    }
+
+    function toggleMobileDrawer() {
+      document.getElementById('mobileDrawer').classList.toggle('open');
+    }
+
+    function scrollToSection(id) {
+      if (state.currentStep !== 1) goToStep(1);
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    // =========================================================================
+    // INIT PORTAL
+    // =========================================================================
+    async function loadPortalData() {
+      try {
+        const res = await fetch('/api/portal-data');
+        const data = await res.json();
+        if (data.success) {
+          state.allVisas = data.visas;
+          state.updates = data.updates || [];
+          state.faqs = data.faqs || [];
+          state.socialProof = data.socialProof || null;
+          renderSocialProof();
+          renderUpdates();
+          renderWelcomeVisas(state.allVisas);
+          renderFaqs();
+        }
+      } catch (err) {
+        console.error('Failed to load portal data:', err);
+      }
+    }
+
+    function renderSocialProof() {
+      const sp = state.socialProof;
+      if (!sp) return;
+
+      const starSvg = '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+      const fiveStars = starSvg.repeat(5);
+
+      document.getElementById('summaryStars').innerHTML = fiveStars;
+
+      document.getElementById('metricsStrip').innerHTML = (sp.metrics || []).map((m) => `
+        <div class="metric-tile">
+          <strong>${escapeHtml(m.value)}</strong>
+          <span>${escapeHtml(m.label)}</span>
+          <small>${escapeHtml(m.sub)}</small>
+        </div>
+      `).join('');
+
+      document.getElementById('trustPartnersBar').innerHTML = `
+        <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted);">Aligned Networks:</span>
+        ${(sp.partners || []).map((p) => `<span class="trust-partner-item">${ICONS.shield} ${escapeHtml(p)}</span>`).join('')}
+      `;
+
+      document.getElementById('reviewsGrid').innerHTML = (sp.testimonials || []).map((t) => `
+        <article class="review-card">
+          <div class="review-top">
+            <div class="review-author">
+              <img class="review-avatar" src="${escapeHtml(t.avatarUrl)}" alt="${escapeHtml(t.name)}" loading="lazy" onerror="this.style.display='none'" />
+              <div>
+                <strong>${escapeHtml(t.name)}</strong>
+                <span>${escapeHtml(t.route)}</span>
+              </div>
+            </div>
+            <div class="review-stars" aria-label="5 out of 5 stars">${fiveStars}</div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span class="badge badge-success">${ICONS.check} ${escapeHtml(t.outcomeBadge)}</span>
+            <span class="badge badge-work">${escapeHtml(t.program)}</span>
+          </div>
+
+          <p class="review-quote">"${escapeHtml(t.quote)}"</p>
+
+          <div class="review-footer">
+            <span>${escapeHtml(t.salaryOrTerms)}</span>
+            <span>${escapeHtml(t.verifiedDate)}</span>
+          </div>
+        </article>
+      `).join('');
+
+      document.getElementById('socialProofDisclaimer').textContent = sp.disclaimer || '';
+    }
+
+    function renderUpdates() {
+      document.getElementById('updatesStrip').innerHTML = state.updates.map((u) => `
+        <div class="update-card">
+          <div class="update-tag">${ICONS.info} ${escapeHtml(u.tag)}</div>
+          <strong>${escapeHtml(u.title)}</strong>
+          <p>${escapeHtml(u.detail)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderWelcomeVisas(visas) {
+      document.getElementById('welcomeVisaGrid').innerHTML = visas.map((visa) => {
+const badgeCls =
+          visa.category === 'Women Pathway'
+            ? 'badge-women'
+            : visa.category === 'Youth & Vocational'
+            ? 'badge-vocational'
+            : 'badge-work';
+        return `
+          <article class="visa-card">
+            <div class="visa-card-media">
+              <img src="${escapeHtml(visa.imageUrl)}" alt="${escapeHtml(visa.country)}" loading="lazy" onerror="this.style.display='none'" />
+              <div class="visa-media-overlay">
+                <div class="media-top-row">
+                  <span class="badge ${badgeCls}">${escapeHtml(visa.badge)}</span>
+                  <span class="badge badge-glass">${escapeHtml(visa.regionCode)}</span>
+                </div>
+                <div class="media-country">${ICONS.globe}<span>${escapeHtml(visa.country)}</span></div>
+              </div>
+            </div>
+            <div class="visa-card-body">
+              <h3>${escapeHtml(visa.title)}</h3>
+              <p>${escapeHtml(visa.summary)}</p>
+              <div class="visa-meta-grid">
+                <div class="visa-meta-item">
+                  <span>Processing</span>
+                  <strong>${escapeHtml(visa.processingTime)}</strong>
+                </div>
+                <div class="visa-meta-item">
+                  <span>Agency Filing Fee</span>
+                  <strong>$${Number(visa.agencyFee)} USD</strong>
+                </div>
+              </div>
+              <ul class="highlights-list">
+                ${visa.highlights.slice(0, 3).map((h) => `<li>${ICONS.check}<span>${escapeHtml(h)}</span></li>`).join('')}
+              </ul>
+              <div class="card-actions">
+                <button class="btn btn-outline" onclick="openProgramModal('${escapeHtml(visa.id)}')">Program Details</button>
+                <button class="btn btn-primary" onclick="goToStep(2)">Check Eligibility</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderFaqs() {
+      document.getElementById('faqList').innerHTML = state.faqs.map((faq, idx) => `
+        <div class="faq-item ${idx === 0 ? 'open' : ''}">
+          <button class="faq-trigger" onclick="this.parentElement.classList.toggle('open')">
+            <span>${escapeHtml(faq.q)}</span>
+            ${ICONS.chevronDown}
+          </button>
+          <div class="faq-body">${escapeHtml(faq.a)}</div>
+        </div>
+      `).join('');
+    }
+
+    function filterVisas(category, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      renderWelcomeVisas(category === 'all' ? state.allVisas : state.allVisas.filter((v) => v.category === category));
+    }
+
+    // =========================================================================
+    // PROGRAM MODAL
+    // =========================================================================
+    function openProgramModal(visaId, fromMatches = false) {
+      const sourceList = fromMatches ? state.matchedVisas : state.allVisas;
+      const visa = sourceList.find((v) => v.id === visaId) || state.allVisas.find((v) => v.id === visaId);
+      if (!visa) return;
+      const isWomen = visa.category === 'Women Pathway';
+      const actionBtnHtml = fromMatches
+        ? `<button class="btn btn-primary btn-lg" onclick="closeProgramModal(); selectVisaForDocs('${escapeHtml(visa.id)}')">Select &amp; Upload Documents ${ICONS.arrowRight}</button>`
+        : `<button class="btn btn-primary btn-lg" onclick="closeProgramModal(); goToStep(2)">Check My Eligibility ${ICONS.arrowRight}</button>`;
+
+      document.getElementById('programModalContent').innerHTML = `
+        <div class="modal-hero-img">
+          <img src="${escapeHtml(visa.imageUrl)}" alt="${escapeHtml(visa.country)}" onerror="this.style.display='none'" />
+          <button class="modal-close-float" onclick="closeProgramModal()">${ICONS.close}</button>
+        </div>
+        <div class="modal-body">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+            <span class="badge ${isWomen ? 'badge-women' : 'badge-work'}">${escapeHtml(visa.badge)}</span>
+            <span style="font-size:0.84rem; font-weight:700; color:var(--muted); display:inline-flex; align-items:center; gap:5px;">
+              ${ICONS.globe} ${escapeHtml(visa.country)}
+            </span>
+          </div>
+          <h2 style="font-size:1.45rem; color:var(--navy); font-weight:800; margin-bottom:8px;">${escapeHtml(visa.title)}</h2>
+          <p style="font-size:0.93rem; color:var(--muted);">${escapeHtml(visa.summary)}</p>
+          ${visa.afghanApplicantNote ? `<div class="afghan-callout">${ICONS.shield}<div><strong>Priority Regional &amp; Afghan Applicant Advisory:</strong> ${escapeHtml(visa.afghanApplicantNote)}</div></div>` : ''}
+          <div class="detail-specs">
+            <div class="detail-spec-box"><span>Salary / Financial Threshold</span><strong>${escapeHtml(visa.salaryRequirement)}</strong></div>
+            <div class="detail-spec-box"><span>Agency Service Fee</span><strong>$${Number(visa.agencyFee)} USD (+$15 Verification)</strong></div>
+            <div class="detail-spec-box"><span>Consular / Gov Fee</span><strong>${escapeHtml(visa.govFee)}</strong></div>
+            <div class="detail-spec-box"><span>Processing Timeline</span><strong>${escapeHtml(visa.processingTime)}</strong></div>
+            <div class="detail-spec-box"><span>Residency &amp; Settlement</span><strong>${escapeHtml(visa.residencyPath)}</strong></div>
+            <div class="detail-spec-box"><span>Family Rights</span><strong>${escapeHtml(visa.familyRights)}</strong></div>
+          </div>
+<h4 style="color:var(--navy); margin:18px 0 8px;">Core Eligibility Criteria</h4>
+          <ul class="highlights-list">${visa.eligibilityCriteria.map((c) => `<li>${ICONS.check}<span>${escapeHtml(c)}</span></li>`).join('')}</ul>
+          ${Array.isArray(visa.officialPortals) ? `
+            <h4 style="color:var(--navy); margin:18px 0 8px;">Official German Government &amp; Chamber Portals</h4>
+            <div class="portal-links-grid">
+              ${visa.officialPortals.map((p) => `<a class="portal-link-pill" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(p.name)}</span>${ICONS.arrowRight}</a>`).join('')}
+            </div>
+          ` : ''}
+          ${Array.isArray(visa.partnerEmployers) ? `
+            <h4 style="color:var(--navy); margin:14px 0 8px;">Accepting German Employer Networks</h4>
+            <ul class="highlights-list">${visa.partnerEmployers.map((e) => `<li>${ICONS.check}<span>${escapeHtml(e)}</span></li>`).join('')}</ul>
+          ` : ''}
+          <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; border-top:1px solid var(--border); padding-top:16px;">
+            <button class="btn btn-outline" onclick="closeProgramModal()">Close</button>
+            ${actionBtnHtml}
+          </div>
+        </div>
+      `;
+      document.getElementById('programModal').classList.add('open');
+    }
+
+    function closeProgramModal() {
+      document.getElementById('programModal').classList.remove('open');
+    }
+
+    // =========================================================================
+    // STEP NAVIGATION
+    // =========================================================================
+    function goToStep(stepNumber) {
+      state.currentStep = stepNumber;
+      document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+      document.getElementById(`view-${stepNumber}`).classList.add('active');
+
+      const stepper = document.getElementById('stepperWrapper');
+      if (stepNumber > 1) stepper.classList.add('visible');
+      else stepper.classList.remove('visible');
+
+      for (let i = 1; i <= 6; i++) {
+        const navItem = document.getElementById(`stepNav${i}`);
+        navItem.classList.remove('active', 'done');
+        if (i < stepNumber) navItem.classList.add('done');
+        if (i === stepNumber) navItem.classList.add('active');
+      }
+
+      document.getElementById('mobileProgressFill').style.width = `${(stepNumber / 6) * 100}%`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // STEP 2 -> 3: MATCHING
+    // =========================================================================
+    function toggleAusbildungFields() {
+      const goalVal = document.getElementById('goal').value;
+      document.getElementById('ausbildungProfileBox').style.display = goalVal === 'ausbildung' ? 'block' : 'none';
+    }
+
+    async function handleProfileSubmit(event) {
+      event.preventDefault();
+      const errorBox = document.getElementById('profileError');
+      errorBox.style.display = 'none';
+
+      const selectedLangs = Array.from(document.querySelectorAll('input[name="languages"]:checked')).map((cb) => cb.value);
+
+      const profile = {
+        firstName: document.getElementById('firstName').value.trim(),
+        lastName: document.getElementById('lastName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        nationality: document.getElementById('nationality').value,
+        gender: document.getElementById('gender').value,
+        age: document.getElementById('age').value,
+        education: document.getElementById('education').value,
+        fieldOfStudy: document.getElementById('fieldOfStudy').value.trim(),
+        experienceYears: document.getElementById('experienceYears').value,
+        hasJobOffer: document.getElementById('hasJobOffer').value,
+        goal: document.getElementById('goal').value,
+        passportStatus: document.getElementById('passportStatus').value,
+        languages: selectedLangs,
+        ausbildungTrade: document.getElementById('ausbildungTrade').value,
+        ausbildungGermanLevel: document.getElementById('ausbildungGermanLevel').value
+      };
+
+      showLoading('Analyzing Applicant Eligibility', 'Cross-referencing 2026 EU, UK, Canada, UAE, and Women’s Corridor thresholds...');
+
+      try {
+        const res = await fetch('/api/match', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(profile)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.message || 'Unable to analyze profile.');
+
+        state.userProfile = data.profile;
+        state.matchedVisas = data.matches;
+        renderMatchedVisas();
+        goToStep(3);
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = 'block';
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function renderMatchedVisas() {
+      const p = state.userProfile;
+      document.getElementById('matchGreeting').textContent = `Recommended Visas for ${p.firstName} ${p.lastName}`;
+      document.getElementById('matchSummaryText').textContent =
+        `${p.nationality} | ${p.fieldOfStudy} | ${p.experienceYears} yr(s) experience | Languages: ${p.languages.join(', ') || 'None selected'}`;
+
+      document.getElementById('matchesContainer').innerHTML = state.matchedVisas.map((visa, index) => {
+        const isTop = index === 0;
+        const isWomen = visa.category === 'Women Pathway';
+        return `
+          <div class="match-card ${isTop ? 'top-pick' : ''}">
+            <div class="match-thumb">
+              <img src="${escapeHtml(visa.imageUrl)}" alt="${escapeHtml(visa.country)}" onerror="this.style.display='none'" />
+            </div>
+            <div class="match-body">
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px;">
+                ${isTop ? `<span class="badge badge-success">${ICONS.check} Top Recommended Match</span>` : ''}
+                <span class="badge ${isWomen ? 'badge-women' : 'badge-work'}">${escapeHtml(visa.category)}</span>
+                <span style="font-size:0.8rem; font-weight:700; color:var(--muted); display:inline-flex; align-items:center; gap:5px;">
+                  ${ICONS.globe} ${escapeHtml(visa.country)} • Fee: $${Number(visa.agencyFee)}
+                </span>
+              </div>
+              <h3 style="font-size: 1.15rem; color: var(--navy); font-weight: 800; margin-bottom: 6px;">${escapeHtml(visa.title)}</h3>
+              <p style="font-size: 0.88rem; color: var(--muted);">${escapeHtml(visa.summary)}</p>
+              <div class="reason-tags">
+                ${visa.reasons.map((r) => `<span class="reason-tag">${ICONS.check} ${escapeHtml(r)}</span>`).join('')}
+              </div>
+              ${(p.nationality === 'Afghanistan' && visa.afghanApplicantNote) ? `<div class="afghan-callout">${ICONS.shield}<span>${escapeHtml(visa.afghanApplicantNote)}</span></div>` : ''}
+              <div style="margin-top: 14px;">
+                <button class="btn btn-outline" style="min-height: 36px; padding: 6px 12px; font-size: 0.8rem;" onclick="openProgramModal('${escapeHtml(visa.id)}', true)">
+                  View Salary Thresholds &amp; Full Details
+                </button>
+              </div>
+            </div>
+            <div class="match-score-panel">
+              <div class="score-ring" style="--pct: ${visa.matchScore}%;">
+                <div class="score-ring-inner">${visa.matchScore}%</div>
+              </div>
+              <div style="font-size: 0.78rem; font-weight: 700; color: var(--muted);">${escapeHtml(visa.matchLabel)}</div>
+              <button class="btn btn-primary" style="width: 100%;" onclick="selectVisaForDocs('${escapeHtml(visa.id)}')">
+                Select &amp; Apply ${ICONS.arrowRight}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // STEP 3 -> 4: DOCUMENTS
+    // =========================================================================
+    function selectVisaForDocs(visaId) {
+      const visa = state.matchedVisas.find((v) => v.id === visaId);
+      if (!visa) return;
+      state.selectedVisa = visa;
+      state.uploadedFiles = {};
+      document.getElementById('uploadError').style.display = 'none';
+      document.getElementById('selectedVisaBadge').textContent = `${visa.country} | ${visa.category}`;
+      document.getElementById('selectedVisaTitle').textContent = `Upload Documents: ${visa.title}`;
+      document.getElementById('selectedVisaSubtitle').textContent =
+        `Attach all ${visa.requiredDocs.length} required documents below before proceeding to fee checkout.`;
+      renderAusbildungEmployerPanel(visa);
+      renderDocUploadList(visa.requiredDocs);
+      goToStep(4);
+    }
+
+function renderAusbildungEmployerPanel(visa) {
+      const panel = document.getElementById('ausbildungEmployerPanel');
+      if (visa.id !== 'germany-ausbildung-2026') {
+        panel.innerHTML = '';
+        return;
+      }
+
+      const defaultTrade = (state.userProfile && state.userProfile.ausbildungTrade) || 'Healthcare & Nursing (Pflegefachmann/-frau)';
+      const defaultGerman = (state.userProfile && state.userProfile.ausbildungGermanLevel) || 'B1';
+
+      panel.innerHTML = `
+        <div class="ausbildung-box">
+          <h3>German Employer &amp; Official Portal Dossier Dispatch</h3>
+          <p style="font-size: 0.84rem; color: #134e4a; margin-bottom: 12px;">
+            Once submitted, GlobalPath formats your German <em>Lebenslauf</em> (CV) and translated school certificates and dispatches them directly to verified German IHK/HWK hiring companies and hospital networks listed on these official portals:
+          </p>
+          <div class="portal-links-grid">
+            ${(visa.officialPortals || []).map((p) => `
+              <a class="portal-link-pill" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+                <span>${escapeHtml(p.name)}</span>
+                ${ICONS.arrowRight}
+              </a>
+            `).join('')}
+          </div>
+
+          <div class="form-grid" style="margin-bottom: 14px;">
+            <div class="form-group">
+              <label for="dispatchTrade">Confirmed Ausbildung Trade</label>
+              <input type="text" id="dispatchTrade" value="${escapeHtml(defaultTrade)}" />
+            </div>
+            <div class="form-group">
+              <label for="dispatchState">Preferred German Federal State</label>
+              <select id="dispatchState">
+                <option value="Any State (Fastest Placement Across Germany)">Any State (Fastest Employer Placement)</option>
+                <option value="North Rhine-Westphalia (Cologne / Düsseldorf)">North Rhine-Westphalia (NRW)</option>
+                <option value="Bavaria (Munich / Nuremberg)">Bavaria (Bayern)</option>
+                <option value="Baden-Württemberg (Stuttgart)">Baden-Württemberg</option>
+                <option value="Berlin / Brandenburg">Berlin / Brandenburg</option>
+                <option value="Hesse (Frankfurt)">Hesse (Hessen)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="dispatchGermanLevel">Verified / Current German Level</label>
+              <select id="dispatchGermanLevel">
+                <option value="B1" ${defaultGerman === 'B1' ? 'selected' : ''}>B1 Certified (Standard §16a Requirement)</option>
+                <option value="B2" ${defaultGerman === 'B2' ? 'selected' : ''}>B2 Intermediate+ (Preferred for Nursing/IT)</option>
+                <option value="A2" ${defaultGerman === 'A2' ? 'selected' : ''}>A2 Elementary (Exam Scheduled)</option>
+                <option value="A1" ${defaultGerman === 'A1' ? 'selected' : ''}>A1 / Beginner</option>
+              </select>
+            </div>
+          </div>
+
+          <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.83rem; color: #115e59; cursor: pointer; font-weight: 600;">
+            <input type="checkbox" id="ausbildungConsent" checked style="width: 18px; height: 18px; margin-top: 2px; accent-color: #0f766e;" />
+            <span>I authorize GlobalPath to transmit my uploaded CV, school transcripts, and language certificates directly to accredited German partner companies and IHK/HWK chambers for apprenticeship interviews and contract (<em>Ausbildungsvertrag</em>) issuance.</span>
+          </label>
+        </div>
+      `;
+    }
+
+function renderDocUploadList(docs) {
+      document.getElementById('requiredDocsContainer').innerHTML = docs.map((doc) => {
+        const uploaded = state.uploadedFiles[doc.id];
+        return `
+          <div class="doc-upload-card ${uploaded ? 'uploaded' : ''}">
+            <div class="doc-info">
+              <h4>${escapeHtml(doc.label)} <span class="required-star">*</span></h4>
+              <p>${escapeHtml(doc.hint)}</p>
+              ${uploaded ? `<div class="file-status">${ICONS.check}<span>Uploaded: ${escapeHtml(uploaded.fileName)} (${formatBytes(uploaded.fileSize)})</span></div>` : ''}
+            </div>
+            <div>
+              <label class="upload-btn-label">
+                ${ICONS.upload}
+                <span>${uploaded ? 'Replace File' : 'Select Document'}</span>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="display: none;"
+                  onchange="handleFileSelect(event, '${escapeHtml(doc.id)}', '${escapeHtml(doc.label)}')" />
+              </label>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return '0 KB';
+      if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function handleFileSelect(event, docTypeId, label) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const errorBox = document.getElementById('uploadError');
+      errorBox.style.display = 'none';
+
+      if (file.size > 5 * 1024 * 1024) {
+        errorBox.textContent = `"${file.name}" exceeds the 5 MB per-file limit.`;
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.uploadedFiles[docTypeId] = {
+          docTypeId,
+          label,
+          fileName: file.name,
+          fileSize: file.size,
+          fileData: reader.result
+        };
+        renderDocUploadList(state.selectedVisa.requiredDocs);
+        showToast(`${file.name} attached`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // STEP 4 -> 5: CREATE PAYMENT INTENT & OPEN VISA CHECKOUT
+    // =========================================================================
+    async function proceedToCheckout() {
+      const errorBox = document.getElementById('uploadError');
+      errorBox.style.display = 'none';
+
+      const requiredDocs = state.selectedVisa.requiredDocs;
+      const missing = requiredDocs.filter((d) => !state.uploadedFiles[d.id]);
+if (missing.length > 0) {
+        errorBox.textContent = `Please upload all required documents first. Missing: ${missing.map((m) => m.label).join(', ')}`;
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      if (state.selectedVisa.id === 'germany-ausbildung-2026') {
+        const consent = document.getElementById('ausbildungConsent');
+        if (consent && !consent.checked) {
+          errorBox.textContent = 'Please authorize employer dossier transmission to German IHK/HWK companies before continuing.';
+          errorBox.style.display = 'block';
+          return;
+        }
+      }
+
+      await refreshPaymentIntent('');
+      if (state.paymentIntent) {
+        document.getElementById('cardholderName').value = `${state.userProfile.firstName} ${state.userProfile.lastName}`;
+        document.getElementById('paymentError').style.display = 'none';
+        goToStep(5);
+      }
+    }
+
+    async function refreshPaymentIntent(promoCode) {
+      showLoading('Preparing Secure Checkout', 'Calculating server-verified assessment fees...');
+      try {
+        const res = await fetch('/api/payments/create-intent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            visaId: state.selectedVisa.id,
+            promoCode
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Could not initialize payment session.');
+        }
+
+        state.paymentIntent = data.intent;
+        renderCheckoutSummary();
+        return true;
+      } catch (err) {
+        const payErr = document.getElementById('paymentError');
+        payErr.textContent = err.message;
+        payErr.style.display = 'block';
+        return false;
+      } finally {
+        hideLoading();
+      }
+    }
+
+    async function applyPromoCode() {
+      document.getElementById('paymentError').style.display = 'none';
+      const code = document.getElementById('promoCodeInput').value.trim();
+      const ok = await refreshPaymentIntent(code);
+      if (ok && state.paymentIntent.appliedPromo) {
+        showToast(`Applied ${state.paymentIntent.appliedPromo.code}`);
+      }
+    }
+
+function renderCheckoutSummary() {
+      const intent = state.paymentIntent;
+      document.getElementById('checkoutVisaName').textContent = state.selectedVisa.title;
+      document.getElementById('checkoutDocCount').textContent = `${Object.keys(state.uploadedFiles).length} verified documents ready for specialist review`;
+      document.getElementById('checkoutProgramWindow').textContent = `Est. Processing Window: ${state.selectedVisa.processingTime} (${state.selectedVisa.country})`;
+      document.getElementById('checkoutApplicantEmail').textContent = (state.userProfile && state.userProfile.email) ? state.userProfile.email : 'your registered email';
+      let rowsHtml = intent.lineItems.map((item) => `
+        <div class="invoice-row">
+          <span>${escapeHtml(item.label)}</span>
+          <strong>$${item.amount.toFixed(2)}</strong>
+        </div>
+      `).join('');
+
+      if (intent.discount > 0 && intent.appliedPromo) {
+        rowsHtml += `
+          <div class="invoice-row" style="color: var(--success);">
+            <span>${escapeHtml(intent.appliedPromo.label)} (${escapeHtml(intent.appliedPromo.code)})</span>
+            <strong>-$${intent.discount.toFixed(2)}</strong>
+          </div>
+        `;
+      }
+
+      document.getElementById('invoiceLineItems').innerHTML = rowsHtml;
+      document.getElementById('invoiceTotalAmount').textContent = `$${intent.total.toFixed(2)} ${intent.currency}`;
+
+      const cardFields = document.getElementById('cardFieldsWrapper');
+      const waiverBox = document.getElementById('waiverActiveBox');
+      const payBtn = document.getElementById('paySubmitBtn');
+
+      if (intent.total === 0) {
+        cardFields.style.display = 'none';
+        waiverBox.style.display = 'block';
+        payBtn.textContent = 'Submit Dossier ($0.00 Waived)';
+      } else {
+        cardFields.style.display = 'block';
+        waiverBox.style.display = 'none';
+        payBtn.textContent = `Pay $${intent.total.toFixed(2)} & Submit Dossier`;
+      }
+    }
+
+    // =========================================================================
+    // CLIENT-SIDE CARD VALIDATION & BRAND DETECTION (PCI-AWARE)
+    // =========================================================================
+    function detectCardBrand(digits) {
+      if (/^4/.test(digits)) return 'Visa';
+      if (/^(5[1-5]|222[1-9]|22[3-9]|2[3-6]|27[01]|2720)/.test(digits)) return 'Mastercard';
+      if (/^3[47]/.test(digits)) return 'American Express';
+      return 'Card';
+    }
+
+    function handleCardNumberInput(input) {
+      const digits = input.value.replace(/\D/g, '').slice(0, 16);
+      const formatted = digits.replace(/(.{4})/g, '$1 ').trim();
+      input.value = formatted;
+
+      const brand = detectCardBrand(digits);
+      document.getElementById('detectedBrandTag').textContent = brand;
+
+      document.getElementById('chipVisa').className = 'card-brand-chip' + (brand === 'Visa' ? ' active-visa' : '');
+      document.getElementById('chipMc').className = 'card-brand-chip' + (brand === 'Mastercard' ? ' active-mc' : '');
+      document.getElementById('chipAmex').className = 'card-brand-chip' + (brand === 'American Express' ? ' active-amex' : '');
+    }
+
+    function handleExpiryInput(input) {
+      let digits = input.value.replace(/\D/g, '').slice(0, 4);
+      if (digits.length >= 3) {
+        digits = digits.slice(0, 2) + '/' + digits.slice(2);
+      }
+      input.value = digits;
+    }
+
+    function passesLuhnCheck(digits) {
+      let sum = 0;
+      let shouldDouble = false;
+      for (let i = digits.length - 1; i >= 0; i--) {
+        let d = parseInt(digits.charAt(i), 10);
+        if (shouldDouble) {
+          d *= 2;
+          if (d > 9) d -= 9;
+        }
+        sum += d;
+        shouldDouble = !shouldDouble;
+      }
+      return sum % 10 === 0;
+    }
+
+    function validateExpiry(mmYy) {
+      const match = /^(\d{2})\/(\d{2})$/.exec(mmYy);
+      if (!match) return false;
+      const month = parseInt(match[1], 10);
+      const year = 2000 + parseInt(match[2], 10);
+      if (month < 1 || month > 12) return false;
+      const now = new Date();
+      const expEnd = new Date(year, month, 0, 23, 59, 59);
+      return expEnd >= now;
+    }
+
+    function fillTestVisaCard() {
+      const numInput = document.getElementById('cardNumber');
+      numInput.value = '4242 4242 4242 4242';
+      handleCardNumberInput(numInput);
+      document.getElementById('cardExpiry').value = '12/29';
+      document.getElementById('cardCvv').value = '424';
+      if (!document.getElementById('cardholderName').value.trim()) {
+        document.getElementById('cardholderName').value = 'Maryam Ahmadi';
+      }
+      showToast('Sandbox Visa test card filled');
+    }
+
+    // =========================================================================
+    // STEP 5 -> 6: AUTHORIZE PAYMENT & SUBMIT APPLICATION
+    // =========================================================================
+    async function handlePaymentAndSubmit(event) {
+      event.preventDefault();
+      const errorBox = document.getElementById('paymentError');
+      errorBox.style.display = 'none';
+
+      const intent = state.paymentIntent;
+      let cardBrand = 'Waiver';
+      let last4 = '0000';
+      let cardholderName = document.getElementById('cardholderName').value.trim() || `${state.userProfile.firstName} ${state.userProfile.lastName}`;
+      const billingCountry = document.getElementById('billingCountry').value;
+
+      if (intent.total > 0) {
+        const rawDigits = document.getElementById('cardNumber').value.replace(/\D/g, '');
+        const expiry = document.getElementById('cardExpiry').value.trim();
+        const cvv = document.getElementById('cardCvv').value.trim();
+
+        if (!cardholderName) {
+          errorBox.textContent = 'Please enter the cardholder’s full name.';
+          errorBox.style.display = 'block';
+          return;
+        }
+        if (rawDigits.length < 13 || !passesLuhnCheck(rawDigits)) {
+          errorBox.textContent = 'Invalid card number. Please check the digits or click "Fill Test Visa (4242)".';
+          errorBox.style.display = 'block';
+          return;
+        }
+        if (!validateExpiry(expiry)) {
+          errorBox.textContent = 'Invalid or expired card expiration date (MM/YY).';
+          errorBox.style.display = 'block';
+          return;
+        }
+        if (!/^\d{3,4}$/.test(cvv)) {
+          errorBox.textContent = 'Please enter a valid 3 or 4 digit CVV security code.';
+          errorBox.style.display = 'block';
+          return;
+        }
+
+        cardBrand = detectCardBrand(rawDigits);
+        last4 = rawDigits.slice(-4);
+      }
+
+      showLoading(
+        intent.total > 0 ? `Authorizing ${cardBrand} •••• ${last4}` : 'Applying Fee Waiver',
+        'Settling payment token and encrypting your uploaded visa documents...'
+      );
+
+      try {
+        // 1. Confirm payment with server (sending ONLY non-sensitive brand & last4)
+        const payRes = await fetch('/api/payments/confirm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            paymentIntentId: intent.paymentIntentId,
+            cardBrand,
+            last4,
+            cardholderName,
+            billingCountry
+          })
+        });
+        const payData = await payRes.json();
+        if (!payRes.ok || !payData.success) {
+          throw new Error(payData.message || 'Card authorization failed.');
+        }
+
+        // 2. Submit application dossier + documents linked to settled paymentIntentId
+const ausbildungDispatch = state.selectedVisa.id === 'germany-ausbildung-2026' ? {
+          trade: document.getElementById('dispatchTrade')?.value || '',
+          preferredState: document.getElementById('dispatchState')?.value || 'Any State',
+          germanLevel: document.getElementById('dispatchGermanLevel')?.value || 'B1'
+        } : null;
+
+        const appRes = await fetch('/api/applications', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            profile: state.userProfile,
+            visaId: state.selectedVisa.id,
+            paymentIntentId: intent.paymentIntentId,
+            ausbildungDispatch,
+            documents: Object.values(state.uploadedFiles)
+          })
+        });
+        const appData = await appRes.json();
+        if (!appRes.ok || !appData.success) {
+          throw new Error(appData.message || 'Application submission failed.');
+        }
+
+        state.lastApplication = appData.application;
+        renderConfirmation(appData.application);
+        goToStep(6);
+        showToast('Payment settled & dossier submitted');
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = 'block';
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function renderConfirmation(app) {
+      document.getElementById('confirmApplicantName').textContent = app.applicantName;
+      document.getElementById('confirmApplicantEmail').textContent = app.email || 'your registered email';
+      document.getElementById('confirmVisaName').textContent = `${app.visaTitle} (${app.visaCountry})`;
+      document.getElementById('confirmTrackingId').textContent = app.trackingId;
+      document.getElementById('confirmOfficer').textContent = app.assignedOfficer;
+      document.getElementById('confirmReviewTime').textContent = app.estimatedReviewTime;
+      document.getElementById('confirmNationality').textContent = app.nationality;
+      document.getElementById('trackInput').value = app.trackingId;
+
+      const r = app.paymentReceipt;
+      document.getElementById('receiptStatusBadge').textContent = r.status;
+      document.getElementById('receiptTxnId').textContent = r.transactionId;
+      document.getElementById('receiptCard').textContent = r.method === 'Fee Waiver' ? 'Humanitarian Fee Waiver' : `${r.cardBrand} •••• ${r.last4}`;
+      document.getElementById('receiptAmount').textContent = `$${Number(r.amountPaid).toFixed(2)} ${r.currency}`;
+      document.getElementById('receiptDate').textContent = new Date(r.paidAt).toLocaleDateString();
+
+      const empBox = document.getElementById('confirmEmployerDispatchBox');
+      if (app.employerDistribution) {
+        empBox.innerHTML = `
+          <div class="ausbildung-box" style="margin-top: 0;">
+            <h3>German Employer &amp; IHK/HWK Transmission Active</h3>
+            <p style="font-size: 0.84rem; color: #134e4a; margin-bottom: 8px;">
+              <strong>Status:</strong> ${escapeHtml(app.employerDistribution.dispatchStatus)}<br/>
+              <strong>Trade &amp; Region:</strong> ${escapeHtml(app.employerDistribution.trade)} • ${escapeHtml(app.employerDistribution.preferredState)} (German: ${escapeHtml(app.employerDistribution.germanLevel)})
+            </p>
+            <div style="font-size: 0.8rem; color: #115e59;">
+              <strong>Target Employer Networks:</strong> ${app.employerDistribution.employerTargets.map((t) => escapeHtml(t)).join(' | ')}
+            </div>
+          </div>
+        `;
+      } else {
+        empBox.innerHTML = '';
+      }
+
+      document.getElementById('confirmDocsList').innerHTML = app.documents.map((doc) => `
+        <div class="doc-summary-row">
+          <div>
+            <strong>${escapeHtml(doc.label)}</strong>
+            <div style="font-size: 0.8rem; color: var(--muted);">${escapeHtml(doc.fileName)} (${formatBytes(doc.fileSize)})</div>
+          </div>
+          <span class="badge badge-success">${ICONS.check} ${escapeHtml(doc.status)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('confirmTimeline').innerHTML = app.timeline.map((t) => `
+        <div class="timeline-item ${t.completed ? 'completed' : ''} ${t.active ? 'active' : ''}">
+          <strong style="color: var(--navy); font-size: 0.94rem;">${escapeHtml(t.title)}</strong>
+          <div style="font-size: 0.84rem; color: var(--muted);">${escapeHtml(t.description)}</div>
+          <div style="font-size: 0.77rem; color: var(--primary); font-weight: 700; margin-top: 3px;">${escapeHtml(t.timestamp)}</div>
+        </div>
+      `).join('');
+    }
+
+    function copyTrackingId() {
+      const id = document.getElementById('confirmTrackingId').textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(id);
+        showToast(`Copied ${id}`);
+      }
+    }
+
+    function resetAndStartOver() {
+      state.userProfile = null;
+      state.matchedVisas = [];
+      state.selectedVisa = null;
+      state.uploadedFiles = {};
+      state.paymentIntent = null;
+      document.getElementById('profileForm').reset();
+      document.getElementById('paymentForm').reset();
+      goToStep(1);
+    }
+
+    // =========================================================================
+    // TRACK DOSSIER MODAL
+    // =========================================================================
+    function openTrackModal() {
+      document.getElementById('trackModal').classList.add('open');
+      if (state.lastApplication && !document.getElementById('trackInput').value) {
+        document.getElementById('trackInput').value = state.lastApplication.trackingId;
+      }
+    }
+
+    function closeTrackModal() {
+      document.getElementById('trackModal').classList.remove('open');
+    }
+
+    async function lookupApplication() {
+      const id = document.getElementById('trackInput').value.trim();
+      const resultBox = document.getElementById('trackResult');
+      if (!id) {
+        resultBox.innerHTML = '<p style="color:var(--danger); font-size:0.86rem;">Please enter a valid Tracking ID.</p>';
+        return;
+      }
+
+      resultBox.innerHTML = '<div style="display:flex; align-items:center; gap:10px; color:var(--muted); font-size:0.86rem;"><div class="spinner" style="width:20px; height:20px; margin:0; border-width:2.5px;"></div> Searching dossier records...</div>';
+
+      try {
+        const res = await fetch(`/api/applications/${encodeURIComponent(id)}`);
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          resultBox.innerHTML = `<p style="color:var(--danger); font-size:0.86rem;">${escapeHtml(data.message)}</p>`;
+          return;
+        }
+
+        const app = data.application;
+        const r = app.paymentReceipt;
+        resultBox.innerHTML = `
+          <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <strong style="font-size:1rem; color:var(--navy);">${escapeHtml(app.trackingId)}</strong>
+              <span class="status-pill-review">${ICONS.clock} ${escapeHtml(app.status)}</span>
+            </div>
+            <div style="font-size:0.86rem; color: var(--text); display:grid; gap:6px;">
+              <div><strong>Applicant:</strong> ${escapeHtml(app.applicantName)} (${escapeHtml(app.nationality)})</div>
+              <div><strong>Program:</strong> ${escapeHtml(app.visaTitle)}</div>
+              <div><strong>Case Officer:</strong> ${escapeHtml(app.assignedOfficer)}</div>
+              <div><strong>Payment:</strong> ${r.method === 'Fee Waiver' ? 'Fee Waived ($0.00)' : `${escapeHtml(r.cardBrand)} •••• ${escapeHtml(r.last4)} ($${Number(r.amountPaid).toFixed(2)} USD)`}</div>
+              <div><strong>Documents:</strong> ${app.documents.length} uploaded &amp; integrity verified</div>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        resultBox.innerHTML = '<p style="color:var(--danger); font-size:0.86rem;">Unable to reach tracking server.</p>';
+      }
+    }
+
+    loadPortalData();
+  </script>
+</body>
+</html>
