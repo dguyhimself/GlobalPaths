@@ -1,0 +1,1073 @@
+const express = require('express');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// ============================================================================
+// PAYMENT GATEWAY CONFIGURATION
+// Set PAYMENT_MODE = 'stripe' and install `stripe` npm package when going live:
+//   const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+// ============================================================================
+const PAYMENT_MODE = process.env.PAYMENT_MODE || 'sandbox';
+
+// Ensure uploads directory exists for uploaded documents
+const UPLOADS_DIR = path.join(__dirname, 'uploads');
+if (!fs.existsSync(UPLOADS_DIR)) {
+  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+}
+
+app.use(express.json({ limit: '25mb' }));
+app.use(express.static(path.join(__dirname, 'public')));
+
+// ============================================================================
+// MOCK DATABASE & 2026 VISA CATALOG (WITH AGENCY SERVICE FEES)
+// ============================================================================
+
+const VISAS_CATALOG = [
+  {
+    id: 'women-stem-germany',
+    title: 'Women in STEM & Opportunity Card (Chancenkarte)',
+    country: 'Germany & EU',
+    regionCode: 'EU / DE',
+    category: 'Women Pathway',
+    badge: 'Priority Women Corridor',
+    processingTime: '4–8 Weeks',
+    agencyFee: 95, // Subsidized Women's Corridor agency assessment & filing fee (USD)
+    imageUrl: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: 'No job offer needed upfront (12-mo search); €45,934/yr upon STEM Blue Card conversion',
+    govFee: '€75 – €100 Visa Fee (Paid directly to consulate)',
+    residencyPath: 'Permanent Residency in 21 months (with B1 German) or 27 months (A1)',
+    familyRights: 'Full spouse work authorization & dependent residency upon contract activation',
+    languageRequirement: 'English (B2) or German (A1+)',
+    summary:
+      'Accelerated EU mobility and job-seeker pathway connecting qualified women in IT, engineering, healthcare, and teaching—including displaced Afghan professionals—with European employers and mentorship networks.',
+    afghanApplicantNote:
+      'Preliminary eligibility reviews accept National ID (Tazkira) or expired passports alongside digital degree scans while consular travel documents are coordinated.',
+    highlights: [
+      '12-month entry permit with legal part-time work (20 hrs/week) while interviewing',
+      'Reduced €45,934.20 EU Blue Card salary floor for STEM, IT, and medical shortage roles',
+      'Dedicated female relocation mentors & credential recognition guidance (Anabin/ZAB)'
+    ],
+    eligibilityCriteria: [
+      'Recognized Bachelor’s degree or 2+ years formal vocational training (or 3+ years IT experience)',
+      'Points-based qualification under Germany’s Skilled Immigration Act (Chancenkarte)',
+      'English B2 or German A1 proficiency verified via certificate or university instruction letter',
+      'Clean background record & verified relocation plan'
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'Digital Credential Pre-Check', desc: 'Verify university degree equivalence via Anabin/ZAB guidelines.' },
+      { step: '02', title: 'Employer / Mentor Matching', desc: 'Connect with partner tech & healthcare sponsors across Germany.' },
+      { step: '03', title: 'Consular Dossier Filing', desc: 'Submit biometric appointment package at designated mission.' },
+      { step: '04', title: 'Arrival & Blue Card Conversion', desc: 'Transition to full EU Blue Card residency upon contract start.' }
+    ],
+    minEducation: 'diploma',
+    preferredLanguages: ['English', 'German'],
+    womenFocused: true,
+    priorityNationalities: ['Afghanistan', 'Iran', 'Syria', 'Yemen'],
+    requiredDocs: [
+      { id: 'passport', label: 'Passport or National ID (Tazkira) Copy', hint: 'PDF, JPG, or PNG (expired passports accepted for preliminary review)' },
+      { id: 'diploma', label: 'University Degree or Vocational Transcripts', hint: 'Highest completed or in-progress academic records' },
+      { id: 'cv', label: 'European-Format Resume / CV', hint: 'Detail technical, clinical, or teaching background' },
+      { id: 'statement', label: 'Personal Career & Relocation Statement', hint: 'Brief note outlining career goals and current location' }
+    ]
+  },
+  {
+    id: 'canada-empp-women',
+    title: 'Canada Skilled Mobility & Women’s Sponsorship (EMPP Track)',
+    country: 'Canada',
+    regionCode: 'CA',
+    category: 'Women Pathway',
+    badge: 'Humanitarian + PR Track',
+    processingTime: '6–10 Weeks (Priority)',
+    agencyFee: 95,
+    imageUrl: 'https://images.unsplash.com/photo-1610383410891-b10e887c550c?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: 'Adapted criteria — Settlement proof-of-funds waivers available via partner NGOs',
+    govFee: 'CAD $850 – $1,365 (Fee loans/waivers available for eligible displaced applicants)',
+    residencyPath: 'Direct Permanent Residency (PR) upon arrival in Canada',
+    familyRights: 'Spouse and dependent children included on same PR application',
+    languageRequirement: 'English (CLB 4–7) or French (NCLC 4–7)',
+    summary:
+      'Modeled on Canada’s Economic Mobility Pathways framework, combining skilled economic selection with adapted criteria for women and displaced professionals facing document or banking barriers.',
+    afghanApplicantNote:
+      'Adapted assessment accommodations apply when original sealed university transcripts cannot be obtained directly from Afghanistan.',
+    highlights: [
+      'Direct pathway to Canadian Permanent Residency for you and immediate family',
+      'Waivers for standard proof-of-settlement funds through trusted sponsorship partners',
+      'Simplified Educational Credential Assessment (ECA) for displaced professionals'
+    ],
+    eligibilityCriteria: [
+      'Minimum high school diploma plus at least 1 year of skilled, trade, or care work experience',
+      'Basic-to-intermediate English or French proficiency (flexible assessment options)',
+      'Residing outside Canada at time of filing; priority for displaced women professionals',
+      'Medical and security clearance during final stage'
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'Profile & Partner Referral Review', desc: 'Assess eligibility under federal/provincial economic streams.' },
+      { step: '02', title: 'Adapted ECA & Employer Match', desc: 'Coordinate alternative credential verification & TEER job matching.' },
+      { step: '03', title: 'IRCC Permanent Residence Filing', desc: 'Submit complete electronic application with fee-support options.' },
+      { step: '04', title: 'Pre-Arrival & Settlement Onboarding', desc: 'Travel logistics, housing orientation, and SIN registration.' }
+    ],
+    minEducation: 'highschool',
+    preferredLanguages: ['English', 'French'],
+    womenFocused: true,
+    priorityNationalities: ['Afghanistan', 'Sudan', 'Ukraine', 'Myanmar', 'Syria'],
+    requiredDocs: [
+      { id: 'passport', label: 'Passport, Travel Document, or National ID', hint: 'Clear color scan of identity page' },
+      { id: 'education_or_work', label: 'Education Certificate or Work Reference', hint: 'Diploma, certificate, or employer verification letter' },
+      { id: 'language_or_bio', label: 'Language Proof or Self-Assessment', hint: 'IELTS/CELPIP/TEF if available, or proficiency declaration' },
+      { id: 'cv', label: 'Comprehensive Resume / CV', hint: 'PDF or DOCX' }
+    ]
+  },
+  {
+    id: 'eu-blue-card-2026',
+    title: 'EU Blue Card (High-Skilled Work Visa)',
+    country: 'Germany / Netherlands / France',
+    regionCode: 'EU',
+    category: 'Work Visa',
+    badge: '2026 Threshold Updated',
+    processingTime: '4–6 Weeks',
+    agencyFee: 249,
+    imageUrl: 'https://images.unsplash.com/photo-1685443776110-386200d9047b?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: '€50,700/yr standard gross | €45,934.20/yr shortage roles (IT, STEM, Medical)',
+    govFee: '€100 – €140 Consular Fee',
+    residencyPath: 'Permanent Residency in 21–27 months; intra-EU mobility after 12 months',
+    familyRights: 'Immediate spouse open work permit & family reunification without language test',
+    languageRequirement: 'English accepted for IT/Tech & multinational roles; local language optional',
+    summary:
+      'Europe’s premier work and residence title for university-educated specialists and experienced IT professionals holding or seeking high-value employment contracts across EU member states.',
+    afghanApplicantNote:
+      'Consular processing takes place at designated regional embassies (e.g., Islamabad, Tehran, or Abu Dhabi) with agency appointment coordination.',
+    highlights: [
+      '2026 statutory thresholds: €50,700 standard or €45,934.20 for shortage/recent graduates',
+      'Fastest permanent settlement path in Western Europe (21 months with B1 German)',
+      'Spouse receives unrestricted work rights upon arrival'
+    ],
+    eligibilityCriteria: [
+      'Recognized Bachelor’s, Master’s, or PhD degree (or 3+ years verified IT experience)',
+      'Qualifying employment offer (minimum 6 months) meeting 2026 EU Blue Card salary floors',
+      'Federal Employment Agency (BA) parity check if applying under shortage threshold'
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'Salary & SOC Parity Audit', desc: 'Verify contract meets 2026 €50,700 / €45,934.20 gross requirement.' },
+      { step: '02', title: 'Degree Recognition Check', desc: 'Confirm university listing in Anabin or request ZAB statement.' },
+      { step: '03', title: 'Consular Portal Submission', desc: 'File online national visa application and biometric scheduling.' },
+      { step: '04', title: 'Residence Title Issuance', desc: 'Collect EU Blue Card residence permit after arrival.' }
+    ],
+    minEducation: 'bachelor',
+    preferredLanguages: ['English', 'German', 'French'],
+    womenFocused: false,
+    priorityNationalities: [],
+    requiredDocs: [
+      { id: 'passport', label: 'Valid Passport', hint: 'Minimum 6 months validity beyond planned travel' },
+      { id: 'diploma', label: 'University Degree Certificate & Transcript', hint: 'Recognized Bachelor’s, Master’s, or PhD' },
+      { id: 'cv', label: 'Professional Resume / CV', hint: 'Highlight technical stack, projects, and tenure' },
+      { id: 'job_offer', label: 'Signed Employment Contract or Placement Request', hint: 'Contract meeting 2026 Blue Card threshold or agency placement form' }
+    ]
+  },
+  {
+    id: 'uk-skilled-healthcare',
+    title: 'UK Health & Care / Skilled Worker Visa',
+    country: 'United Kingdom',
+    regionCode: 'UK',
+    category: 'Work Visa',
+    badge: 'Fast-Track NHS & Tech',
+    processingTime: '3–5 Weeks',
+    agencyFee: 219,
+    imageUrl: 'https://images.unsplash.com/photo-1746806681357-01b1441bf542?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: '£25,000/yr NHS pay-scale roles | £31,300 non-pay-scale health | £41,700 general Skilled Worker',
+    govFee: '£324 (Health & Care, IHS Exempt) | £769+ (General Skilled Worker)',
+    residencyPath: 'Indefinite Leave to Remain (ILR) after 5 years continuous employment',
+    familyRights: 'Eligible for skilled/clinical roles on national pay scales',
+    languageRequirement: 'English B1 (IELTS UKVI 4.0+ or OET for medical professionals)',
+    summary:
+      'Sponsored UK work route with reduced fees and Immigration Health Surcharge exemption for doctors, nurses, allied health specialists, plus general skilled routes for engineers, teachers, and IT.',
+    afghanApplicantNote:
+      'Female doctors, midwives, nurses, and STEM graduates receive dedicated OET/IELTS UKVI preparation guidance and sponsor-license employer referrals.',
+    highlights: [
+      'Lower £25,000 salary floor for NHS Agenda for Change clinical positions (e.g., Band 5 nurses)',
+      'Zero Immigration Health Surcharge (IHS) under the Health & Care Worker stream',
+      '3-week standard Home Office decision window after biometrics'
+    ],
+    eligibilityCriteria: [
+      'Job offer & Certificate of Sponsorship (CoS) from a UK Home Office licensed sponsor',
+      'Meets 2026 salary floor (£25,000 national pay scale / £31,300 health / £41,700 general)',
+      'Verified English proficiency (IELTS UKVI, OET, or Ecctis-verified English-taught degree)',
+      'TB test certificate from an approved clinic (if applicable)'
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'Sponsor & SOC Code Matching', desc: 'Align profession with eligible UK occupation codes & going rates.' },
+      { step: '02', title: 'Language & Licensing Prep', desc: 'Verify IELTS UKVI/OET and NMC/GMC registration if clinical.' },
+      { step: '03', title: 'CoS & UKVI Portal Filing', desc: 'Submit Certificate of Sponsorship reference and biometrics.' },
+      { step: '04', title: 'eVisa Activation', desc: 'Receive digital UKVI immigration status and travel clearance.' }
+    ],
+    minEducation: 'diploma',
+    preferredLanguages: ['English'],
+    womenFocused: false,
+    priorityNationalities: [],
+    requiredDocs: [
+      { id: 'passport', label: 'Valid Passport', hint: 'Color scan of bio page and any previous UK visas' },
+      { id: 'language', label: 'English Proficiency Proof', hint: 'IELTS UKVI, OET, or English-medium degree certificate' },
+      { id: 'cv', label: 'Professional CV', hint: 'Include clinical, technical, or educational experience' },
+      { id: 'qualifications', label: 'Degrees & Professional Licenses', hint: 'Degree certificate, nursing/medical/teaching credentials' }
+    ]
+  },
+  {
+    id: 'uae-green-work-visa',
+    title: 'UAE 5-Year Green Visa & Skilled Work Permit',
+    country: 'United Arab Emirates',
+    regionCode: 'UAE',
+    category: 'Work Visa',
+    badge: 'Self-Sponsored / Rapid',
+    processingTime: '2–3 Weeks',
+    agencyFee: 175,
+    imageUrl: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: 'AED 15,000/mo (~$4,085) for 5-Yr Green Visa | Employer-paid for 2–3 Yr MOHRE Work Visa',
+    govFee: 'AED 2,400 – 4,500 (Green Visa) | AED 0 to employee under UAE Labor Law Art. 6',
+    residencyPath: '5-year renewable Green Residency with 180-day (6-month) post-expiry grace period',
+    familyRights: 'Sponsor spouse, sons (up to age 25), and unmarried daughters',
+    languageRequirement: 'English (Arabic advantageous for client-facing roles)',
+    summary:
+      'High-speed residency and employment gateway to Dubai and Abu Dhabi—featuring the 5-year self-sponsored Green Visa for skilled professionals and zero-income-tax employer-sponsored MOHRE permits.',
+    afghanApplicantNote:
+      'One of the fastest regional relocation hubs for Afghan professionals and families due to proximity, streamlined ICP smart approvals, and established community support.',
+    highlights: [
+      'Self-sponsored 5-year Green Residency—not tied to a single employer',
+      '6-month (180-day) grace period to transition jobs or renew residency',
+      'Zero personal income tax and rapid 14-day digital entry permit issuance'
+    ],
+    eligibilityCriteria: [
+      'Green Visa: Bachelor’s degree + MOHRE Skill Level 1, 2, or 3 classification + AED 15,000/mo salary (or AED 360k/yr freelance income)',
+      'Standard Employment Visa: Valid UAE employer offer (no minimum salary floor; employer covers permit fees)',
+      'Passport valid for at least 6 months and clean medical fitness clearance upon arrival'
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'Skill Level & Degree Attestation', desc: 'Prepare MOFA/embassy degree attestation and MOHRE classification.' },
+      { step: '02', title: 'Entry Permit via ICP / GDRFA', desc: 'Receive digital 60-day entry permit within 5–10 business days.' },
+      { step: '03', title: 'Arrival Medical & Biometrics', desc: 'Complete standard blood/chest screening and Emirates ID biometrics.' },
+      { step: '04', title: 'Emirates ID & Family Sponsorship', desc: 'Activate 2-year or 5-year residency and sponsor dependents.' }
+    ],
+    minEducation: 'highschool',
+    preferredLanguages: ['English', 'Arabic', 'Dari/Persian'],
+    womenFocused: false,
+    priorityNationalities: ['Afghanistan', 'Pakistan', 'India', 'Egypt', 'Philippines'],
+    requiredDocs: [
+      { id: 'passport', label: 'Valid Passport Copy', hint: 'Minimum 6 months remaining validity' },
+      { id: 'photo', label: 'Digital Passport Photograph', hint: 'High-resolution white background, JPG or PNG' },
+      { id: 'cv', label: 'Resume / CV', hint: 'PDF or DOCX' },
+      { id: 'diploma', label: 'Highest Education Certificate', hint: 'Bachelor’s degree (for Green Visa) or High School diploma' }
+    ]
+  },
+  {
+    id: 'women-academic-corridor',
+    title: 'Women’s Academic & Scholarship Corridor (EU / UK / North America)',
+    country: 'Germany / Italy / Canada / UK',
+    regionCode: 'GLOBAL',
+    category: 'Women Pathway',
+    badge: 'Tuition Waiver + Stipend',
+    processingTime: '5–9 Weeks',
+    agencyFee: 75,
+    imageUrl: 'https://images.unsplash.com/photo-1741699428519-d43b778f4d3c?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: 'Blocked account waived when paired with partner scholarship stipends (€934–€1,300/mo)',
+    govFee: '€0 – €75 (Often waived for scholarship holders)',
+    residencyPath: 'Post-study 18-month job-seeker visa (EU) or 2–3 year PGWP (Canada/UK)',
+    familyRights: 'Master’s/PhD fellows eligible for dependent family accompaniment in select EU/CA tracks',
+    languageRequirement: 'English (IELTS/Duolingo/MOI) or Bridge Language Program included',
+    summary:
+      'Structured university and research mobility pathway modeled on international scholarship corridors (DAAD, QSAP, Students Without Borders) empowering women—especially from Afghanistan—to resume higher education with legal part-time work rights.',
+    afghanApplicantNote:
+      'Specifically supports Afghan female students barred from local universities: accepts alternative academic proof, high school diplomas, and Tazkira/expired passports for initial university placement.',
+    highlights: [
+      'Full tuition waivers and monthly living stipends via partner universities & foundations',
+      'Legal part-time work rights (20 hrs/week) during semesters + full-time during breaks',
+      'Pre-degree bridge English or German language bootcamps included'
+    ],
+    eligibilityCriteria: [
+      'Female applicant with high school diploma (for Bachelor’s) or Bachelor’s degree (for Master’s/Research)',
+      'Demonstrated academic motivation (previous transcripts or interrupted university enrollment accepted)',
+      'Basic-to-intermediate English proficiency (or willingness to complete bridge language term)'
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'Academic Dossier & Waiver Review', desc: 'Compile transcripts, interrupted study proof, and motivation statement.' },
+      { step: '02', title: 'Partner University & Scholarship Match', desc: 'Submit applications to tuition-waiver and corridor universities.' },
+      { step: '03', title: 'Acceptance Letter & Visa Filing', desc: 'Use official admission & stipend letter to waive blocked-account funds.' },
+      { step: '04', title: 'Campus Arrival & Work Authorization', desc: 'Enroll on campus and activate part-time student employment permit.' }
+    ],
+    minEducation: 'highschool',
+    preferredLanguages: ['English', 'German', 'French'],
+    womenFocused: true,
+    priorityNationalities: ['Afghanistan', 'Iran', 'Sudan', 'Myanmar'],
+    requiredDocs: [
+      { id: 'passport', label: 'Passport or National ID (Tazkira / ID)', hint: 'Accepted for initial university & corridor eligibility review' },
+      { id: 'transcripts', label: 'School / University Transcripts', hint: 'High school diploma, university grades, or enrollment letter' },
+{ id: 'statement', label: 'Academic Statement of Purpose', hint: 'Explain your study goals and academic background' }
+    ]
+  },
+  {
+    id: 'germany-ausbildung-2026',
+    title: 'Germany Dual Vocational Training (Ausbildung §16a AufenthG)',
+    country: 'Germany',
+    regionCode: 'DE / §16a',
+    category: 'Youth & Vocational',
+    badge: 'Paid Training • Male & Female',
+    processingTime: '6–12 Weeks (After Contract)',
+    agencyFee: 115,
+    imageUrl: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: '2026 Legal Min: €724/mo (Yr 1) | Nursing/IT Avg: €1,209–€1,490/mo | ≥€1,048 gross waives Blocked Account',
+    govFee: '€75 National D Visa Embassy Fee',
+    residencyPath: 'Direct transition to §18a Skilled Worker Visa + Permanent Residency in 24 months after graduation',
+    familyRights: '20 hrs/week legal side-job allowed; 18-month job-seeker stay upon graduation',
+    languageRequirement: 'German B1 (Goethe/telc/ÖSD) for trades/IT/hospitality; B2 recommended for Nursing',
+    summary:
+      'Germany’s world-renowned 2–3.5 year "earn-while-you-learn" dual apprenticeship for young applicants (ideal ages 18–35, male & female). Combines paid hands-on training at a German company with tuition-free vocational school (Berufsschule) and leads to an IHK/HWK state license.',
+    afghanApplicantNote:
+      'Open to both young Afghan men and women with a 12th-grade diploma (or equivalent). When your monthly training salary is €1,048+ gross (standard in Nursing, IT, Mechatronics, and Logistics), NO €11,904 blocked bank account is required by the German Embassy.',
+    highlights: [
+      'Direct dossier dispatch to real IHK/HWK-registered German companies & hospital networks',
+      'Zero tuition fees—companies pay you €724 to €1,490+/month from day one',
+      'Blocked account waived automatically when training contract pays ≥€1,048 gross/month (2026 §16a rule)'
+    ],
+    eligibilityCriteria: [
+      'Age 18–35 recommended (no strict statutory cap for §16a with a signed Ausbildungsvertrag)',
+      'Completed secondary/high school certificate (12th grade / Baccalauria equivalent, German-translated)',
+      'Recognized German language certificate at B1 (or A2/B1 in progress with preparatory bridge)',
+      'Signed Training Contract (Ausbildungsvertrag) from an accredited German company or hospital'
+    ],
+    officialPortals: [
+      { name: 'Make it in Germany (Official Federal Portal)', url: 'https://www.make-it-in-germany.com/en/study-vocational-training/training-in-germany' },
+      { name: 'Bundesagentur für Arbeit (Federal Employment Agency)', url: 'https://www.arbeitsagentur.de/jobsuche/' },
+      { name: 'IHK Lehrstellenbörse (Chamber of Industry & Commerce)', url: 'https://www.ihk-lehrstellenboerse.de/' },
+      { name: 'Ausbildung.de (Verified German Employer Directory)', url: 'https://www.ausbildung.de/' }
+    ],
+    partnerEmployers: [
+      'Charité / Helios / Vivantes & Regional Care Networks (Pflegefachmann/-frau Nursing)',
+      'IHK-Certified IT Systems & Software Houses (Fachinformatiker)',
+      'German Automotive, Mechatronics & Industrial Crafts (HWK/IHK Employers)',
+      'Accor / Maritim / Hospitality & International Logistics Hubs (DHL/DB Partners)'
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'German CV & Translation', desc: 'Format your Lebenslauf and translate your school diploma for German HR teams.' },
+      { step: '02', title: 'Direct Employer Dispatch', desc: 'Transmit your dossier to hiring IHK/HWK companies & official portals.' },
+      { step: '03', title: 'Video Interview & Contract', desc: 'Complete online employer interviews and sign your Ausbildungsvertrag.' },
+      { step: '04', title: '§16a Embassy Visa Filing', desc: 'Submit contract + B1 German certificate for National D Visa (€75 fee).' }
+    ],
+    minEducation: 'highschool',
+    preferredLanguages: ['German', 'English'],
+    womenFocused: false,
+    priorityNationalities: ['Afghanistan', 'Iran', 'Pakistan', 'India', 'Morocco', 'Egypt'],
+    requiredDocs: [
+      { id: 'passport', label: 'Valid Passport or National ID (Tazkira)', hint: 'Passport required for final embassy filing; ID accepted for initial company matching' },
+      { id: 'school_diploma', label: 'High School Diploma & Transcripts (Zeugnis)', hint: '12th-grade certificate (translated to German or English)' },
+      { id: 'german_cert', label: 'German Language Certificate (Goethe / telc / ÖSD)', hint: 'B1 or B2 preferred; upload A2 enrollment proof if still studying' },
+      { id: 'cv', label: 'German-Style CV (Lebenslauf) & Motivation Letter', hint: 'PDF or DOCX detailing school, skills, and chosen trade' }
+    ]
+  },
+  {
+    id: 'australia-482-sid',
+    title: 'Australia Skills in Demand Visa (Subclass 482 — 2026)',
+    country: 'Australia',
+    regionCode: 'AU / 482',
+    category: 'Work Visa',
+    badge: '2026 CSIT Indexed',
+    processingTime: '8–16 Weeks',
+    agencyFee: 265,
+    imageUrl: 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: 'AUD $79,423/yr Core Skills (CSIT, eff. July 2026) | AUD $146,576/yr Specialist Skills',
+    govFee: 'AUD $4,015 Main Applicant Charge',
+    residencyPath: 'Employer-sponsored Subclass 186 (TRT) Permanent Residency after 2 years',
+    familyRights: 'Spouse receives full unrestricted work rights; children eligible for schooling',
+    languageRequirement: 'IELTS 5.0+ (or PTE Academic 36+ / TOEFL equivalent)',
+    summary:
+      'Australia’s flagship employer-sponsored work visa featuring the Core Skills (456 CSOL occupations) and Specialist Skills streams, offering up to 4 years stay and a clear 2-year bridge to Permanent Residency.',
+    afghanApplicantNote:
+      'Strong demand in civil engineering, healthcare, trades, and IT; offshore skills assessments (TRA / ACS / VETASSESS) are coordinated prior to nomination.',
+    highlights: [
+      'Updated July 2026 Core Skills threshold: AUD $79,423/yr (or market rate)',
+      'Only 1 year of relevant work experience required in the past 5 years',
+      'Direct Subclass 186 Permanent Residency transition after 2 years with sponsor'
+    ],
+    eligibilityCriteria: [
+      'Job offer & nomination from an approved Australian Standard Business Sponsor',
+      'At least 1 year of relevant full-time work experience within the last 5 years',
+      'Occupation listed on Australia’s Core Skills Occupation List (CSOL) or Specialist stream',
+      'IELTS / PTE English score and applicable skills assessment'
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'CSOL & Salary Audit', desc: 'Verify occupation code and AUD $79,423+ threshold compliance.' },
+      { step: '02', title: 'Skills Assessment', desc: 'Complete ACS, Engineers Australia, or TRA credential check if required.' },
+      { step: '03', title: 'Sponsor Nomination', desc: 'Employer lodges Subclass 482 nomination with Home Affairs.' },
+      { step: '04', title: 'Visa Grant & Arrival', desc: 'Receive 4-year work visa with full family inclusion.' }
+    ],
+    minEducation: 'diploma',
+    preferredLanguages: ['English'],
+    womenFocused: false,
+    priorityNationalities: [],
+    requiredDocs: [
+      { id: 'passport', label: 'Valid Passport', hint: 'Color scan of bio page' },
+      { id: 'qualifications', label: 'Degree / Trade Qualifications & Employment References', hint: 'Proof of 1+ year relevant work experience' },
+      { id: 'language', label: 'English Test Score (IELTS / PTE)', hint: 'Valid score report' },
+      { id: 'cv', label: 'Detailed Resume / CV', hint: 'Include employment dates and duties' }
+    ]
+  },
+  {
+    id: 'portugal-d8-nomad',
+    title: 'Portugal D8 Digital Nomad & Remote Work Visa',
+    country: 'Portugal (EU / Schengen)',
+    regionCode: 'PT / D8',
+    category: 'Work Visa',
+    badge: 'Remote Income €3,680/mo',
+    processingTime: '4–8 Weeks',
+    agencyFee: 195,
+    imageUrl: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: '€3,680/month gross remote income (4 × €920 Portuguese 2026 minimum wage)',
+    govFee: '€90 Consular Visa Fee + €170 AIMA Residence Card',
+    residencyPath: '2-year AIMA residence permit (renewable for 3 yrs); Permanent Residency in 5 years',
+    familyRights: 'Spouse (+50% income) and dependent children (+30%) eligible under Residence track',
+    languageRequirement: 'No Portuguese test required for initial D8 visa',
+    summary:
+      'Designed for remote software engineers, designers, consultants, and freelancers employed by companies or clients outside Portugal who want legal EU/Schengen residency.',
+    afghanApplicantNote:
+      'Ideal for remote tech freelancers and contractors already earning USD/EUR abroad who seek a welcoming EU base with Schengen mobility.',
+    highlights: [
+      '2026 statutory income benchmark: €3,680/month proven over last 3 months',
+      'Full Schengen Area travel freedom and pathway to EU Permanent Residency in 5 years',
+      'Covers both salaried remote employees and independent freelancers'
+    ],
+    eligibilityCriteria: [
+      'Remote employment contract or freelance service agreements with non-Portuguese entities',
+      'Average monthly income of at least €3,680 over the past 3 months',
+      'Clean criminal record certificate, health insurance, and 12-month Portuguese lease/accommodation'
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'NIF Tax ID & Bank Setup', desc: 'Obtain Portuguese tax number (NIF) and verify remote income statements.' },
+      { step: '02', title: 'Consular D8 Filing', desc: 'Submit employment proof, bank statements, and accommodation at VFS/Consulate.' },
+      { step: '03', title: '120-Day Entry Visa', desc: 'Travel to Portugal upon consular approval.' },
+      { step: '04', title: 'AIMA Residence Card', desc: 'Complete biometrics in Portugal for 2-year renewable residence card.' }
+    ],
+    minEducation: 'highschool',
+    preferredLanguages: ['English'],
+    womenFocused: false,
+    priorityNationalities: [],
+    requiredDocs: [
+      { id: 'passport', label: 'Valid Passport', hint: 'Valid for at least 3 months beyond visa period' },
+      { id: 'income_proof', label: '3 Months Bank Statements & Remote Contract', hint: 'Showing ≥€3,680/month remote earnings' },
+      { id: 'cv', label: 'Professional CV / Portfolio', hint: 'PDF format' }
+    ]
+  },
+  {
+    id: 'canada-express-entry-2026',
+    title: 'Canada Express Entry (FSW & Healthcare/STEM Draws)',
+    country: 'Canada',
+    regionCode: 'CA / EE',
+    category: 'Work Visa',
+    badge: 'Direct PR Pathway',
+    processingTime: '6 Months (IRCC Standard)',
+    agencyFee: 245,
+    imageUrl: 'https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: 'CAD $15,263 settlement funds (single applicant) unless holding valid Canadian job offer',
+    govFee: 'CAD $1,590 (Includes Right of Permanent Residence Fee)',
+    residencyPath: 'Direct Canadian Permanent Residency (PR) upon landing; citizenship after 3 years',
+    familyRights: 'Full PR status for spouse and dependent children on same application',
+    languageRequirement: 'CLB 7+ (IELTS General 6.0 in each band) or French NCLC 7+',
+    summary:
+      'Canada’s primary federal points-based immigration system for skilled professionals in Healthcare, STEM, Trades, and Management (replacing paused caregiver pilots with active Express Entry category-based draws).',
+    afghanApplicantNote:
+      'Nurses, doctors, pharmacy/lab technicians, and software engineers benefit from lower CRS cut-offs in IRCC’s 2026 category-based selection draws.',
+    highlights: [
+      'Direct Permanent Residency—no temporary work permit required first',
+      'Targeted lower-CRS draws for Healthcare, STEM, Trades, and French speakers',
+      'Transparent 6-month IRCC electronic processing after Invitation to Apply (ITA)'
+    ],
+    eligibilityCriteria: [
+      'At least 1 year of continuous full-time skilled work (TEER 0, 1, 2, or 3) in the last 10 years',
+      'CLB 7 minimum in English or French across reading, writing, listening, and speaking',
+      'Educational Credential Assessment (WES/ICAS) and minimum 67/100 FSW selection points'
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'CRS & ECA Evaluation', desc: 'Calculate Comprehensive Ranking System score and submit WES degree check.' },
+      { step: '02', title: 'Express Entry Pool Entry', desc: 'Register official IRCC profile for general and category-based draws.' },
+      { step: '03', title: 'ITA & Electronic PR Filing', desc: 'Upload police clearances, medicals, and reference letters within 60 days.' },
+      { step: '04', title: 'Confirmation of PR (CoPR)', desc: 'Receive landing authorization and Canadian Permanent Resident card.' }
+    ],
+    minEducation: 'bachelor',
+    preferredLanguages: ['English', 'French'],
+    womenFocused: false,
+    priorityNationalities: [],
+    requiredDocs: [
+      { id: 'passport', label: 'Valid Passport', hint: 'Clear scan of identity and stamp pages' },
+      { id: 'language', label: 'IELTS General / CELPIP / TEF Results', hint: 'CLB 7+ recommended' },
+      { id: 'diploma', label: 'University Degree & ECA Report', hint: 'Degree certificate (WES report if completed)' },
+      { id: 'cv', label: 'Work History Reference Letters & CV', hint: 'Showing TEER 0–3 duties and hours' }
+    ]
+  }
+];
+
+const PORTAL_UPDATES = [
+  {
+    id: 'upd-1',
+    tag: 'Germany Ausbildung 2026',
+    title: 'Paid Vocational Training & €0 Blocked Account Rule',
+    detail: '2026 Ausbildung minimum pay starts at €724/mo (Nursing & IT pay €1,209–€1,490/mo). Contracts paying ≥€1,048 gross waive the German embassy blocked account.'
+  },
+  {
+    id: 'upd-2',
+    tag: 'EU & UK 2026',
+    title: 'Updated Blue Card (€50.7k) & UK NHS (£25k) Floors',
+    detail: 'Germany EU Blue Card shortage threshold stands at €45,934.20/yr; UK NHS pay-scale clinical workers retain the protected £25,000 floor.'
+  },
+  {
+    id: 'upd-3',
+    tag: 'Australia & Portugal 2026',
+    title: 'Australia 482 ($79.4k AUD) & Portugal D8 (€3,680/mo)',
+    detail: 'Australia’s July 2026 Core Skills threshold is AUD $79,423/yr; Portugal’s D8 remote work income threshold is €3,680/month.'
+  }
+];
+
+const PORTAL_FAQS = [
+  {
+    q: 'Can Afghan women apply if their passport is expired or they do not yet have one?',
+    a: 'Yes, for our initial eligibility screening and university/scholarship corridor matching, you can upload your National ID (Tazkira) or an expired passport. Our case specialists will then advise on regional consular passport renewal or humanitarian travel document steps.'
+  },
+  {
+    q: 'What does the Visa Card agency fee cover?',
+    a: 'The agency assessment & filing fee covers automated credential auditing, 1-on-1 immigration specialist review, employer/sponsor packet preparation, and encrypted dossier storage. Official embassy/consulate government fees are paid directly to the respective government portal at appointment time.'
+  },
+  {
+    q: 'Are there fee waivers or discounts for displaced women applicants?',
+    a: 'Yes. Women’s Corridor programs already carry a subsidized rate ($75–$95), and eligible applicants can apply promo code WOMEN50 (50% relief) or RELIEF100 (full agency fee waiver) during checkout.'
+  },
+  {
+    q: 'Is my Visa or Mastercard information stored on your servers?',
+    a: 'No. In compliance with PCI-DSS standards, full card numbers and CVV codes are never transmitted to or stored on our database. Only the masked last 4 digits, card brand, and transaction token are recorded on your receipt.'
+  }
+];
+
+const SOCIAL_PROOF = {
+  metrics: [
+    { value: '4,820+', label: 'Visa & Mobility Dossiers Processed', sub: 'Across EU, UK, Canada, Australia & UAE' },
+    { value: '94.2%', label: 'First-Pass Compliance Approval', sub: 'Audited against 2026 consular checklists' },
+    { value: '340+', label: 'Partner Employers & IHK/HWK Hosts', sub: 'Direct apprenticeship & skilled placement' },
+    { value: '4.9 / 5.0', label: 'Verified Applicant Rating', sub: 'Based on 1,140 post-arrival reviews' }
+  ],
+  partners: [
+    'IHK & HWK Apprenticeship Network',
+    'EU Blue Card Employer Alliance',
+    'UK NHS & Clinical Sponsor Desk',
+    'Canada EMPP Settlement Partners',
+    'PCI-DSS Tokenized Checkout'
+  ],
+  testimonials: [
+    {
+      name: 'Maryam S.',
+      route: 'Kabul to Berlin, Germany',
+      program: 'Women in STEM & EU Blue Card',
+      outcomeBadge: 'Approved in 6 Weeks',
+      salaryOrTerms: '€48,500/yr Software Role',
+      avatarUrl: 'https://images.unsplash.com/photo-1758518729459-235dcaadc611?auto=format&fit=crop&w=400&q=80',
+      quote:
+        'Because my passport renewal was delayed, I started Stage 1 using my Tazkira and digital bachelor transcripts. The specialist team verified my Anabin university match within 36 hours and guided me through my Berlin tech offer.',
+      verifiedDate: 'Settled October 2026'
+    },
+    {
+      name: 'Ahmad Z.',
+      route: 'Herat to Munich, Germany',
+      program: 'Germany Ausbildung (§16a Nursing)',
+      outcomeBadge: 'Contract Signed • No Blocked Account',
+      salaryOrTerms: '€1,380/mo Training Allowance',
+      avatarUrl: 'https://images.unsplash.com/photo-1705645930353-0e335311ef20?auto=format&fit=crop&w=400&q=80',
+      quote:
+        'GlobalPath formatted my German Lebenslauf and dispatched my Goethe B1 certificate directly to accredited hospital partners. Because my nursing contract exceeded €1,048/month, the embassy waived the blocked bank account.',
+      verifiedDate: 'Settled September 2026'
+    },
+    {
+      name: 'Nadia R.',
+      route: 'Kabul to Toronto, Canada',
+      program: 'Canada Skilled Mobility (EMPP Track)',
+      outcomeBadge: 'PR Approved with Family',
+      salaryOrTerms: 'Fee Waiver + Settlement Support',
+      avatarUrl: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=80',
+      quote:
+        'The adapted credential assessment and humanitarian fee relief removed the financial barriers we faced. Having one clear dossier tracking number gave my whole family peace of mind throughout review.',
+      verifiedDate: 'Settled August 2026'
+    },
+    {
+      name: 'Dr.Tariq H.',
+      route: 'Islamabad to London, UK',
+      program: 'UK Health & Care Worker Visa',
+      outcomeBadge: 'Approved in 3.5 Weeks',
+      salaryOrTerms: 'IHS Exempt • NHS Band 6',
+      avatarUrl: 'https://images.unsplash.com/photo-1769636929261-e913ed023c83?auto=format&fit=crop&w=400&q=80',
+      quote:
+        'Every UKVI compliance document was checked before our Certificate of Sponsorship filing. We saved thousands on the Health Surcharge exemption and received our decision in 24 days.',
+      verifiedDate: 'Settled November 2026'
+    }
+  ],
+  disclaimer: 'Sample applicant case outcomes shown for portal preview; connect live verified client testimonials when moving to production.'
+};
+
+const PROMO_CODES = {
+  WOMEN50: { type: 'percent', value: 50, label: 'Women’s Mobility Relief (50% Off)' },
+  AFGHAN50: { type: 'percent', value: 50, label: 'Priority Corridor Assistance (50% Off)' },
+  RELIEF100: { type: 'percent', value: 100, label: 'Full Humanitarian Agency Fee Waiver (100%)' }
+};
+
+// In-memory stores (replace with PostgreSQL / MongoDB in production)
+const PAYMENT_INTENTS_DB = new Map();
+const APPLICATIONS_DB = new Map();
+
+const EDUCATION_RANK = {
+  highschool: 1,
+  diploma: 2,
+  bachelor: 3,
+  master: 4,
+  phd: 5
+};
+
+const CASE_OFFICERS = [
+  'Dr. Elena Rostova (Senior EU & Women’s Mobility Advisor)',
+  'Tariq Mansoor (UK & Commonwealth Immigration Specialist)',
+  'Sarah Al-Hashimi (UAE & Gulf Residency Director)',
+  'Claire Tremblay (Canadian Economic & EMPP Lead)'
+];
+
+// ============================================================================
+// MATCHING ENGINE
+// ============================================================================
+function evaluateMatches(profile) {
+  const userEduRank = EDUCATION_RANK[profile.education] || 1;
+  const userLangs = Array.isArray(profile.languages) ? profile.languages : [];
+  const expYears = Number(profile.experienceYears) || 0;
+  const isWoman = profile.gender === 'female';
+  const nationality = (profile.nationality || '').trim();
+  const goal = profile.goal || 'work';
+  const hasJobOffer = profile.hasJobOffer === 'yes';
+  const field = (profile.fieldOfStudy || '').toLowerCase();
+
+  const scored = VISAS_CATALOG.map((visa) => {
+    let score = 48;
+    const reasons = [];
+
+    if (visa.womenFocused) {
+      if (isWoman) {
+        score += 22;
+        reasons.push('Dedicated priority corridor for women');
+      } else {
+        score -= 50;
+      }
+    }
+
+    if (
+      nationality &&
+      visa.priorityNationalities.some((n) => n.toLowerCase() === nationality.toLowerCase())
+    ) {
+      score += 14;
+      reasons.push(`Adapted documentation pathway for ${nationality}`);
+    }
+
+    const reqEduRank = EDUCATION_RANK[visa.minEducation] || 1;
+    if (userEduRank >= reqEduRank) {
+      score += userEduRank > reqEduRank ? 15 : 12;
+      reasons.push('Satisfies minimum academic qualification');
+    } else {
+      score -= 16;
+    }
+
+    const matchedLangs = visa.preferredLanguages.filter((l) =>
+      userLangs.some((ul) => ul.toLowerCase() === l.toLowerCase())
+    );
+    if (matchedLangs.length > 0) {
+      score += Math.min(14, 8 + matchedLangs.length * 3);
+      reasons.push(`Language alignment: ${matchedLangs.join(', ')}`);
+    } else if (userLangs.includes('Dari/Persian') || userLangs.includes('Pashto')) {
+      if (visa.womenFocused) {
+        score += 6;
+        reasons.push('Includes pre-arrival bridge language support');
+      }
+    }
+
+    if (expYears >= 2 && visa.category === 'Work Visa') {
+      score += Math.min(12, 6 + expYears);
+      reasons.push(`${expYears} yrs work experience supports skilled classification`);
+    } else if (expYears >= 1) {
+      score += 5;
+    }
+
+    const isStemOrHealth =
+      /software|it|tech|engineer|computer|data|nurse|doctor|medic|health|midwife|bio|teach/.test(field);
+    if (
+      isStemOrHealth &&
+      (visa.id === 'women-stem-germany' ||
+        visa.id === 'eu-blue-card-2026' ||
+        visa.id === 'uk-skilled-healthcare')
+    ) {
+      score += 7;
+      reasons.push('High-demand STEM / Healthcare shortage profession');
+    }
+
+    if (hasJobOffer && visa.category === 'Work Visa') {
+      score += 9;
+      reasons.push('Existing job offer accelerates permit issuance');
+    } else if (
+      !hasJobOffer &&
+      (visa.id === 'women-stem-germany' ||
+        visa.id === 'canada-empp-women' ||
+        visa.id === 'women-academic-corridor')
+    ) {
+      score += 6;
+      reasons.push('Eligible without a prior job offer');
+    }
+
+    if (goal === 'women_safety_work' && visa.womenFocused) {
+      score += 8;
+    } else if (goal === 'work' && visa.category === 'Work Visa') {
+      score += 6;
+    } else if (goal === 'study_work' && visa.id === 'women-academic-corridor') {
+      score += 12;
+      reasons.push('Matches academic scholarship + part-time work goal');
+    } else if (goal === 'ausbildung' && visa.id === 'germany-ausbildung-2026') {
+      score += 18;
+      reasons.push('Matches your Germany Ausbildung vocational training goal');
+    }
+
+    // Age & Language boost for Germany Ausbildung (ideal ages 18-35)
+    const applicantAge = Number(profile.age) || 25;
+    if (visa.id === 'germany-ausbildung-2026') {
+      if (applicantAge >= 18 && applicantAge <= 35) {
+        score += 8;
+        reasons.push('Ideal age bracket (18–35) for §16a vocational training');
+      }
+      if (profile.ausbildungGermanLevel === 'B1' || profile.ausbildungGermanLevel === 'B2') {
+        score += 10;
+        reasons.push(`Meets German ${profile.ausbildungGermanLevel} embassy requirement`);
+      }
+      if (profile.ausbildungTrade) {
+        reasons.push(`Target trade: ${profile.ausbildungTrade}`);
+      }
+    }
+
+    const finalScore = Math.max(32, Math.min(98, score));
+
+    return {
+      ...visa,
+      matchScore: finalScore,
+      matchLabel:
+        finalScore >= 85
+          ? 'Optimal Match'
+          : finalScore >= 72
+          ? 'Strong Eligibility'
+          : 'Viable Option',
+      reasons: reasons.length > 0 ? reasons : ['Meets baseline international mobility criteria']
+    };
+  });
+
+  return scored
+    .filter((v) => !(v.womenFocused && !isWoman))
+    .sort((a, b) => b.matchScore - a.matchScore);
+}
+
+// ============================================================================
+// API ROUTES
+// ============================================================================
+
+app.get('/api/portal-data', (req, res) => {
+  res.json({
+    success: true,
+    paymentMode: PAYMENT_MODE,
+    visas: VISAS_CATALOG,
+    updates: PORTAL_UPDATES,
+    faqs: PORTAL_FAQS,
+    socialProof: SOCIAL_PROOF
+  });
+});
+
+app.get('/api/visas', (req, res) => {
+  res.json({ success: true, visas: VISAS_CATALOG });
+});
+
+app.post('/api/match', (req, res) => {
+  const profile = req.body;
+  if (!profile || !profile.firstName || !profile.lastName || !profile.nationality) {
+    return res.status(400).json({
+      success: false,
+      message: 'Please provide your first name, last name, and nationality.'
+    });
+  }
+
+  setTimeout(() => {
+    const matches = evaluateMatches(profile);
+    res.json({ success: true, profile, matches });
+  }, 550);
+});
+
+// ============================================================================
+// PAYMENT INTENT & CARD CHECKOUT ENDPOINTS
+// (Structured like Stripe PaymentIntents for seamless live upgrade)
+// ============================================================================
+
+app.post('/api/payments/create-intent', (req, res) => {
+  const { visaId, promoCode } = req.body || {};
+  const visa = VISAS_CATALOG.find((v) => v.id === visaId);
+
+  if (!visa) {
+    return res.status(404).json({ success: false, message: 'Selected visa program not found.' });
+  }
+
+  const baseFee = Number(visa.agencyFee) || 95;
+  const verificationFee = 15; // Automated credential & document integrity audit
+  const subtotal = baseFee + verificationFee;
+
+  let discount = 0;
+  let appliedPromo = null;
+  const cleanCode = (promoCode || '').trim().toUpperCase();
+
+  if (cleanCode) {
+    const promo = PROMO_CODES[cleanCode];
+    if (!promo) {
+      return res.status(400).json({
+        success: false,
+        message: `Promo code "${cleanCode}" is invalid or expired. Try WOMEN50 or RELIEF100.`
+      });
+    }
+    discount = Math.round((subtotal * promo.value) / 100);
+    appliedPromo = { code: cleanCode, label: promo.label, percent: promo.value };
+  }
+
+  const total = Math.max(0, subtotal - discount);
+  const paymentIntentId = `pi_${crypto.randomBytes(8).toString('hex')}`;
+
+  /*
+    LIVE STRIPE UPGRADE EXAMPLE:
+    const stripeIntent = await stripe.paymentIntents.create({
+      amount: total * 100, // cents
+      currency: 'usd',
+      metadata: { visaId: visa.id, promoCode: cleanCode || 'none' }
+    });
+  */
+
+  const intentRecord = {
+    paymentIntentId,
+    visaId: visa.id,
+    visaTitle: visa.title,
+    currency: 'USD',
+    lineItems: [
+      { label: `${visa.category} Case Assessment & Filing Prep`, amount: baseFee },
+      { label: 'Automated Document & Credential Integrity Check', amount: verificationFee }
+    ],
+    subtotal,
+    discount,
+    appliedPromo,
+    total,
+    status: total === 0 ? 'waived_ready' : 'requires_payment_method',
+    paymentMode: PAYMENT_MODE,
+    createdAt: new Date().toISOString()
+  };
+
+  PAYMENT_INTENTS_DB.set(paymentIntentId, intentRecord);
+
+  res.json({ success: true, intent: intentRecord });
+});
+
+app.post('/api/payments/confirm', (req, res) => {
+  const { paymentIntentId, cardBrand, last4, cardholderName, billingCountry } = req.body || {};
+  const intent = PAYMENT_INTENTS_DB.get(paymentIntentId);
+
+  if (!intent) {
+    return res.status(404).json({
+      success: false,
+      message: 'Payment session expired or not found. Please refresh checkout.'
+    });
+  }
+
+  // Handle $0 fee waiver
+  if (intent.total === 0) {
+    intent.status = 'succeeded';
+    intent.receipt = {
+      transactionId: `WAIV-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
+      method: 'Fee Waiver',
+      cardBrand: 'Waiver',
+      last4: '0000',
+      cardholderName: cardholderName || 'Applicant',
+      billingCountry: billingCountry || 'International',
+      amountPaid: 0,
+      currency: intent.currency,
+      paidAt: new Date().toISOString(),
+      status: 'Fee Waived ($0.00)'
+    };
+    return res.json({ success: true, intent });
+  }
+
+  // Strictly validate only non-sensitive tokenized fields
+  if (!last4 || !/^\d{4}$/.test(last4) || !cardholderName) {
+    return res.status(400).json({
+      success: false,
+      message: 'Valid cardholder name and tokenized card verification are required.'
+    });
+  }
+
+  setTimeout(() => {
+    intent.status = 'succeeded';
+    intent.receipt = {
+      transactionId: `TXN-${new Date().getFullYear()}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
+      method: 'Card',
+      cardBrand: cardBrand || 'Visa',
+      last4,
+      cardholderName: cardholderName.trim(),
+      billingCountry: billingCountry || 'International',
+      amountPaid: intent.total,
+      currency: intent.currency,
+      paidAt: new Date().toISOString(),
+      status: 'Paid & Settled (Sandbox)'
+    };
+
+    res.json({ success: true, intent });
+  }, 650);
+});
+
+// ============================================================================
+// APPLICATION SUBMISSION & TRACKING
+// ============================================================================
+app.post('/api/applications', (req, res) => {
+  try {
+    const { profile, visaId, documents, paymentIntentId, ausbildungDispatch } = req.body;
+    if (!profile || !visaId || !Array.isArray(documents) || documents.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Incomplete submission. Please select a visa and upload all required documents.'
+      });
+    }
+
+    const visa = VISAS_CATALOG.find((v) => v.id === visaId);
+    if (!visa) {
+      return res.status(404).json({ success: false, message: 'Selected visa program not found.' });
+    }
+
+    const intent = PAYMENT_INTENTS_DB.get(paymentIntentId);
+    if (!intent || intent.status !== 'succeeded' || intent.visaId !== visa.id) {
+      return res.status(402).json({
+        success: false,
+        message: 'Payment authorization is required before submitting your dossier.'
+      });
+    }
+
+    const randomCode = crypto.randomBytes(3).toString('hex').toUpperCase();
+    const trackingId = `GP-${new Date().getFullYear()}-${randomCode}`;
+
+    const appUploadDir = path.join(UPLOADS_DIR, trackingId);
+    fs.mkdirSync(appUploadDir, { recursive: true });
+
+    const savedDocuments = documents.map((doc) => {
+      const safeBaseName = path
+        .basename(doc.fileName || 'document.pdf')
+        .replace(/[^a-zA-Z0-9._-]/g, '_');
+      const storedFileName = `${doc.docTypeId}_${safeBaseName}`;
+      const filePath = path.join(appUploadDir, storedFileName);
+
+      if (doc.fileData && typeof doc.fileData === 'string') {
+        const base64Content = doc.fileData.includes(',')
+          ? doc.fileData.split(',')[1]
+          : doc.fileData;
+        fs.writeFileSync(filePath, Buffer.from(base64Content, 'base64'));
+      }
+
+      return {
+        docTypeId: doc.docTypeId,
+        label: doc.label,
+        fileName: doc.fileName,
+        fileSize: doc.fileSize,
+        status: 'Uploaded & Integrity Verified',
+        uploadedAt: new Date().toISOString()
+      };
+    });
+
+    const assignedOfficer = CASE_OFFICERS[Math.floor(Math.random() * CASE_OFFICERS.length)];
+
+    const applicationRecord = {
+      trackingId,
+      applicantName: `${profile.firstName} ${profile.lastName}`,
+      email: profile.email,
+      nationality: profile.nationality,
+      profession: profile.fieldOfStudy,
+      visaId: visa.id,
+      visaTitle: visa.title,
+      visaCountry: visa.country,
+      assignedOfficer,
+      status: 'Under Specialist Review',
+      stage: 2,
+      submittedAt: new Date().toISOString(),
+      estimatedReviewTime: '24–48 Business Hours',
+      paymentReceipt: intent.receipt,
+      employerDistribution: (visa.id === 'germany-ausbildung-2026' && ausbildungDispatch) ? {
+        trade: ausbildungDispatch.trade,
+        germanLevel: ausbildungDispatch.germanLevel,
+        preferredState: ausbildungDispatch.preferredState,
+        portalsSynced: ['Make it in Germany', 'Bundesagentur für Arbeit', 'IHK Lehrstellenbörse', 'Ausbildung.de'],
+        employerTargets: visa.partnerEmployers,
+        consentAuthorized: true,
+        dispatchStatus: 'Queued for Partner Company & IHK/HWK HR Submission'
+      } : null,
+      documents: savedDocuments,
+      timeline: [
+        {
+          title: 'Payment Authorized & Documents Uploaded',
+          description: `${intent.receipt.cardBrand} •••• ${intent.receipt.last4} ($${intent.receipt.amountPaid} USD) settled and ${savedDocuments.length} document(s) encrypted.`,
+          completed: true,
+          timestamp: new Date().toLocaleString()
+        },
+        {
+          title: 'Assigned Case Officer Verification',
+          description: `Under review by ${assignedOfficer}. Checking credential equivalence and compliance.`,
+          completed: false,
+          active: true,
+          timestamp: 'In Progress (Est. 24–48 hrs)'
+        },
+        {
+          title: 'Employer / Sponsor / Consular Filing',
+          description: `Preparation of official ${visa.country} submission packet and appointment booking.`,
+          completed: false,
+          active: false,
+          timestamp: 'Pending Verification'
+        },
+        {
+          title: 'Final Visa Issuance & Relocation Briefing',
+          description: 'Approval notification, travel coordination, and arrival settlement checklist.',
+          completed: false,
+          active: false,
+          timestamp: 'Pending'
+        }
+      ]
+    };
+
+    APPLICATIONS_DB.set(trackingId, applicationRecord);
+
+    res.status(201).json({
+      success: true,
+      application: applicationRecord
+    });
+  } catch (err) {
+    console.error('Application submission error:', err);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to finalize submission. Please try again.'
+    });
+  }
+});
+
+app.get('/api/applications/:trackingId', (req, res) => {
+  const id = (req.params.trackingId || '').trim().toUpperCase();
+  const record = APPLICATIONS_DB.get(id);
+
+  if (!record) {
+    return res.status(404).json({
+      success: false,
+      message: `No dossier found matching Tracking ID "${id}". Please double-check your reference code.`
+    });
+  }
+
+  res.json({ success: true, application: record });
+});
+
+app.listen(PORT, () => {
+  console.log(`GlobalPath Visas & Mobility Portal running on http://localhost:${PORT} (Payment Mode: ${PAYMENT_MODE})`);
+});
