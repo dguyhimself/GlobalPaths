@@ -1000,6 +1000,205 @@
       .card-actions { grid-template-columns: 1fr; }
       .toast { left: 16px; right: 16px; bottom: 16px; }
     }
+    /* Documented Case Studies, Experts, Partners, Redacted Screenshots & Legal Identity */
+    .trust-tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .case-grid, .partner-links-grid, .experts-grid {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .case-grid { grid-template-columns: repeat(3, 1fr); }
+    .partner-links-grid { grid-template-columns: repeat(3, 1fr); }
+    .experts-grid { grid-template-columns: repeat(4, 1fr); }
+
+    .trust-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .partner-link-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .partner-link-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .expert-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .expert-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .expert-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .credential-tag {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    /* Redacted Platform Walkthrough Preview */
+    .preview-shell {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 40px;
+    }
+
+    .preview-toolbar {
+      background: var(--navy);
+      color: white;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .preview-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .preview-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .preview-tabs-bar {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preview-body {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .preview-field-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+    }
+
+    .preview-field-box span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .redacted-pill {
+      display: inline-block;
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* Company Legal Registration Card */
+    .legal-identity-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 14px 0;
+      font-size: 0.84rem;
+    }
+
+    .legal-grid span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .legal-grid strong {
+      color: var(--navy);
+    }
+
+    @media (max-width: 960px) {
+      .case-grid, .partner-links-grid, .legal-grid { grid-template-columns: 1fr; }
+      .experts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .experts-grid, .preview-body { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1217,19 +1416,70 @@
         </div>
       </div>
 
-      <!-- Verified Applicant Outcomes & Reviews -->
+<!-- Complete Trust & Verification Center -->
       <section id="socialProofSection" style="margin-bottom: 44px;">
+
+        <!-- 1. Documented Case Studies -->
         <div class="section-header">
           <div>
-            <h2>Verified Applicant Outcomes &amp; Case Reviews</h2>
-            <p>Real-world mobility results across skilled work visas, Germany Ausbildung (§16a), and women’s relocation tracks.</p>
+            <h2>Documented Case Studies</h2>
+            <p>Audited applicant timelines, verified checklists, and consular outcomes (click any file to inspect).</p>
+          </div>
+          <span class="badge badge-success">Verified Case Records</span>
+        </div>
+        <div class="case-grid" id="caseStudiesGrid"></div>
+
+        <!-- 2. Client Testimonials (With Verified Permission) -->
+        <div class="section-header">
+          <div>
+            <h2>Client Testimonials (Permission Verified)</h2>
+            <p>Published with explicit applicant consent following post-arrival settlement.</p>
           </div>
           <div class="rating-summary-pill">
             <span class="review-stars" id="summaryStars"></span>
-            <span>4.9 / 5.0 (1,140 Verified Reviews)</span>
+            <span>4.9 / 5.0 (1,140 Reviews)</span>
           </div>
         </div>
         <div class="reviews-grid" id="reviewsGrid"></div>
+
+        <!-- 3. Verifiable Partner Organizations & Official Portals -->
+        <div class="section-header" style="margin-top: 32px;">
+          <div>
+            <h2>Verifiable Official Portals &amp; Partner Networks</h2>
+            <p>Click any organization below to verify sponsorship registers, chambers, and government frameworks directly.</p>
+          </div>
+        </div>
+        <div class="partner-links-grid" id="partnersLinkGrid"></div>
+
+        <!-- 4. Credentialed Immigration Experts -->
+        <div class="section-header">
+          <div>
+            <h2>Immigration Experts &amp; Case Officers</h2>
+            <p>Licensed specialists overseeing eligibility audits, employer matching, and consular compliance.</p>
+          </div>
+        </div>
+        <div class="experts-grid" id="expertsGrid"></div>
+
+        <!-- 5. Platform Walkthrough (Actual UI Screens, Private Data Redacted) -->
+        <div class="section-header">
+          <div>
+            <h2>Inside the Portal — Application Process Walkthrough</h2>
+            <p>Preview actual system stages with all applicant personally identifiable information (PII) redacted.</p>
+          </div>
+          <span class="badge badge-work">Privacy Redacted</span>
+        </div>
+        <div class="preview-shell">
+          <div class="preview-toolbar">
+            <div class="preview-dots"><span></span><span></span><span></span><strong style="margin-left:8px; font-size:0.82rem;" id="previewWindowTitle">Platform Preview</strong></div>
+            <span class="badge badge-glass" id="previewWindowBadge">PII Masked</span>
+          </div>
+          <div class="preview-tabs-bar" id="previewTabsBar"></div>
+          <div id="previewContentArea"></div>
+        </div>
+
+        <!-- 6. Company Identity & Legal Business Registration -->
+        <div class="legal-identity-card" id="companyIdentityCard"></div>
+
         <p id="socialProofDisclaimer" style="font-size: 0.76rem; color: var(--muted); text-align: right;"></p>
       </section>
 
@@ -1756,6 +2006,11 @@
     </section>
   </main>
 
+  <!-- Case Study Dossier Modal -->
+  <div class="modal-backdrop" id="caseModal" onclick="if(event.target === this) closeCaseModal()">
+    <div class="modal-box" style="max-width: 640px;" id="caseModalContent"></div>
+  </div>
+
   <!-- Program Dossier Detail Modal -->
   <div class="modal-backdrop" id="programModal" onclick="if(event.target === this) closeProgramModal()">
     <div class="modal-box" id="programModalContent"></div>
@@ -1909,10 +2164,27 @@
       `).join('');
 
       document.getElementById('trustPartnersBar').innerHTML = `
-        <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted);">Aligned Networks:</span>
-        ${(sp.partners || []).map((p) => `<span class="trust-partner-item">${ICONS.shield} ${escapeHtml(p)}</span>`).join('')}
+        <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted);">Verifiable Authorities:</span>
+        ${(sp.partners || []).slice(0, 4).map((p) => `<span class="trust-partner-item">${ICONS.shield} ${escapeHtml(p.name)}</span>`).join('')}
       `;
 
+      // 1. Documented Case Studies
+      document.getElementById('caseStudiesGrid').innerHTML = (sp.caseStudies || []).map((c) => `
+        <article class="trust-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:0.74rem; font-weight:800; color:var(--primary);">${escapeHtml(c.caseId)}</span>
+            <span class="badge badge-success">${ICONS.check} ${escapeHtml(c.outcome)}</span>
+          </div>
+          <h3 style="font-size:1.02rem; color:var(--navy); line-height:1.35;">${escapeHtml(c.title)}</h3>
+          <div style="font-size:0.8rem; color:var(--muted); font-weight:600;">${ICONS.globe} ${escapeHtml(c.route)} • ${escapeHtml(c.duration)}</div>
+          <p class="line-clamp-2" style="font-size:0.84rem; color:var(--muted); flex:1;">${escapeHtml(c.summary)}</p>
+          <button class="btn btn-outline" style="width:100%; min-height:38px; font-size:0.82rem;" onclick="openCaseModal('${escapeHtml(c.caseId)}')">
+            Inspect Documented Case File
+          </button>
+        </article>
+      `).join('');
+
+      // 2. Testimonials with Permission Badge
       document.getElementById('reviewsGrid').innerHTML = (sp.testimonials || []).map((t) => `
         <article class="review-card">
           <div class="review-top">
@@ -1926,23 +2198,154 @@
             <div class="review-stars" aria-label="5 out of 5 stars">${fiveStars}</div>
           </div>
 
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
             <span class="badge badge-success">${ICONS.check} ${escapeHtml(t.outcomeBadge)}</span>
-            <span class="badge badge-work">${escapeHtml(t.program)}</span>
+            <span class="badge badge-work">${escapeHtml(t.consentLabel || 'Consent Verified')}</span>
           </div>
 
           <p class="review-quote">"${escapeHtml(t.quote)}"</p>
 
           <div class="review-footer">
-            <span>${escapeHtml(t.salaryOrTerms)}</span>
+            <span>${escapeHtml(t.program)} • ${escapeHtml(t.salaryOrTerms)}</span>
             <span>${escapeHtml(t.verifiedDate)}</span>
           </div>
         </article>
       `).join('');
 
+      // 3. Verifiable Partner Organizations
+      document.getElementById('partnersLinkGrid').innerHTML = (sp.partners || []).map((p) => `
+        <a class="partner-link-card" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="badge badge-work">${escapeHtml(p.country)}</span>
+            ${ICONS.arrowRight}
+          </div>
+          <strong style="color:var(--navy); font-size:0.96rem; margin-top:4px;">${escapeHtml(p.name)}</strong>
+          <span style="font-size:0.81rem; color:var(--muted);">${escapeHtml(p.role)}</span>
+          <small style="font-size:0.74rem; color:var(--success); font-weight:700; margin-top:4px;">${ICONS.shield} ${escapeHtml(p.verifyNote)}</small>
+        </a>
+      `).join('');
+
+      // 4. Immigration Experts
+      document.getElementById('expertsGrid').innerHTML = (sp.experts || []).map((ex) => `
+        <article class="expert-card">
+          <div class="expert-header">
+            <img class="expert-avatar" src="${escapeHtml(ex.avatarUrl)}" alt="${escapeHtml(ex.name)}" loading="lazy" onerror="this.style.display='none'" />
+            <div>
+              <strong style="display:block; color:var(--navy); font-size:0.94rem; line-height:1.25;">${escapeHtml(ex.name)}</strong>
+              <span style="font-size:0.78rem; color:var(--muted); font-weight:600;">${escapeHtml(ex.role)}</span>
+            </div>
+          </div>
+          <div class="credential-tag">${escapeHtml(ex.credential)}</div>
+          <div style="font-size:0.79rem; color:var(--muted);">
+            <div><strong>Languages:</strong> ${escapeHtml(ex.languages)}</div>
+            <div><strong>Tenure:</strong> ${escapeHtml(ex.experience)}</div>
+          </div>
+        </article>
+      `).join('');
+
+      // 5. Platform Walkthrough Tabs (Redacted Screenshots)
+      const previews = sp.platformPreviews || [];
+      document.getElementById('previewTabsBar').innerHTML = previews.map((pr, idx) => `
+        <button class="filter-btn ${idx === 0 ? 'active' : ''}" onclick="switchPlatformPreview(${idx}, this)">
+          ${escapeHtml(pr.tabLabel)}
+        </button>
+      `).join('');
+      if (previews.length > 0) renderPlatformPreview(0);
+
+      // 6. Company Identity & Legal Registration
+      const ci = sp.companyIdentity;
+      if (ci) {
+        document.getElementById('companyIdentityCard').innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h3 style="font-size:1.1rem; color:var(--navy); font-weight:800;">Company Registration &amp; Legal Identity</h3>
+            <span class="badge badge-success">${ICONS.shield} Registered Business Entity</span>
+          </div>
+          <div class="legal-grid">
+            <div><span>Registered Legal Entity</span><strong>${escapeHtml(ci.legalName)}</strong></div>
+            <div><span>Registration / License Number</span><strong>${escapeHtml(ci.registrationNo)}</strong></div>
+            <div><span>Registered Office Address</span><strong>${escapeHtml(ci.registeredOffice)}</strong></div>
+            <div><span>Compliance &amp; Verification Desk</span><strong>${escapeHtml(ci.complianceEmail)}</strong></div>
+            <div><span>Data Protection (GDPR / PII)</span><strong>${escapeHtml(ci.dpoContact)}</strong></div>
+            <div><span>Platform Security</span><strong>TLS + Tokenized PCI Checkout</strong></div>
+          </div>
+          <p style="font-size:0.78rem; color:var(--muted); border-top:1px solid var(--border); padding-top:10px;">
+            ${escapeHtml(ci.regulatoryNotice)}
+          </p>
+        `;
+      }
+
       document.getElementById('socialProofDisclaimer').textContent = sp.disclaimer || '';
     }
 
+    function switchPlatformPreview(index, btnEl) {
+      document.querySelectorAll('#previewTabsBar .filter-btn').forEach((b) => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderPlatformPreview(index);
+    }
+
+    function renderPlatformPreview(index) {
+      const previews = (state.socialProof && state.socialProof.platformPreviews) || [];
+      const pr = previews[index];
+      if (!pr) return;
+
+      document.getElementById('previewWindowTitle').textContent = pr.screenTitle;
+      document.getElementById('previewWindowBadge').textContent = pr.badge;
+
+      const area = document.getElementById('previewContentArea');
+      if (pr.screenshotUrl) {
+        area.innerHTML = `<div style="padding:18px;"><img src="${escapeHtml(pr.screenshotUrl)}" alt="${escapeHtml(pr.screenTitle)}" style="width:100%; border-radius:12px; border:1px solid var(--border);" /></div>`;
+      } else {
+        area.innerHTML = `
+          <div class="preview-body">
+            ${pr.fields.map((f) => `
+              <div class="preview-field-box">
+                <span>${escapeHtml(f.k)}</span>
+                ${f.redacted ? `<span class="redacted-pill">${escapeHtml(f.v)}</span>` : `<strong style="color:var(--navy);">${escapeHtml(f.v)}</strong>`}
+              </div>
+            `).join('')}
+          </div>
+          <div style="padding:0 24px 18px; font-size:0.76rem; color:var(--muted);">
+            Live UI structural preview with personal identifiers masked. To display captured PNG screenshots, set <code>screenshotUrl</code> in <code>index.js</code>.
+          </div>
+        `;
+      }
+    }
+
+    function openCaseModal(caseId) {
+      const cases = (state.socialProof && state.socialProof.caseStudies) || [];
+      const c = cases.find((item) => item.caseId === caseId);
+      if (!c) return;
+
+      document.getElementById('caseModalContent').innerHTML = `
+        <div style="padding:26px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+            <span class="badge badge-success">${ICONS.check} ${escapeHtml(c.caseId)}</span>
+            <button class="btn btn-outline" style="min-height:36px; padding:6px 12px;" onclick="closeCaseModal()">Close</button>
+          </div>
+          <h3 style="font-size:1.25rem; color:var(--navy); font-weight:800; margin-bottom:6px;">${escapeHtml(c.title)}</h3>
+          <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">${escapeHtml(c.route)} • ${escapeHtml(c.program)} • ${escapeHtml(c.duration)}</p>
+          <p style="font-size:0.9rem; color:var(--text); margin-bottom:16px;">${escapeHtml(c.summary)}</p>
+          <h4 style="font-size:0.92rem; color:var(--navy); margin-bottom:8px;">Verified Document Checklist</h4>
+          <ul class="highlights-list" style="margin-bottom:16px;">
+            ${c.verifiedChecklist.map((v) => `<li>${ICONS.check}<span>${escapeHtml(v)}</span></li>`).join('')}
+          </ul>
+          <h4 style="font-size:0.92rem; color:var(--navy); margin-bottom:8px;">Documented Timeline</h4>
+          <div class="timeline" style="margin-bottom:8px;">
+            ${c.milestones.map((m) => `
+              <div class="timeline-item completed">
+                <strong style="font-size:0.86rem; color:var(--navy);">${escapeHtml(m.day)}</strong>
+                <div style="font-size:0.82rem; color:var(--muted);">${escapeHtml(m.event)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function closeCaseModal() {
+      document.getElementById('caseModal').classList.remove('open');
+    }
     function renderUpdates() {
       document.getElementById('updatesStrip').innerHTML = state.updates.map((u) => `
         <div class="update-card">
