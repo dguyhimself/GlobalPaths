@@ -500,7 +500,308 @@ const VISAS_CATALOG = [
       { id: 'passport', label: 'Valid Passport', hint: 'Clear scan of identity and stamp pages' },
       { id: 'language', label: 'IELTS General / CELPIP / TEF Results', hint: 'CLB 7+ recommended' },
       { id: 'diploma', label: 'University Degree & ECA Report', hint: 'Degree certificate (WES report if completed)' },
-      { id: 'cv', label: 'Work History Reference Letters & CV', hint: 'Showing TEER 0–3 duties and hours' }
+{ id: 'cv', label: 'Work History Reference Letters & CV', hint: 'Showing TEER 0–3 duties and hours' }
+    ]
+  },
+  {
+    id: 'germany-ausbildung-search-17',
+    title: 'Germany Ausbildung Place Search Visa (§17 AufenthG)',
+    country: 'Germany',
+    regionCode: 'DE / §17',
+    category: 'Youth & Vocational',
+    badge: 'No Contract Needed • Under 35',
+    processingTime: '4–8 Weeks',
+    agencyFee: 110,
+    imageUrl: 'https://images.unsplash.com/photo-1558591857-c1d964f6028c?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: '2026 Blocked Account: €1,091/month (€9,819 for 9 months) + 20 hrs/wk side-job allowed',
+    govFee: '€75 National D Visa Embassy Fee',
+    residencyPath: 'Direct in-country switch to §16a Ausbildung permit -> §18a Skilled Worker -> PR in 24 mos',
+    familyRights: '20 hrs/week part-time work + up to 2 weeks trial training permitted during search',
+    languageRequirement: 'German B1 Certified (Goethe / telc / ÖSD)',
+    summary:
+      'Allows young applicants under age 35 with B1 German and university-entrance schooling to travel to Germany for up to 9 months without a prior contract to interview in person and secure a paid Ausbildung placement.',
+    afghanApplicantNote:
+      'Ideal for young Afghan graduates (under 35) who have already passed German B1 and want to attend direct company trial weeks in Germany.',
+    highlights: [
+      'Up to 9 months in Germany to secure an Ausbildung contract on the ground',
+      'Legal right to work 20 hours/week plus 2-week trial shifts at German companies',
+      'Convert directly to §16a paid Ausbildung residency inside Germany without leaving'
+    ],
+    eligibilityCriteria: [
+      'Applicant must be under 35 years of age at the time of visa application',
+      'School-leaving certificate qualifying for higher education (12th grade Baccalauria / Abitur equiv.)',
+      'Certified German B1 proficiency (Goethe, telc, or ÖSD)',
+      '2026 proof of livelihood: €1,091/month blocked account (Sperrkonto) or Verpflichtungserklärung'
+    ],
+    officialPortals: [
+      { name: 'Make it in Germany (§17 Training Search)', url: 'https://www.make-it-in-germany.com/en/visa-residence/types/training' },
+      { name: 'IHK Lehrstellenbörse (Apprenticeship Search)', url: 'https://www.ihk-lehrstellenboerse.de/' },
+      { name: 'Bundesagentur für Arbeit (Training Places)', url: 'https://www.arbeitsagentur.de/jobsuche/' }
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'School & B1 Verification', desc: 'Verify higher-ed entrance eligibility and Goethe/telc B1 certificate.' },
+      { step: '02', title: 'Blocked Account Setup', desc: 'Open German Sperrkonto (€1,091/mo) or obtain sponsor commitment.' },
+      { step: '03', title: '§17 Embassy D-Visa Filing', desc: 'Submit 9-month search visa package at German Mission (€75 fee).' },
+      { step: '04', title: 'In-Person Interviews & §16a Switch', desc: 'Sign Ausbildungsvertrag in Germany and switch permit locally.' }
+    ],
+    minEducation: 'highschool',
+    preferredLanguages: ['German', 'English'],
+    womenFocused: false,
+    priorityNationalities: ['Afghanistan', 'Iran', 'Pakistan', 'India', 'Morocco'],
+    requiredDocs: [
+      { id: 'passport', label: 'Valid Passport', hint: 'Minimum 12 months validity' },
+      { id: 'school_diploma', label: '12th-Grade / University-Entrance Diploma', hint: 'Translated and certified copy' },
+      { id: 'german_cert', label: 'German B1 Certificate', hint: 'Goethe-Zertifikat B1, telc B1, or ÖSD B1' },
+      { id: 'cv', label: 'German CV (Lebenslauf) & Search Plan', hint: 'Target trades and cities in Germany' }
+    ]
+  },
+  {
+    id: 'germany-recognition-16d',
+    title: 'Germany Recognition Partnership Visa (§16d Abs. 3 AufenthG)',
+    country: 'Germany',
+    regionCode: 'DE / §16d',
+    category: 'Youth & Vocational',
+    badge: 'Work First • German A2',
+    processingTime: '5–9 Weeks',
+    agencyFee: 185,
+    imageUrl: 'https://images.unsplash.com/photo-1705129472480-2145aecb9aaa?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: 'No fixed statutory salary floor—local market / collective agreement (Tarifvertrag) wage from Day 1',
+    govFee: '€75 National Visa Fee (€411 optional §81a Fast-Track)',
+    residencyPath: '1-year permit extendable up to 3 years -> converts to §18a/§18b Skilled Worker + PR',
+    familyRights: 'Full-time paid work + up to 20 hrs/wk side job during recognition process',
+    languageRequirement: 'German A2 Minimum (CEFR) — lower than B1 required for Ausbildung!',
+    summary:
+      'Enter Germany and start working immediately in a qualified role while your foreign vocational diploma or degree goes through official German recognition (Anerkennung) alongside your employer.',
+    afghanApplicantNote:
+      'Major advantage for skilled tradespeople, technicians, and nurses with A2 German whose foreign diplomas have not yet received German equivalence.',
+    highlights: [
+      'Requires only German A2 to enter and begin paid employment immediately',
+      'Complete official credential recognition inside Germany with employer support',
+      'Valid up to 3 years while bridging practical or theoretical gaps'
+    ],
+    eligibilityCriteria: [
+      'State-recognized 2+ year vocational training certificate or foreign university degree',
+      'Positive ZAB statement confirming formal training in home country',
+      'German language certificate at minimum A2 level',
+      'Qualified German job offer + written Recognition Partnership agreement with employer'
+    ],
+    officialPortals: [
+      { name: 'Anerkennung in Deutschland (Official Portal)', url: 'https://www.anerkennung-in-deutschland.de/html/en/skilled-workers.php' },
+      { name: 'Make it in Germany (§16d Recognition Partnership)', url: 'https://www.make-it-in-germany.com/en/visa-residence/skilled-immigration-act' }
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'ZAB Qualification Check', desc: 'Confirm 2+ year home-country vocational or degree recognition.' },
+      { step: '02', title: 'Employer Partnership Contract', desc: 'Match with German employer willing to co-sign §16d(3) recognition.' },
+      { step: '03', title: 'BA & §16d Visa Filing', desc: 'Submit A2 certificate, job offer, and partnership agreement.' },
+      { step: '04', title: 'On-the-Job Recognition -> §18a', desc: 'Receive full German equivalence and convert to skilled worker residency.' }
+    ],
+    minEducation: 'diploma',
+    preferredLanguages: ['German', 'English'],
+    womenFocused: false,
+    priorityNationalities: ['Afghanistan', 'Iran', 'Turkey', 'Pakistan', 'Egypt'],
+    requiredDocs: [
+      { id: 'passport', label: 'Valid Passport', hint: 'Color scan of bio page' },
+      { id: 'diploma', label: 'Vocational Diploma (2+ Yrs) or University Degree', hint: 'With subjects and training hours' },
+      { id: 'german_cert', label: 'German A2 (or Higher) Certificate', hint: 'Goethe / telc / ÖSD' },
+      { id: 'cv', label: 'Detailed Work History & German CV', hint: 'PDF or DOCX' }
+    ]
+  },
+  {
+    id: 'germany-chancenkarte-20a',
+    title: 'Germany Opportunity Card (§20a Chancenkarte — Open Track)',
+    country: 'Germany',
+    regionCode: 'DE / §20a',
+    category: 'Work Visa',
+    badge: 'Points-Based • Male & Female',
+    processingTime: '4–8 Weeks',
+    agencyFee: 165,
+    imageUrl: 'https://images.unsplash.com/photo-1781860875796-c36afa975468?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: 'No job offer needed; 2026 proof of funds: €1,091/mo (€13,092/yr Sperrkonto) or German sponsor',
+    govFee: '€75 National D Visa Fee',
+    residencyPath: '12-month job-seeker stay -> converts locally to EU Blue Card or §18a/b work permit',
+    familyRights: 'Legal part-time work (20 hrs/week) + unlimited 2-week employer trial periods',
+    languageRequirement: 'Basic German (A1) OR English (B2) required as entry baseline',
+    summary:
+      'Germany’s points-based immigration card open to all qualified men and women worldwide—allowing 12 months in Germany to find skilled employment without a prior job offer.',
+    afghanApplicantNote:
+      'Applicants with English B2 (or German A1) plus 6+ points across degree/vocational training, age under 35, and 2–5 years experience qualify without an upfront sponsor.',
+    highlights: [
+      'Enter Germany for 12 months with zero upfront job offer required',
+      'Qualify either via Anabin-recognized degree OR scoring 6+ Chancenkarte points',
+      'Work up to 20 hours/week legally while interviewing for full-time roles'
+    ],
+    eligibilityCriteria: [
+      'University degree OR at least 2 years formal state-recognized vocational training',
+      'Minimum German A1 OR English B2 certificate (mandatory baseline)',
+      'Either full German recognition OR at least 6 points (age, experience, language, shortage field)',
+      '2026 financial proof of €1,091/month (€13,092/year) via blocked account or Verpflichtungserklärung'
+    ],
+    officialPortals: [
+      { name: 'Make it in Germany (Opportunity Card Self-Check)', url: 'https://www.make-it-in-germany.com/en/visa-residence/opportunity-card' },
+      { name: 'Consular Services Portal (Germany)', url: 'https://digital.diplo.de/' }
+    ],
+    stepByStepProcess: [
+      { step: '01', title: '§20a Points & Anabin Audit', desc: 'Calculate official Chancenkarte points and degree status.' },
+      { step: '02', title: 'Blocked Account / Sponsor Proof', desc: 'Arrange €13,092 Sperrkonto or German commitment declaration.' },
+      { step: '03', title: 'Consular D-Visa Submission', desc: 'File Opportunity Card dossier at German Embassy/VFS.' },
+      { step: '04', title: 'Arrival & Job Conversion', desc: 'Work part-time, interview locally, and convert to Blue Card / §18.' }
+    ],
+    minEducation: 'diploma',
+    preferredLanguages: ['English', 'German'],
+    womenFocused: false,
+    priorityNationalities: [],
+    requiredDocs: [
+      { id: 'passport', label: 'Valid Passport', hint: 'Minimum 15 months validity recommended' },
+      { id: 'diploma', label: 'Degree or 2-Year Vocational Certificate', hint: 'With transcripts' },
+      { id: 'language', label: 'English B2 or German A1+ Certificate', hint: 'IELTS/TOEFL or Goethe/telc' },
+      { id: 'cv', label: 'European-Format CV', hint: 'Highlighting work experience in last 5–7 years' }
+    ]
+  },
+  {
+    id: 'ireland-critical-skills-2026',
+    title: 'Ireland Critical Skills Employment Permit (CSEP — 2026)',
+    country: 'Ireland (EU)',
+    regionCode: 'IE / CSEP',
+    category: 'Work Visa',
+    badge: '2026 €40,904 Threshold',
+    processingTime: '5–10 Weeks',
+    agencyFee: 235,
+    imageUrl: 'https://images.unsplash.com/photo-1776109205730-44590895cc68?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: '€40,904/yr (eff. 1 March 2026) | €36,848/yr recent Irish grads | €68,911 general route',
+    govFee: '€1,000 DETE Permit Fee (90% refunded if refused) + €300 IRP Registration',
+    residencyPath: 'Stamp 4 open work permission after just 21 months; citizenship eligibility after 5 years',
+    familyRights: 'Immediate family reunification; spouse receives Stamp 1G unrestricted work rights',
+    languageRequirement: 'No formal English test required for Employment Permit stage',
+    summary:
+      'Ireland’s flagship fast-track permit for IT engineers, healthcare professionals, scientists, and finance specialists—requiring no Labour Market Needs Test and granting Stamp 4 open residency after 21 months.',
+    afghanApplicantNote:
+      'English-speaking EU tech & pharma hub; spouse receives automatic Stamp 1G permission to work in Ireland without needing a separate employment permit.',
+    highlights: [
+      'Updated March 2026 floor: €40,904/yr for Critical Skills Occupations List roles',
+      'No Labour Market Needs Test and no mandatory IELTS test at permit stage',
+      'Fastest open-market transition (Stamp 4) in 21 months + immediate spouse work rights'
+    ],
+    eligibilityCriteria: [
+      '2-year minimum job offer from an Irish-registered employer in an eligible Critical Skills role',
+      'Annual gross salary of €40,904+ with relevant degree (or €68,911+ without degree)',
+      'Clean police clearance and valid entry visa (for visa-required nationals)'
+    ],
+    officialPortals: [
+      { name: 'Ireland DETE Critical Skills Permit Portal', url: 'https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/' }
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'SOC Occupation & €40,904 Audit', desc: 'Confirm role appears on Ireland’s 2026 Critical Skills List.' },
+      { step: '02', title: 'DETE Online Permit Filing', desc: 'Lodge Employment Permit application (90% fee refund protection).' },
+      { step: '03', title: 'Irish Entry Visa (D-Work)', desc: 'Apply for entry visa at Irish Embassy/VFS once permit issues.' },
+      { step: '04', title: 'IRP Registration & Stamp 4', desc: 'Register in Dublin/regional office and upgrade to Stamp 4 at 21 mos.' }
+    ],
+    minEducation: 'bachelor',
+    preferredLanguages: ['English'],
+    womenFocused: false,
+    priorityNationalities: [],
+    requiredDocs: [
+      { id: 'passport', label: 'Valid Passport', hint: 'Color copy of bio page' },
+      { id: 'diploma', label: 'Relevant University Degree', hint: 'Bachelor’s or Master’s certificate' },
+      { id: 'cv', label: 'Technical / Professional CV', hint: 'PDF or DOCX' },
+      { id: 'job_offer', label: '2-Year Job Offer or Employer Placement Form', hint: 'Showing ≥€40,904/yr salary' }
+    ]
+  },
+  {
+    id: 'austria-rwr-card-2026',
+    title: 'Austria Red-White-Red Card (Shortage & Key Workers — 2026)',
+    country: 'Austria (EU)',
+    regionCode: 'AT / RWR',
+    category: 'Work Visa',
+    badge: '64 Shortage Trades',
+    processingTime: '6–10 Weeks',
+    agencyFee: 215,
+    imageUrl: 'https://images.unsplash.com/photo-1516550893923-42d28e5677af?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: 'Shortage Trades: Collective Agreement (~€2,685–€3,227/mo) | Other Key Workers: €3,465/mo (2026)',
+    govFee: '€218 Residence Permit Fee',
+    residencyPath: '24-month card -> upgrades to unrestricted Red-White-Red Card Plus after 21 months',
+    familyRights: 'Spouse and minor children eligible for Red-White-Red Card Plus with full work access',
+    languageRequirement: 'German A2–B1 or English earns points (no single mandatory test for tech/trades)',
+    summary:
+      'Austria’s transparent points-based work & residence permit covering 64 nationwide shortage occupations in engineering, healthcare, construction trades, IT, and hospitality.',
+    afghanApplicantNote:
+      'Excellent alternative to Germany for German-speaking tradespeople, nurses, welders, electricians, and engineers—55/90 points required for shortage occupations.',
+    highlights: [
+      'Expanded 2026 list of 64 nationwide shortage occupations (no labor market test delays)',
+      '55 of 90 points required for trades/shortage roles; 70 of 100 for Very Highly Qualified 6-mo search',
+      'Upgrade to open labor market Red-White-Red Card Plus after 21 months of employment'
+    ],
+    eligibilityCriteria: [
+      'Completed vocational training or university degree matching one of Austria’s 64 shortage roles (or Key Worker)',
+      'Minimum 55/90 points across training, experience, German/English skills, and age',
+      'Binding Austrian job offer meeting 2026 collective agreement or €3,465/mo key-worker floor'
+    ],
+    officialPortals: [
+      { name: 'Migration.gv.at (Official Austrian Gov Portal)', url: 'https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/' },
+      { name: 'AMS Austria Shortage Occupations List', url: 'https://www.ams.at/' }
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'AMS Shortage & Points Check', desc: 'Score 55+ points (or 70+ for Very Highly Qualified job seeker).' },
+      { step: '02', title: 'Degree / Trade Translation', desc: 'Apostille and German-translate qualification certificates.' },
+      { step: '03', title: 'Employer / Embassy Filing', desc: 'Submit RWR application to Austrian Magistrate/Embassy (€218).' },
+      { step: '04', title: '24-Month RWR Card -> Plus', desc: 'Work in Austria and transition to unrestricted RWR Plus at 21 mos.' }
+    ],
+    minEducation: 'diploma',
+    preferredLanguages: ['German', 'English'],
+    womenFocused: false,
+    priorityNationalities: [],
+    requiredDocs: [
+      { id: 'passport', label: 'Valid Passport', hint: 'Color scan' },
+      { id: 'diploma', label: 'Vocational / Trade or University Certificate', hint: 'With German translation if available' },
+      { id: 'language', label: 'German or English Proof (If Available)', hint: 'Adds up to 15 points (German B1) or 10 points (English)' },
+      { id: 'cv', label: 'Work Experience Certificates & CV', hint: 'Proving prior years in occupation' }
+    ]
+  },
+  {
+    id: 'nz-aewv-2026',
+    title: 'New Zealand Accredited Employer Work Visa (AEWV — 2026)',
+    country: 'New Zealand',
+    regionCode: 'NZ / AEWV',
+    category: 'Work Visa',
+    badge: '2-Yr Exp • Market Rate',
+    processingTime: '4–8 Weeks',
+    agencyFee: 230,
+    imageUrl: 'https://images.unsplash.com/photo-1595125990323-885cec5217ff?auto=format&fit=crop&w=1000&q=80',
+    salaryRequirement: 'AEWV pays NZ Market Rate (no median floor); Residence/Partner rights tied to NZD $35.00/hr (Mar 2026)',
+    govFee: 'NZD $1,540 Immigration NZ Visa Fee',
+    residencyPath: 'Green List Tier 1 (Straight to Residence) or Tier 2 / Skilled Migrant 6-Point Residence (24 mos)',
+    familyRights: 'Partner work rights available for ANZSCO Level 1–3 roles earning ≥NZD $28.00–$35.00/hr',
+    languageRequirement: 'English required for Skill Level 4–5 roles (IELTS 4.0+); IELTS 6.5 for residence tracks',
+    summary:
+      'Employer-sponsored work visa with 3–5 year duration across healthcare, construction, engineering, hospitality, and IT—requiring only 2 years of relevant experience under updated 2026 rules.',
+    afghanApplicantNote:
+      'Lowered 2-year experience threshold (down from 3 years) and market-rate pay rules make New Zealand highly accessible for skilled trades and healthcare workers.',
+    highlights: [
+      'Experience requirement reduced to just 2 years (or NZQCF Level 4+ qualification)',
+      'Up to 5 years visa duration for ANZSCO Skill Level 1–3 & Green List occupations',
+      'Clear 2026 Residence pathways via Green List Tier 1/2 and Skilled Migrant Category'
+    ],
+    eligibilityCriteria: [
+      'Job offer and Job Check token from an Immigration NZ Accredited Employer',
+      'At least 2 years of relevant work experience OR a recognized Level 4+ qualification',
+      'Meets New Zealand market pay rate, character, and medical checks'
+    ],
+    officialPortals: [
+      { name: 'Immigration New Zealand (AEWV Official Guide)', url: 'https://www.immigration.govt.nz/new-zealand-visas/visas/visa/accredited-employer-work-visa' }
+    ],
+    stepByStepProcess: [
+      { step: '01', title: 'ANZSCO & Green List Check', desc: 'Verify skill level and Green List Tier 1/2 residence eligibility.' },
+      { step: '02', title: 'Accredited Employer Job Check', desc: 'Receive Employer Job Token and signed employment agreement.' },
+      { step: '03', title: 'INZ Online AEWV Lodgement', desc: 'Upload experience proof, police clearance, and medicals.' },
+      { step: '04', title: 'Arrival & Residence Bridge', desc: 'Begin work in NZ and file Green List / SMC residence.' }
+    ],
+    minEducation: 'diploma',
+    preferredLanguages: ['English'],
+    womenFocused: false,
+    priorityNationalities: [],
+    requiredDocs: [
+      { id: 'passport', label: 'Valid Passport', hint: 'Color scan of bio page' },
+      { id: 'qualifications', label: 'Qualifications or 2+ Yrs Work Reference Letters', hint: 'Payslips, tax records, or employer letters' },
+      { id: 'cv', label: 'Detailed CV', hint: 'Highlighting ANZSCO-aligned duties' }
     ]
   }
 ];
@@ -934,20 +1235,50 @@ function evaluateMatches(profile) {
       reasons.push('Matches your Germany Ausbildung vocational training goal');
     }
 
-    // Age & Language boost for Germany Ausbildung (ideal ages 18-35)
+// Age, Language & No-Job-Offer intelligence for new 2026 Germany & global pathways
     const applicantAge = Number(profile.age) || 25;
-    if (visa.id === 'germany-ausbildung-2026') {
+    if (visa.id === 'germany-ausbildung-2026' || visa.id === 'germany-ausbildung-search-17') {
       if (applicantAge >= 18 && applicantAge <= 35) {
         score += 8;
-        reasons.push('Ideal age bracket (18–35) for §16a vocational training');
+        reasons.push(visa.id === 'germany-ausbildung-search-17'
+          ? 'Meets mandatory under-35 age rule for §17 search visa'
+          : 'Ideal age bracket (18–35) for §16a vocational training');
+      } else if (visa.id === 'germany-ausbildung-search-17' && applicantAge >= 35) {
+        score -= 25;
       }
+
       if (profile.ausbildungGermanLevel === 'B1' || profile.ausbildungGermanLevel === 'B2') {
         score += 10;
         reasons.push(`Meets German ${profile.ausbildungGermanLevel} embassy requirement`);
       }
-      if (profile.ausbildungTrade) {
+      if (goal === 'ausbildung') {
+        score += 12;
+      }
+      if (visa.id === 'germany-ausbildung-2026' && profile.ausbildungTrade) {
         reasons.push(`Target trade: ${profile.ausbildungTrade}`);
       }
+    }
+
+    if (visa.id === 'germany-recognition-16d') {
+      if (userEduRank >= 2 && (userLangs.includes('German') || profile.ausbildungGermanLevel === 'A2' || profile.ausbildungGermanLevel === 'B1')) {
+        score += 11;
+        reasons.push('Qualifies for §16d German A2 work-first recognition route');
+      }
+    }
+
+    if (visa.id === 'germany-chancenkarte-20a' && !hasJobOffer && userEduRank >= 2) {
+      score += 12;
+      reasons.push('No upfront job offer required (12-mo §20a Opportunity Card)');
+    }
+
+    if ((visa.id === 'ireland-critical-skills-2026' || visa.id === 'nz-aewv-2026') && userLangs.includes('English')) {
+      score += 6;
+      reasons.push('English-language workplace alignment');
+    }
+
+    if (visa.id === 'austria-rwr-card-2026' && (userLangs.includes('German') || applicantAge < 35)) {
+      score += 7;
+      reasons.push('Strong Red-White-Red points profile (age/language)');
     }
 
     const finalScore = Math.max(32, Math.min(98, score));
