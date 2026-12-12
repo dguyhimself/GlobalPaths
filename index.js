@@ -1290,10 +1290,11 @@ app.post('/api/applications', (req, res) => {
         fs.writeFileSync(filePath, Buffer.from(base64Content, 'base64'));
       }
 
-      return {
+return {
         docTypeId: doc.docTypeId,
         label: doc.label,
         fileName: doc.fileName,
+        storedFileName,
         fileSize: doc.fileSize,
         status: 'Uploaded • Pending Officer Review',
         uploadedAt: new Date().toISOString()
@@ -1545,6 +1546,31 @@ app.get('/api/applications/:trackingId', (req, res) => {
   }
 
   res.json({ success: true, application: record });
+});
+
+// Private Staff Dashboard URL (never linked on public pages)
+app.get('/staff', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'staff.html'));
+});
+
+// Secure Staff Document Download Endpoint
+app.get('/api/admin/applications/:trackingId/files/:docTypeId', requireAdmin, (req, res) => {
+  const id = (req.params.trackingId || '').trim().toUpperCase();
+  const docTypeId = req.params.docTypeId;
+  const appRecord = APPLICATIONS_DB.get(id);
+  if (!appRecord) return res.status(404).json({ success: false, message: 'Dossier not found.' });
+
+  const doc = appRecord.documents.find((d) => d.docTypeId === docTypeId);
+  if (!doc || !doc.storedFileName) {
+    return res.status(404).json({ success: false, message: 'Document record not found.' });
+  }
+
+  const filePath = path.join(UPLOADS_DIR, id, path.basename(doc.storedFileName));
+  if (!fs.existsSync(filePath)) {
+    return res.status(404).json({ success: false, message: 'File missing on server.' });
+  }
+
+  res.download(filePath, doc.fileName);
 });
 
 app.listen(PORT, () => {
