@@ -1738,11 +1738,12 @@
             <h2>Available Visa &amp; Mobility Programs</h2>
             <p>Inspect real salary thresholds, agency fees, and timelines—or click Next to let our engine match your profile.</p>
           </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" onclick="filterVisas('all', this)">All Programs (10)</button>
-            <button class="filter-btn" onclick="filterVisas('Youth & Vocational', this)">Germany Ausbildung (1)</button>
+          <div class="filter-tabs" id="programFilterTabs">
+            <button class="filter-btn active" onclick="filterVisas('all', this)">All Programs (16)</button>
+            <button class="filter-btn" onclick="filterVisas('germany_all', this)">Germany &amp; Ausbildung (7)</button>
+            <button class="filter-btn" onclick="filterVisas('Youth & Vocational', this)">Ausbildung &amp; §16d/§17 (3)</button>
             <button class="filter-btn" onclick="filterVisas('Women Pathway', this)">Women's Pathways (3)</button>
-            <button class="filter-btn" onclick="filterVisas('Work Visa', this)">Work Visas (6)</button>
+            <button class="filter-btn" onclick="filterVisas('Work Visa', this)">Global Work Visas (10)</button>
           </div>
         </div>
         <div class="visa-grid" id="welcomeVisaGrid"></div>
@@ -3042,10 +3043,16 @@ const badgeCls =
       `).join('');
     }
 
-    function filterVisas(category, btnEl) {
+function filterVisas(category, btnEl) {
       document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
       btnEl.classList.add('active');
-      renderWelcomeVisas(category === 'all' ? state.allVisas : state.allVisas.filter((v) => v.category === category));
+      if (category === 'all') {
+        renderWelcomeVisas(state.allVisas);
+      } else if (category === 'germany_all') {
+        renderWelcomeVisas(state.allVisas.filter((v) => v.country.includes('Germany')));
+      } else {
+        renderWelcomeVisas(state.allVisas.filter((v) => v.category === category));
+      }
     }
 
     // =========================================================================
@@ -3086,7 +3093,7 @@ const badgeCls =
 <h4 style="color:var(--navy); margin:18px 0 8px;">Core Eligibility Criteria</h4>
           <ul class="highlights-list">${visa.eligibilityCriteria.map((c) => `<li>${ICONS.check}<span>${escapeHtml(c)}</span></li>`).join('')}</ul>
           ${Array.isArray(visa.officialPortals) ? `
-            <h4 style="color:var(--navy); margin:18px 0 8px;">Official German Government &amp; Chamber Portals</h4>
+            <h4 style="color:var(--navy); margin:18px 0 8px;">Official Government &amp; Verification Portals</h4>
             <div class="portal-links-grid">
               ${visa.officialPortals.map((p) => `<a class="portal-link-pill" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(p.name)}</span>${ICONS.arrowRight}</a>`).join('')}
             </div>
