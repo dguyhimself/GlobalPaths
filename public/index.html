@@ -1614,10 +1614,6 @@
       </nav>
 
 <div class="nav-actions">
-        <button class="btn btn-outline" onclick="openAdminModal()" style="font-size: 0.82rem; padding: 9px 13px;">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          Staff Portal
-        </button>
         <button class="btn btn-outline" onclick="openMyCasesModal()" id="myCasesNavBtn">
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
           My Cases
@@ -1644,7 +1640,6 @@
       <button class="btn btn-outline" onclick="toggleMobileDrawer(); openMyCasesModal()">
         My Ongoing Cases <span class="cases-badge-count" id="myCasesMobileBadge" style="display: none;">0</span>
       </button>
-      <button class="btn btn-outline" onclick="toggleMobileDrawer(); openAdminModal()">Staff Review Portal</button>
       <button class="btn btn-outline" onclick="toggleMobileDrawer(); scrollToSection('visaCatalogSection')">Browse Visa Programs</button>
       <button class="btn btn-outline" onclick="toggleMobileDrawer(); openTrackModal()">Track Existing Application</button>
       <button class="btn btn-primary" onclick="toggleMobileDrawer(); goToStep(2)">Start Eligibility Assessment</button>
@@ -2150,9 +2145,9 @@
         <div class="timeline" id="confirmTimeline"></div>
 
         <div class="form-actions">
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+<div style="display: flex; gap: 10px; flex-wrap: wrap;">
             <button class="btn btn-outline" onclick="refreshCurrentDossier()">Refresh Decision Status</button>
-            <button class="btn btn-outline" onclick="openAdminModal()">Open Staff Review Portal</button>
+            <button class="btn btn-outline" onclick="openMyCasesModal()">View All My Cases</button>
           </div>
           <button class="btn btn-primary" onclick="resetAndStartOver()">Return to Home Portal</button>
         </div>
@@ -2290,51 +2285,6 @@
   <!-- Program Dossier Detail Modal -->
   <div class="modal-backdrop" id="programModal" onclick="if(event.target === this) closeProgramModal()">
     <div class="modal-box" id="programModalContent"></div>
-  </div>
-
-  <!-- Staff Admin Review Panel Modal -->
-  <div class="modal-backdrop" id="adminModal" onclick="if(event.target === this) closeAdminModal()">
-    <div class="modal-box" style="max-width: 880px;">
-      <div style="padding: 26px 28px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 14px;">
-          <div>
-            <span class="badge badge-work">Internal Staff Portal</span>
-            <h3 style="color: var(--navy); font-weight: 800; font-size: 1.3rem; margin-top: 4px;">Dossier Compliance &amp; Decision Desk</h3>
-          </div>
-          <button class="btn btn-outline" style="min-height: 36px; padding: 6px 12px;" onclick="closeAdminModal()">Close</button>
-        </div>
-
-        <!-- Admin Passcode Gate -->
-        <div id="adminLoginGate">
-          <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 12px;">
-            Enter your Staff Passcode to review pending free assessments, approve eligible applicants, or issue embassy-style refusal notices. (Demo passcode: <strong>ADMIN2026</strong>)
-          </p>
-          <div style="display: flex; gap: 10px; max-width: 420px;">
-            <input type="text" id="adminPassInput" placeholder="Enter passcode (ADMIN2026)" value="ADMIN2026" />
-            <button class="btn btn-primary" onclick="adminLogin()">Unlock</button>
-          </div>
-          <div id="adminLoginErr" style="color: var(--danger); font-size: 0.84rem; margin-top: 8px;"></div>
-        </div>
-
-        <!-- Authenticated Admin Workspace -->
-        <div id="adminWorkspace" style="display: none;">
-          <div class="admin-stats-grid" id="adminStatsGrid"></div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-            <div class="filter-tabs">
-              <button class="filter-btn active" onclick="filterAdminCases('all', this)">All Dossiers</button>
-              <button class="filter-btn" onclick="filterAdminCases('pending', this)">Pending Review</button>
-              <button class="filter-btn" onclick="filterAdminCases('approved', this)">Approved</button>
-              <button class="filter-btn" onclick="filterAdminCases('rejected', this)">Refused</button>
-            </div>
-            <button class="btn btn-outline" style="min-height: 36px; padding: 6px 12px; font-size: 0.8rem;" onclick="loadAdminApplications()">Refresh List</button>
-          </div>
-
-          <div id="adminCasesList"></div>
-          <div id="adminCaseInspector" style="display: none;"></div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- My Ongoing Cases Modal -->
@@ -3954,215 +3904,6 @@ async function lookupApplication() {
         startCountdownEngine();
       } catch (err) {
         resultBox.innerHTML = '<p style="color:var(--danger); font-size:0.86rem;">Unable to reach tracking server.</p>';
-      }
-    }
-    // =========================================================================
-    // STAFF ADMIN REVIEW PORTAL
-    // =========================================================================
-    let adminPasscode = '';
-    let adminCases = [];
-    let adminFilter = 'all';
-
-    function openAdminModal() {
-      document.getElementById('adminModal').classList.add('open');
-      if (adminPasscode) loadAdminApplications();
-    }
-
-    function closeAdminModal() {
-      document.getElementById('adminModal').classList.remove('open');
-    }
-
-    async function adminLogin() {
-      const pass = document.getElementById('adminPassInput').value.trim();
-      const errEl = document.getElementById('adminLoginErr');
-      errEl.textContent = '';
-      try {
-        const res = await fetch('/api/admin/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ passcode: pass })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.success) throw new Error(data.message || 'Login failed');
-
-        adminPasscode = pass;
-        document.getElementById('adminLoginGate').style.display = 'none';
-        document.getElementById('adminWorkspace').style.display = 'block';
-        loadAdminApplications();
-      } catch (err) {
-        errEl.textContent = err.message;
-      }
-    }
-
-    async function loadAdminApplications() {
-      try {
-        const res = await fetch('/api/admin/applications', {
-          headers: { 'x-admin-passcode': adminPasscode }
-        });
-        const data = await res.json();
-        if (!data.success) return;
-
-        adminCases = data.applications;
-        const s = data.stats;
-        document.getElementById('adminStatsGrid').innerHTML = `
-          <div class="admin-stat-tile"><strong>${s.total}</strong><span>Total Dossiers</span></div>
-          <div class="admin-stat-tile"><strong>${s.pending}</strong><span>Pending Review</span></div>
-          <div class="admin-stat-tile"><strong>${s.approvedAwaitingPay}</strong><span>Approved (Unpaid)</span></div>
-          <div class="admin-stat-tile"><strong>${s.paidActive}</strong><span>Paid &amp; Active</span></div>
-        `;
-        document.getElementById('adminCaseInspector').style.display = 'none';
-        document.getElementById('adminCasesList').style.display = 'block';
-        renderAdminCasesList();
-      } catch (err) {
-        showToast('Failed to load dossiers');
-      }
-    }
-
-    function filterAdminCases(filterType, btnEl) {
-      adminFilter = filterType;
-      document.querySelectorAll('#adminWorkspace .filter-btn').forEach((b) => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      document.getElementById('adminCaseInspector').style.display = 'none';
-      document.getElementById('adminCasesList').style.display = 'block';
-      renderAdminCasesList();
-    }
-
-    function renderAdminCasesList() {
-      const container = document.getElementById('adminCasesList');
-      const filtered = adminFilter === 'all'
-        ? adminCases
-        : adminCases.filter((c) => c.decision === adminFilter);
-
-      if (filtered.length === 0) {
-        container.innerHTML = '<div style="padding:24px; text-align:center; color:var(--muted); background:#f8fafc; border-radius:12px;">No dossiers found in this category yet. Submit an application in Step 4 to review it here.</div>';
-        return;
-      }
-
-      container.innerHTML = filtered.map((c) => `
-        <div class="admin-case-row">
-          <div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <strong style="color:var(--navy);">${escapeHtml(c.trackingId)}</strong>
-              <span class="badge ${c.decision === 'approved' ? 'badge-success' : c.decision === 'rejected' ? 'badge-women' : 'badge-work'}">${escapeHtml(c.status)}</span>
-            </div>
-            <div style="font-size:0.84rem; color:var(--text); margin-top:4px;">
-              <strong>${escapeHtml(c.applicantName)}</strong> (${escapeHtml(c.nationality)}) — ${escapeHtml(c.visaTitle)}
-            </div>
-            <div style="font-size:0.78rem; color:var(--muted);">${c.documents.length} doc(s) • Submitted ${new Date(c.submittedAt).toLocaleString()}</div>
-          </div>
-          <button class="btn btn-primary" style="min-height:38px; padding:7px 14px; font-size:0.82rem;" onclick="openAdminInspector('${escapeHtml(c.trackingId)}')">
-            Review Dossier
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function openAdminInspector(trackingId) {
-      const c = adminCases.find((item) => item.trackingId === trackingId);
-      if (!c) return;
-
-      document.getElementById('adminCasesList').style.display = 'none';
-      const inspector = document.getElementById('adminCaseInspector');
-      inspector.style.display = 'block';
-
-      inspector.innerHTML = `
-        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:14px; padding:20px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-            <button class="btn btn-outline" style="min-height:36px; padding:6px 12px;" onclick="loadAdminApplications()">← Back to All Cases</button>
-            <span class="badge badge-work">${escapeHtml(c.trackingId)} • ${escapeHtml(c.status)}</span>
-          </div>
-
-          <div class="dossier-grid" style="background:white; margin-bottom:14px;">
-            <div><span>Applicant</span><strong>${escapeHtml(c.applicantName)}</strong></div>
-            <div><span>Nationality &amp; Profession</span><strong>${escapeHtml(c.nationality)} • ${escapeHtml(c.profession)}</strong></div>
-            <div><span>Selected Program</span><strong>${escapeHtml(c.visaTitle)}</strong></div>
-          </div>
-
-          <h4 style="font-size:0.9rem; color:var(--navy); margin-bottom:8px;">Uploaded Documents (${c.documents.length})</h4>
-          <div style="margin-bottom:16px;">
-            ${c.documents.map((d) => `
-              <div class="doc-summary-row" style="background:white;">
-                <span><strong>${escapeHtml(d.label)}</strong> — ${escapeHtml(d.fileName)} (${formatBytes(d.fileSize)})</span>
-                <span class="badge badge-success">${ICONS.check} Attached</span>
-              </div>
-            `).join('')}
-          </div>
-
-          <h4 style="font-size:0.92rem; color:var(--navy); margin-bottom:6px;">Issue Official Decision</h4>
-          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">If refusing, select one or more official grounds below (like embassy refusal letters):</p>
-
-          <div class="refusal-check-grid">
-            <label class="refusal-check-item"><input type="checkbox" name="adminRefusalReason" value="Incomplete, expired, or illegible identity / passport document" /> Incomplete, expired, or illegible identity / passport document</label>
-            <label class="refusal-check-item"><input type="checkbox" name="adminRefusalReason" value="Academic degree or transcripts do not satisfy minimum program equivalency" /> Academic degree or transcripts do not satisfy minimum program equivalency</label>
-            <label class="refusal-check-item"><input type="checkbox" name="adminRefusalReason" value="Required language proficiency certificate (e.g., German B1 or IELTS) missing or below threshold" /> Required language proficiency certificate (e.g., German B1 or IELTS) missing or below threshold</label>
-            <label class="refusal-check-item"><input type="checkbox" name="adminRefusalReason" value="Work experience or salary/financial threshold documentation insufficient for 2026 rules" /> Work experience or salary/financial threshold documentation insufficient for 2026 rules</label>
-          </div>
-
-<div class="form-group" style="margin-bottom:12px;">
-            <label for="adminPaymentWindow">If Approving — Payment Deadline Timer (Auto-Rejects If Unpaid)</label>
-            <select id="adminPaymentWindow">
-              <option value="2880">48 Hours (Standard Approval Window)</option>
-              <option value="1440">24 Hours (Priority Fast-Track)</option>
-              <option value="4320">72 Hours (Extended Window)</option>
-              <option value="2">2 Minutes (Quick Live Expiry Demo Test)</option>
-            </select>
-          </div>
-
-          <div class="form-group" style="margin-bottom:14px;">
-            <label for="adminOfficerNotes">Case Officer Official Remarks / Remediation Advice</label>
-            <textarea id="adminOfficerNotes" rows="3" placeholder="Enter approval instructions or specific guidance on how the applicant can correct deficiencies before re-applying..."></textarea>
-          </div>
-
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn btn-success" onclick="submitAdminDecision('${escapeHtml(c.trackingId)}', 'approved')">
-              ${ICONS.check} Approve Dossier (Unlock Payment)
-            </button>
-            <button class="btn btn-outline" style="border-color:#fca5a5; color:var(--danger);" onclick="submitAdminDecision('${escapeHtml(c.trackingId)}', 'rejected')">
-              Issue Refusal Notice with Reasons
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    async function submitAdminDecision(trackingId, decision) {
-      const notes = document.getElementById('adminOfficerNotes').value.trim();
-      const reasons = Array.from(
-        document.querySelectorAll('input[name="adminRefusalReason"]:checked')
-      ).map((cb) => cb.value);
-
-      if (decision === 'rejected' && reasons.length === 0 && !notes) {
-        showToast('Select at least one refusal reason or enter officer remarks');
-        return;
-      }
-
-      try {
-        const res = await fetch(`/api/admin/applications/${encodeURIComponent(trackingId)}/decision`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-admin-passcode': adminPasscode
-          },
-body: JSON.stringify({
-            decision,
-            officerNotes: notes,
-            refusalReasons: reasons,
-            paymentWindowMinutes: Number(document.getElementById('adminPaymentWindow')?.value || 2880),
-            canReapply: true
-          })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.success) throw new Error(data.message || 'Decision failed');
-
-        if (state.lastApplication && state.lastApplication.trackingId === trackingId) {
-          state.lastApplication = data.application;
-          if (state.currentStep === 5) renderConfirmation(data.application);
-        }
-
-        showToast(decision === 'approved' ? `Approved ${trackingId}` : `Refusal issued for ${trackingId}`);
-        loadAdminApplications();
-      } catch (err) {
-        showToast(err.message);
       }
     }
     loadPortalData();
