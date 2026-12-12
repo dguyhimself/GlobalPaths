@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlobalPath Staff Desk | Internal Compliance &amp; Review Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b1324'/%3E%3Cpath d='M20.2 12.1 A9.5 9.5 0 1 0 28 21.5 L21.5 21.5' fill='none' stroke='%23ffffff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21 18 L30 9 M24.2 9 L30 9 L30 14.8' fill='none' stroke='%2338bdf8' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --navy: #0b1324;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #059669;
+      --success-light: #ecfdf5;
+      --warning: #b45309;
+      --warning-light: #fffbeb;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --women: #7e22ce;
+      --women-light: #faf5ff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 14px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand strong { display: block; font-size: 1rem; font-weight: 800; }
+    .brand span { display: block; font-size: 0.75rem; color: #94a3b8; }
+
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(11, 19, 36, 0.05);
+    }
+
+    .login-wrap {
+      max-width: 440px;
+      margin: 70px auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-success:hover { background: #047857; }
+    .btn-outline { background: white; color: var(--navy); border-color: #cbd5e1; }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger-outline { background: white; color: var(--danger); border-color: #fca5a5; }
+    .btn-danger-outline:hover { background: var(--danger-light); }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--navy);
+      background: white;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-tile {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .stat-tile strong { display: block; font-size: 1.65rem; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .stat-tile span { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--navy); color: white; border-color: var(--navy); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge-pending { background: var(--primary-light); color: var(--primary); }
+    .badge-approved { background: var(--success-light); color: var(--success); }
+    .badge-rejected { background: var(--danger-light); color: var(--danger); }
+
+    .case-row {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+      font-size: 0.84rem;
+    }
+    .info-grid span { display: block; font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+    .info-grid strong { color: var(--navy); }
+
+    .doc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+
+    .refusal-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #f8fafc;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .refusal-check input { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+      z-index: 200;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 960px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .workspace-grid, .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#172554" />
+          <path d="M20.2 12.1 A9.5 9.5 0 1 0 28 21.5 L21.5 21.5" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M21 18 L30 9 M24.2 9 L30 9 L30 14.8" fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <strong>GlobalPath Internal Staff Desk</strong>
+          <span>Restricted Compliance &amp; Case Officer Review Portal</span>
+        </div>
+      </div>
+
+      <div id="headerControls" style="display: none; gap: 10px; align-items: center;">
+        <button class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.2);" onclick="loadCases()">Refresh Queue</button>
+        <button class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.2);" onclick="staffLogout()">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login Screen -->
+    <div class="card login-wrap" id="loginCard">
+      <span class="badge badge-pending" style="margin-bottom: 10px;">Staff Authentication Required</span>
+      <h2 style="font-size: 1.4rem; color: var(--navy); margin-bottom: 6px;">Sign In to Review Desk</h2>
+      <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 18px;">
+        Private staff-only endpoint. Enter your officer passcode to inspect submitted dossiers and issue approvals or refusal notices.
+      </p>
+      <form onsubmit="handleLogin(event)">
+        <div style="margin-bottom: 14px;">
+          <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">Staff Passcode</label>
+          <input type="password" id="passInput" placeholder="Enter staff passcode" required />
+        </div>
+        <div id="loginError" style="color: var(--danger); font-size: 0.84rem; margin-bottom: 12px;"></div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock Staff Portal</button>
+      </form>
+      <p style="font-size: 0.76rem; color: var(--muted); margin-top: 12px;">Demo passcode: <strong>ADMIN2026</strong></p>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardArea" style="display: none;">
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div id="listView">
+        <div class="toolbar">
+          <div class="filter-tabs">
+            <button class="filter-btn active" onclick="setFilter('all', this)">All Dossiers</button>
+            <button class="filter-btn" onclick="setFilter('pending', this)">Pending Review</button>
+            <button class="filter-btn" onclick="setFilter('approved_unpaid', this)">Approved (Awaiting Fee)</button>
+            <button class="filter-btn" onclick="setFilter('paid', this)">Paid &amp; Active</button>
+            <button class="filter-btn" onclick="setFilter('rejected', this)">Refused / Expired</button>
+          </div>
+          <input type="text" id="searchBox" placeholder="Search by ID, name, email, or country..." style="max-width: 300px;" oninput="renderList()" />
+        </div>
+
+        <div id="casesListContainer"></div>
+      </div>
+
+      <div id="inspectorView" style="display: none;"></div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SESSION_KEY = 'gp_staff_passcode';
+    let staffPasscode = sessionStorage.getItem(SESSION_KEY) || '';
+    let allCases = [];
+    let currentFilter = 'all';
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return '0 KB';
+      if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('passInput').value.trim();
+      const err = document.getElementById('loginError');
+      err.textContent = '';
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passcode: pass })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.message || 'Invalid passcode');
+
+        staffPasscode = pass;
+        sessionStorage.setItem(SESSION_KEY, pass);
+        showDashboard();
+      } catch (error) {
+        err.textContent = error.message;
+      }
+    }
+
+    function staffLogout() {
+      staffPasscode = '';
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById('dashboardArea').style.display = 'none';
+      document.getElementById('headerControls').style.display = 'none';
+      document.getElementById('loginCard').style.display = 'block';
+      document.getElementById('passInput').value = '';
+    }
+
+    function showDashboard() {
+      document.getElementById('loginCard').style.display = 'none';
+      document.getElementById('dashboardArea').style.display = 'block';
+      document.getElementById('headerControls').style.display = 'flex';
+      loadCases();
+    }
+
+    async function loadCases() {
+      try {
+        const res = await fetch('/api/admin/applications', {
+          headers: { 'x-admin-passcode': staffPasscode }
+        });
+        if (res.status === 401) {
+          staffLogout();
+          return;
+        }
+        const data = await res.json();
+        if (!data.success) return;
+
+        allCases = data.applications;
+        const s = data.stats;
+        document.getElementById('statsGrid').innerHTML = `
+          <div class="stat-tile"><strong>${s.total}</strong><span>Total Dossiers</span></div>
+          <div class="stat-tile"><strong>${s.pending}</strong><span>Pending Free Review</span></div>
+          <div class="stat-tile"><strong>${s.approvedAwaitingPay}</strong><span>Approved (Unpaid)</span></div>
+          <div class="stat-tile"><strong>${s.paidActive}</strong><span>Paid &amp; Active</span></div>
+          <div class="stat-tile"><strong>${s.rejected}</strong><span>Refused / Expired</span></div>
+        `;
+
+        backToList();
+      } catch (err) {
+        showToast('Error loading applications');
+      }
+    }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      backToList();
+    }
+
+    function backToList() {
+      document.getElementById('inspectorView').style.display = 'none';
+      document.getElementById('listView').style.display = 'block';
+      renderList();
+    }
+
+    function renderList() {
+      const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+      const filtered = allCases.filter((c) => {
+        if (currentFilter === 'pending' && c.decision !== 'pending') return false;
+        if (currentFilter === 'approved_unpaid' && !(c.decision === 'approved' && c.paymentStatus !== 'paid')) return false;
+        if (currentFilter === 'paid' && c.paymentStatus !== 'paid') return false;
+        if (currentFilter === 'rejected' && c.decision !== 'rejected') return false;
+
+        if (q) {
+          const hay = `${c.trackingId} ${c.applicantName} ${c.email} ${c.nationality} ${c.visaTitle}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('casesListContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="card" style="text-align:center; color:var(--muted);">No dossiers match the current filter.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map((c) => {
+        const badgeCls = c.decision === 'approved' ? 'badge-approved' : c.decision === 'rejected' ? 'badge-rejected' : 'badge-pending';
+        return `
+          <div class="case-row">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <strong style="color:var(--navy); font-size:1rem;">${escapeHtml(c.trackingId)}</strong>
+                <span class="badge ${badgeCls}">${escapeHtml(c.status)}</span>
+              </div>
+              <div style="font-size:0.88rem; font-weight:700;">${escapeHtml(c.applicantName)} (${escapeHtml(c.nationality)}) — ${escapeHtml(c.visaTitle)}</div>
+              <div style="font-size:0.79rem; color:var(--muted);">
+                ${escapeHtml(c.email)} • ${c.documents.length} doc(s) • Submitted ${new Date(c.submittedAt).toLocaleString()}
+                ${c.decision === 'approved' && c.paymentStatus !== 'paid' && c.paymentDeadline ? ` • Pay deadline: ${new Date(c.paymentDeadline).toLocaleString()}` : ''}
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="openInspector('${escapeHtml(c.trackingId)}')">Inspect &amp; Decide</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openInspector(trackingId) {
+      const c = allCases.find((x) => x.trackingId === trackingId);
+      if (!c) return;
+
+      document.getElementById('listView').style.display = 'none';
+      const view = document.getElementById('inspectorView');
+      view.style.display = 'block';
+
+      view.innerHTML = `
+        <div style="margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <button class="btn btn-outline" onclick="backToList()">← Back to Dossier Queue</button>
+          <span class="badge ${c.decision === 'approved' ? 'badge-approved' : c.decision === 'rejected' ? 'badge-rejected' : 'badge-pending'}">${escapeHtml(c.trackingId)} • ${escapeHtml(c.status)}</span>
+        </div>
+
+        <div class="workspace-grid">
+          <div class="card">
+            <h3 style="font-size:1.1rem; color:var(--navy); margin-bottom:14px;">Applicant Dossier &amp; Uploaded Files</h3>
+            <div class="info-grid">
+              <div><span>Applicant</span><strong>${escapeHtml(c.applicantName)}</strong></div>
+              <div><span>Email</span><strong>${escapeHtml(c.email)}</strong></div>
+              <div><span>Nationality</span><strong>${escapeHtml(c.nationality)}</strong></div>
+              <div><span>Profession</span><strong>${escapeHtml(c.profession)}</strong></div>
+              <div><span>Education</span><strong>${escapeHtml(c.education || '-')}</strong></div>
+              <div><span>Languages</span><strong>${escapeHtml((c.languages || []).join(', ') || '-')}</strong></div>
+            </div>
+
+            ${c.employerDistribution ? `
+              <div style="background:#f0fdfa; border:1px solid #99f6e4; border-radius:10px; padding:12px 14px; margin-bottom:16px; font-size:0.84rem; color:#115e59;">
+                <strong>Ausbildung Dispatch:</strong> ${escapeHtml(c.employerDistribution.trade)} • ${escapeHtml(c.employerDistribution.preferredState)} (German: ${escapeHtml(c.employerDistribution.germanLevel)})
+              </div>
+            ` : ''}
+
+            <h4 style="font-size:0.92rem; color:var(--navy); margin-bottom:10px;">Uploaded Documents (${c.documents.length})</h4>
+            ${c.documents.map((d) => `
+              <div class="doc-row">
+                <div>
+                  <strong>${escapeHtml(d.label)}</strong>
+                  <div style="font-size:0.78rem; color:var(--muted);">${escapeHtml(d.fileName)} (${formatBytes(d.fileSize)})</div>
+                </div>
+                <button class="btn btn-outline" style="min-height:36px; padding:6px 12px; font-size:0.8rem;" onclick="downloadApplicantFile('${escapeHtml(c.trackingId)}', '${escapeHtml(d.docTypeId)}', '${escapeHtml(d.fileName)}')">
+                  Download / View
+                </button>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.1rem; color:var(--navy); margin-bottom:6px;">Case Officer Decision</h3>
+            <p style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;">Approving unlocks the applicant's fee checkout with an auto-expiring countdown timer. Refusing sends documented embassy-style grounds.</p>
+
+            <div style="margin-bottom:14px;">
+              <label style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:6px;">Payment Deadline Timer (If Approving)</label>
+              <select id="staffPayWindow">
+                <option value="2880">48 Hours (Standard Window)</option>
+                <option value="1440">24 Hours (Priority)</option>
+                <option value="4320">72 Hours (Extended)</option>
+                <option value="2">2 Minutes (Quick Live Expiry Test)</option>
+              </select>
+            </div>
+
+            <label style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:6px;">Standard Refusal Grounds (If Refusing)</label>
+            <label class="refusal-check"><input type="checkbox" name="staffRefusal" value="Incomplete, expired, or illegible identity / passport document" /> Incomplete, expired, or illegible identity / passport document</label>
+            <label class="refusal-check"><input type="checkbox" name="staffRefusal" value="Academic degree or transcripts do not satisfy minimum program equivalency" /> Academic degree or transcripts do not satisfy minimum program equivalency</label>
+            <label class="refusal-check"><input type="checkbox" name="staffRefusal" value="Required language proficiency certificate (e.g., German B1 or IELTS) missing or below threshold" /> Required language proficiency certificate (e.g., German B1 or IELTS) missing or below threshold</label>
+            <label class="refusal-check"><input type="checkbox" name="staffRefusal" value="Work experience or salary/financial threshold documentation insufficient for 2026 rules" /> Work experience or salary/financial threshold documentation insufficient for 2026 rules</label>
+
+            <div style="margin: 14px 0;">
+              <label style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:6px;">Officer Official Remarks / Next-Step Instructions</label>
+              <textarea id="staffNotes" rows="3" placeholder="Enter approval remarks or specific guidance on fixing missing items...">${escapeHtml((c.decisionDetails && c.decisionDetails.notes) || '')}</textarea>
+            </div>
+
+            <div style="display:grid; gap:10px;">
+              <button class="btn btn-success" onclick="submitDecision('${escapeHtml(c.trackingId)}', 'approved')">Approve Dossier &amp; Start Payment Timer</button>
+              <button class="btn btn-danger-outline" onclick="submitDecision('${escapeHtml(c.trackingId)}', 'rejected')">Issue Formal Refusal Notice</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function downloadApplicantFile(trackingId, docTypeId, fileName) {
+      try {
+        const res = await fetch(`/api/admin/applications/${encodeURIComponent(trackingId)}/files/${encodeURIComponent(docTypeId)}`, {
+          headers: { 'x-admin-passcode': staffPasscode }
+        });
+        if (!res.ok) throw new Error('File not found on disk');
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName || 'document';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function submitDecision(trackingId, decision) {
+      const notes = document.getElementById('staffNotes').value.trim();
+      const reasons = Array.from(document.querySelectorAll('input[name="staffRefusal"]:checked')).map((el) => el.value);
+      const paymentWindowMinutes = Number(document.getElementById('staffPayWindow').value || 2880);
+
+      if (decision === 'rejected' && reasons.length === 0 && !notes) {
+        showToast('Select at least one refusal ground or enter officer remarks');
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/admin/applications/${encodeURIComponent(trackingId)}/decision`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-admin-passcode': staffPasscode
+          },
+          body: JSON.stringify({
+            decision,
+            officerNotes: notes,
+            refusalReasons: reasons,
+            paymentWindowMinutes,
+            canReapply: true
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.message || 'Decision failed');
+
+        showToast(decision === 'approved' ? `Approved ${trackingId}` : `Refusal issued for ${trackingId}`);
+        loadCases();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    if (staffPasscode) {
+      showDashboard();
+    }
+  </script>
+</body>
+</html>
