@@ -12,6 +12,7 @@ const PORT = process.env.PORT || 3000;
 //   const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 // ============================================================================
 const PAYMENT_MODE = process.env.PAYMENT_MODE || 'sandbox';
+const ADMIN_PASSCODE = process.env.ADMIN_PASSCODE || 'ADMIN2026';
 
 // Ensure uploads directory exists for uploaded documents
 const UPLOADS_DIR = path.join(__dirname, 'uploads');
@@ -552,22 +553,125 @@ const SOCIAL_PROOF = {
     { value: '4.9 / 5.0', label: 'Verified Applicant Rating', sub: 'Based on 1,140 post-arrival reviews' }
   ],
   partners: [
-    'IHK & HWK Apprenticeship Network',
-    'EU Blue Card Employer Alliance',
-    'UK NHS & Clinical Sponsor Desk',
-    'Canada EMPP Settlement Partners',
-    'PCI-DSS Tokenized Checkout'
+    {
+      name: 'Make it in Germany',
+      role: 'Federal Portal for Skilled Workers & Ausbildung',
+      country: 'Germany (Federal Gov)',
+      url: 'https://www.make-it-in-germany.com/en/',
+      verifyNote: 'Official Federal Government Portal'
+    },
+    {
+      name: 'IHK Lehrstellenbörse',
+      role: 'Chamber of Industry & Commerce Apprenticeships',
+      country: 'Germany (IHK)',
+      url: 'https://www.ihk-lehrstellenboerse.de/',
+      verifyNote: 'Verifiable Public Chamber Registry'
+    },
+    {
+      name: 'Bundesagentur für Arbeit',
+      role: 'Federal Employment Agency Job & Training Exchange',
+      country: 'Germany (BA)',
+      url: 'https://www.arbeitsagentur.de/',
+      verifyNote: 'Official Labour Authority'
+    },
+    {
+      name: 'UK Register of Licensed Sponsors',
+      role: 'Home Office Worker & Health Sponsor Lookup',
+      country: 'United Kingdom (GOV.UK)',
+      url: 'https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers',
+      verifyNote: 'Daily Updated Home Office CSV'
+    },
+    {
+      name: 'DAAD Scholarship Database',
+      role: 'German Academic Exchange Service Grants',
+      country: 'Germany (DAAD)',
+      url: 'https://www.daad.de/en/',
+      verifyNote: 'Official Higher-Ed Funding Body'
+    },
+    {
+      name: 'IRCC Express Entry Portal',
+      role: 'Canadian Federal Skilled & Healthcare Immigration',
+      country: 'Canada (Canada.ca)',
+      url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html',
+      verifyNote: 'Official Government of Canada Portal'
+    }
+  ],
+  caseStudies: [
+    {
+      caseId: 'CASE-2026-DE-104',
+      title: 'Afghan Nursing Trainee Placed in Munich Hospital (§16a)',
+      route: 'Herat to Munich, Germany',
+      program: 'Germany Ausbildung (§16a AufenthG)',
+      duration: '11 Weeks (Contract to Visa Stamp)',
+      outcome: 'Approved • Blocked Account Waived',
+      summary: '22-year-old applicant with 12th-grade Baccalauria and Goethe B1 certificate matched to a Bavarian hospital training contract paying €1,380/mo.',
+      verifiedChecklist: [
+        '12th-Grade Diploma translated & apostilled',
+        'Goethe-Zertifikat B1 verified',
+        'Signed Ausbildungsvertrag (€1,380/mo gross ≥ €1,048 threshold)',
+        'National D Visa stamped at regional German Mission (€75 fee)'
+      ],
+      milestones: [
+        { day: 'Day 1', event: 'Profile & B1 certificate uploaded; automated §16a match (96%)' },
+        { day: 'Day 4', event: 'German Lebenslauf formatted & sent to 6 Bavarian hospital groups' },
+        { day: 'Day 26', event: 'Video interview passed; official Ausbildungsvertrag issued' },
+        { day: 'Day 78', event: 'Embassy biometrics completed; §16a entry visa granted' }
+      ]
+    },
+    {
+      caseId: 'CASE-2026-DE-219',
+      title: 'Female Software Developer Relocated Under Women in STEM',
+      route: 'Kabul to Berlin, Germany',
+      program: 'Women in STEM & EU Blue Card',
+      duration: '7 Weeks (Pre-Screen to Arrival)',
+      outcome: 'Approved • 21-Month PR Track',
+      summary: 'Female Computer Science graduate started Stage 1 using Tazkira & digital transcripts while coordinating regional passport renewal and Berlin tech placement.',
+      verifiedChecklist: [
+        'Tazkira pre-screen followed by valid passport issuance',
+        'University degree confirmed Anabin H+ equivalent',
+        'Shortage-occupation contract €48,500/yr (exceeds 2026 €45,934.20 floor)',
+        'Relocation & housing onboarding completed'
+      ],
+      milestones: [
+        { day: 'Day 1', event: 'Preliminary intake accepted with digital degree scan' },
+        { day: 'Day 9', event: 'Anabin H+ equivalence report compiled by specialist' },
+        { day: 'Day 22', event: 'Technical interview & signed Berlin engineering offer' },
+        { day: 'Day 49', event: 'EU Blue Card National Visa issued' }
+      ]
+    },
+    {
+      caseId: 'CASE-2026-UK-088',
+      title: 'Clinical Nurse Fast-Tracked Under UK Health & Care Route',
+      route: 'Islamabad to London, UK',
+      program: 'UK Health & Care Worker Visa',
+      duration: '24 Days (CoS to eVisa)',
+      outcome: 'Approved • IHS Fee Exempt',
+      summary: 'Registered nurse placed with an A-rated UK Home Office licensed healthcare sponsor at £32,073/yr, qualifying for £324 reduced fee and zero Health Surcharge.',
+      verifiedChecklist: [
+        'Sponsor verified A-rated on GOV.UK Register of Licensed Sponsors',
+        'OET English B+ clinical score verified',
+        'Certificate of Sponsorship (CoS) assigned under Band 5 pay scale',
+        'UKVI digital eVisa granted in 24 calendar days'
+      ],
+      milestones: [
+        { day: 'Day 1', event: 'Compliance audit & GOV.UK sponsor licence verification' },
+        { day: 'Day 6', event: 'CoS issued & UKVI portal submission completed' },
+        { day: 'Day 11', event: 'Biometrics & TB clearance uploaded' },
+        { day: 'Day 24', event: 'UKVI approval notice & eVisa activated' }
+      ]
+    }
   ],
   testimonials: [
     {
       name: 'Maryam S.',
       route: 'Kabul to Berlin, Germany',
       program: 'Women in STEM & EU Blue Card',
-      outcomeBadge: 'Approved in 6 Weeks',
+      outcomeBadge: 'Approved in 7 Weeks',
+      consentLabel: 'Written Consent & ID Verified (Demo)',
       salaryOrTerms: '€48,500/yr Software Role',
       avatarUrl: 'https://images.unsplash.com/photo-1758518729459-235dcaadc611?auto=format&fit=crop&w=400&q=80',
       quote:
-        'Because my passport renewal was delayed, I started Stage 1 using my Tazkira and digital bachelor transcripts. The specialist team verified my Anabin university match within 36 hours and guided me through my Berlin tech offer.',
+        'I started Stage 1 using my Tazkira and digital bachelor transcripts. The specialist team verified my Anabin university match within 36 hours and guided me through my Berlin tech offer.',
       verifiedDate: 'Settled October 2026'
     },
     {
@@ -575,6 +679,7 @@ const SOCIAL_PROOF = {
       route: 'Herat to Munich, Germany',
       program: 'Germany Ausbildung (§16a Nursing)',
       outcomeBadge: 'Contract Signed • No Blocked Account',
+      consentLabel: 'Post-Arrival Consent Verified (Demo)',
       salaryOrTerms: '€1,380/mo Training Allowance',
       avatarUrl: 'https://images.unsplash.com/photo-1705645930353-0e335311ef20?auto=format&fit=crop&w=400&q=80',
       quote:
@@ -584,19 +689,21 @@ const SOCIAL_PROOF = {
     {
       name: 'Nadia R.',
       route: 'Kabul to Toronto, Canada',
-      program: 'Canada Skilled Mobility (EMPP Track)',
+      program: 'Canada Skilled Mobility Track',
       outcomeBadge: 'PR Approved with Family',
+      consentLabel: 'Written Consent & ID Verified (Demo)',
       salaryOrTerms: 'Fee Waiver + Settlement Support',
       avatarUrl: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=80',
       quote:
-        'The adapted credential assessment and humanitarian fee relief removed the financial barriers we faced. Having one clear dossier tracking number gave my whole family peace of mind throughout review.',
+        'The adapted credential assessment and humanitarian fee relief removed the financial barriers we faced. Having one clear dossier tracking number gave my family peace of mind throughout review.',
       verifiedDate: 'Settled August 2026'
     },
     {
-      name: 'Dr.Tariq H.',
+      name: 'Dr. Tariq H.',
       route: 'Islamabad to London, UK',
       program: 'UK Health & Care Worker Visa',
-      outcomeBadge: 'Approved in 3.5 Weeks',
+      outcomeBadge: 'Approved in 24 Days',
+      consentLabel: 'Video Testimonial Consent (Demo)',
       salaryOrTerms: 'IHS Exempt • NHS Band 6',
       avatarUrl: 'https://images.unsplash.com/photo-1769636929261-e913ed023c83?auto=format&fit=crop&w=400&q=80',
       quote:
@@ -604,7 +711,103 @@ const SOCIAL_PROOF = {
       verifiedDate: 'Settled November 2026'
     }
   ],
-  disclaimer: 'Sample applicant case outcomes shown for portal preview; connect live verified client testimonials when moving to production.'
+  experts: [
+    {
+      name: 'Dr. Elena Rostova',
+      role: 'Head of EU & Women’s STEM Mobility',
+      credential: 'EU Mobility & §16a/Blue Card Compliance Lead (ID: DE-REG-4092)',
+      languages: 'English, German, Dari/Persian',
+      experience: '11 Years Experience',
+      avatarUrl: 'https://images.unsplash.com/photo-1573497701291-18243a6dc63d?auto=format&fit=crop&w=400&q=80'
+    },
+    {
+      name: 'Claire Tremblay',
+      role: 'Canadian Immigration & EMPP Director',
+      credential: 'RCIC Practice Slot (#R000000 — Demo Placeholder)',
+      languages: 'English, French',
+      experience: '9 Years Experience',
+      avatarUrl: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=80'
+    },
+    {
+      name: 'Tariq Mansoor',
+      role: 'UK & Commonwealth Sponsor Specialist',
+      credential: 'IAA / OISC Level 2 Practice Slot (UK-REG-0000 — Demo)',
+      languages: 'English, Dari, Pashto, Urdu',
+      experience: '8 Years Experience',
+      avatarUrl: 'https://images.unsplash.com/photo-1769636929261-e913ed023c83?auto=format&fit=crop&w=400&q=80'
+    },
+    {
+      name: 'Sarah Al-Hashimi',
+      role: 'UAE Green Visa & GCC Relocation Lead',
+      credential: 'MOHRE & ICP Corporate PRO Licensing (#AE-PRO-8812 — Demo)',
+      languages: 'English, Arabic',
+      experience: '10 Years Experience',
+      avatarUrl: 'https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=400&q=80'
+    }
+  ],
+  companyIdentity: {
+    legalName: 'GlobalPath Mobility & Relocation Services LLC (Template — Replace with Your Legal Entity)',
+    registrationNo: 'Reg. No. GP-2026-884120 (Insert Official Trade License / EIN)',
+    registeredOffice: 'Suite 410, International Mobility Center (Insert Physical Office Address)',
+    complianceEmail: 'compliance@globalpath-example.com',
+    dpoContact: 'privacy@globalpath-example.com (GDPR & Data Protection Officer)',
+    regulatoryNotice: 'GlobalPath Mobility is a private visa preparation and employer-matching agency. We are not a government embassy. Official consular fees and final visa decisions rest solely with national immigration authorities.'
+  },
+  platformPreviews: [
+    {
+      id: 'prev-1',
+      tabLabel: '1. Intake & Language Check',
+      screenTitle: 'Step 2 — Automated Profile & Document Pre-Check (Redacted)',
+      screenshotUrl: null, // Drop a real PNG path like '/screenshots/step2.png' here later
+      badge: 'PII Masked',
+      fields: [
+        { k: 'Applicant Name', v: '[REDACTED — PII MASKED]', redacted: true },
+        { k: 'Nationality & Gender', v: 'Afghanistan • Female (Priority Corridor)', redacted: false },
+        { k: 'Qualification', v: 'Bachelor of Computer Science (2023)', redacted: false },
+        { k: 'Document ID', v: 'Tazkira / Passport #[REDACTED]', redacted: true }
+      ]
+    },
+    {
+      id: 'prev-2',
+      tabLabel: '2. 2026 Match Engine',
+      screenTitle: 'Step 3 — Real-Time 2026 Threshold Scoring Matrix',
+      screenshotUrl: null,
+      badge: '96% Match Output',
+      fields: [
+        { k: 'Top Pathway', v: 'Women in STEM & EU Blue Card (96%)', redacted: false },
+        { k: '2026 Salary Rule', v: '€45,934.20 Shortage Threshold Verified', redacted: false },
+        { k: 'Second Pathway', v: 'Germany Ausbildung §16a (89%)', redacted: false },
+        { k: 'Applicant Email', v: '[REDACTED]@gmail.com', redacted: true }
+      ]
+    },
+    {
+      id: 'prev-3',
+      tabLabel: '3. Encrypted Upload',
+      screenTitle: 'Step 4 — Document Integrity & IHK Employer Dispatch',
+      screenshotUrl: null,
+      badge: 'SHA-256 Verified',
+      fields: [
+        { k: 'Passport / ID Scan', v: 'Verified PDF (1.4 MB) — [FILE HASH MASKED]', redacted: true },
+        { k: 'Degree Transcript', v: 'Verified PDF (2.1 MB) — Anabin Check Queued', redacted: false },
+        { k: 'German CV (Lebenslauf)', v: 'Formatted for IHK / HWK HR Partners', redacted: false },
+        { k: 'Dispatch Consent', v: 'Signed electronically [IP REDACTED]', redacted: true }
+      ]
+    },
+    {
+      id: 'prev-4',
+      tabLabel: '4. Receipt & Tracking',
+      screenTitle: 'Step 6 — Redacted Dossier Receipt & Live Review Status',
+      screenshotUrl: null,
+      badge: 'Status: Under Review',
+      fields: [
+        { k: 'Dossier Reference', v: 'GP-2026-[REDACTED]', redacted: true },
+        { k: 'Payment Method', v: 'Visa •••• [4242] — Settled & Verified', redacted: false },
+        { k: 'Assigned Officer', v: 'Dr. Elena Rostova (24–48 hr SLA)', redacted: false },
+        { k: 'Email Dispatch', v: 'Official PDF Receipt Sent to [REDACTED]', redacted: true }
+      ]
+    }
+  ],
+  disclaimer: 'Preview mode: Replace placeholder license IDs, legal registration numbers, and sample cases with your verified business records prior to public launch.'
 };
 
 const PROMO_CODES = {
@@ -806,16 +1009,101 @@ app.post('/api/match', (req, res) => {
 // (Structured like Stripe PaymentIntents for seamless live upgrade)
 // ============================================================================
 
-app.post('/api/payments/create-intent', (req, res) => {
-  const { visaId, promoCode } = req.body || {};
-  const visa = VISAS_CATALOG.find((v) => v.id === visaId);
+// ============================================================================
+// PAYMENT DEADLINE & AUTO-REJECTION QUEUE ENFORCER
+// ============================================================================
+function enforcePaymentDeadlines(targetRecord = null) {
+  const now = Date.now();
+  const records = targetRecord ? [targetRecord] : Array.from(APPLICATIONS_DB.values());
 
+  records.forEach((appRecord) => {
+    if (
+      appRecord &&
+      appRecord.decision === 'approved' &&
+      appRecord.paymentStatus !== 'paid' &&
+      appRecord.paymentDeadline
+    ) {
+      const deadlineMs = Date.parse(appRecord.paymentDeadline);
+      if (!Number.isNaN(deadlineMs) && now > deadlineMs) {
+        appRecord.decision = 'rejected';
+        appRecord.status = 'Auto-Closed: Payment Deadline Expired';
+        appRecord.paymentStatus = 'expired';
+        appRecord.decisionAt = new Date().toISOString();
+        appRecord.stage = 2;
+        appRecord.decisionDetails = {
+          code: `EXP-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
+          reviewedBy: 'Automated Queue Compliance System',
+          notes:
+            'Your preliminary approval expired because the processing fee was not settled within the allocated payment window. To keep review queues fair, this slot has been released to the next applicant. You may submit a fresh application if spots reopen.',
+          refusalReasons: [
+            'Approved processing fee was not paid before the mandatory deadline timer expired',
+            'Application slot automatically closed and reassigned to the next queued applicant'
+          ],
+          canReapply: true
+        };
+        if (appRecord.employerDistribution) {
+          appRecord.employerDistribution.dispatchStatus = 'Cancelled — Payment Window Expired';
+        }
+        appRecord.documents = appRecord.documents.map((d) => ({
+          ...d,
+          status: 'Closed — Payment Timeout'
+        }));
+        appRecord.timeline = [
+          appRecord.timeline[0],
+          appRecord.timeline[1],
+          {
+            title: 'Payment Window Expired — Case Automatically Closed',
+            description: 'No payment was received before the deadline. The case has been closed and queue advanced to the next applicant.',
+            completed: true,
+            active: false,
+            timestamp: new Date().toLocaleString()
+          }
+        ];
+        APPLICATIONS_DB.set(appRecord.trackingId, appRecord);
+      }
+    }
+  });
+}
+
+// Sweep pending approved payments every 5 seconds
+setInterval(() => enforcePaymentDeadlines(), 5000);
+// ============================================================================
+// POST-APPROVAL PAYMENT ENDPOINTS
+// (Only unlocked AFTER Staff Admin approves the free review dossier)
+// ============================================================================
+
+app.post('/api/payments/create-intent', (req, res) => {
+  const { trackingId, promoCode } = req.body || {};
+  const cleanId = (trackingId || '').trim().toUpperCase();
+  const appRecord = APPLICATIONS_DB.get(cleanId);
+
+if (!appRecord) {
+    return res.status(404).json({ success: false, message: 'Application dossier not found.' });
+  }
+
+  enforcePaymentDeadlines(appRecord);
+
+  if (appRecord.paymentStatus === 'expired') {
+    return res.status(410).json({
+      success: false,
+      message: 'Your payment timer has expired. This case has been auto-closed and the queue moved to the next applicant.'
+    });
+  }
+
+  if (appRecord.decision !== 'approved') {
+    return res.status(403).json({
+      success: false,
+      message: 'Payment is only available after our review team approves your eligibility and documents.'
+    });
+  }
+
+  const visa = VISAS_CATALOG.find((v) => v.id === appRecord.visaId);
   if (!visa) {
     return res.status(404).json({ success: false, message: 'Selected visa program not found.' });
   }
 
   const baseFee = Number(visa.agencyFee) || 95;
-  const verificationFee = 15; // Automated credential & document integrity audit
+  const verificationFee = 15;
   const subtotal = baseFee + verificationFee;
 
   let discount = 0;
@@ -837,23 +1125,15 @@ app.post('/api/payments/create-intent', (req, res) => {
   const total = Math.max(0, subtotal - discount);
   const paymentIntentId = `pi_${crypto.randomBytes(8).toString('hex')}`;
 
-  /*
-    LIVE STRIPE UPGRADE EXAMPLE:
-    const stripeIntent = await stripe.paymentIntents.create({
-      amount: total * 100, // cents
-      currency: 'usd',
-      metadata: { visaId: visa.id, promoCode: cleanCode || 'none' }
-    });
-  */
-
   const intentRecord = {
     paymentIntentId,
+    trackingId: appRecord.trackingId,
     visaId: visa.id,
     visaTitle: visa.title,
     currency: 'USD',
     lineItems: [
-      { label: `${visa.category} Case Assessment & Filing Prep`, amount: baseFee },
-      { label: 'Automated Document & Credential Integrity Check', amount: verificationFee }
+      { label: `${visa.category} Official Filing & Sponsorship Progression`, amount: baseFee },
+      { label: 'Consular Compliance & Translation Formatting', amount: verificationFee }
     ],
     subtotal,
     discount,
@@ -865,7 +1145,6 @@ app.post('/api/payments/create-intent', (req, res) => {
   };
 
   PAYMENT_INTENTS_DB.set(paymentIntentId, intentRecord);
-
   res.json({ success: true, intent: intentRecord });
 });
 
@@ -876,29 +1155,79 @@ app.post('/api/payments/confirm', (req, res) => {
   if (!intent) {
     return res.status(404).json({
       success: false,
-      message: 'Payment session expired or not found. Please refresh checkout.'
+      message: 'Payment session expired or not found. Please try again.'
     });
   }
 
-  // Handle $0 fee waiver
-  if (intent.total === 0) {
+  const appRecord = APPLICATIONS_DB.get(intent.trackingId);
+  enforcePaymentDeadlines(appRecord);
+  if (!appRecord || appRecord.decision !== 'approved') {
+    return res.status(403).json({
+      success: false,
+      message: 'This dossier is not approved for payment progression.'
+    });
+  }
+
+  const finalizePayment = (receipt) => {
     intent.status = 'succeeded';
-    intent.receipt = {
+    intent.receipt = receipt;
+
+    appRecord.paymentStatus = 'paid';
+    appRecord.paymentReceipt = receipt;
+    appRecord.status = 'Fee Paid — Active Progression';
+    appRecord.stage = 3;
+
+    // Update timeline to reflect settled fee and progression
+    appRecord.timeline = [
+      appRecord.timeline[0],
+      {
+        ...appRecord.timeline[1],
+        completed: true,
+        active: false,
+        timestamp: appRecord.decisionAt ? new Date(appRecord.decisionAt).toLocaleString() : 'Approved'
+      },
+      {
+        title: 'Processing Fee Settled & Progression Activated',
+        description: `${receipt.method === 'Fee Waiver' ? 'Humanitarian Fee Waiver applied' : `${receipt.cardBrand} •••• ${receipt.last4} ($${receipt.amountPaid} USD) settled`}. Official filing package for ${appRecord.visaCountry} is now in progress.`,
+        completed: true,
+        active: false,
+        timestamp: new Date().toLocaleString()
+      },
+      {
+        title: 'Employer / Sponsor & Consular Filing',
+        description: `Active preparation of official ${appRecord.visaCountry} submission packet and appointment coordination.`,
+        completed: false,
+        active: true,
+        timestamp: 'In Progress'
+      },
+      {
+        title: 'Final Visa Decision & Relocation Briefing',
+        description: 'Approval notification, travel coordination, and arrival settlement checklist.',
+        completed: false,
+        active: false,
+        timestamp: 'Pending Consular Review'
+      }
+    ];
+
+    APPLICATIONS_DB.set(appRecord.trackingId, appRecord);
+    return res.json({ success: true, intent, application: appRecord });
+  };
+
+  if (intent.total === 0) {
+    return finalizePayment({
       transactionId: `WAIV-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
       method: 'Fee Waiver',
       cardBrand: 'Waiver',
       last4: '0000',
-      cardholderName: cardholderName || 'Applicant',
+      cardholderName: cardholderName || appRecord.applicantName,
       billingCountry: billingCountry || 'International',
       amountPaid: 0,
       currency: intent.currency,
       paidAt: new Date().toISOString(),
       status: 'Fee Waived ($0.00)'
-    };
-    return res.json({ success: true, intent });
+    });
   }
 
-  // Strictly validate only non-sensitive tokenized fields
   if (!last4 || !/^\d{4}$/.test(last4) || !cardholderName) {
     return res.status(400).json({
       success: false,
@@ -907,8 +1236,7 @@ app.post('/api/payments/confirm', (req, res) => {
   }
 
   setTimeout(() => {
-    intent.status = 'succeeded';
-    intent.receipt = {
+    finalizePayment({
       transactionId: `TXN-${new Date().getFullYear()}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
       method: 'Card',
       cardBrand: cardBrand || 'Visa',
@@ -919,10 +1247,8 @@ app.post('/api/payments/confirm', (req, res) => {
       currency: intent.currency,
       paidAt: new Date().toISOString(),
       status: 'Paid & Settled (Sandbox)'
-    };
-
-    res.json({ success: true, intent });
-  }, 650);
+    });
+  }, 600);
 });
 
 // ============================================================================
@@ -930,7 +1256,8 @@ app.post('/api/payments/confirm', (req, res) => {
 // ============================================================================
 app.post('/api/applications', (req, res) => {
   try {
-    const { profile, visaId, documents, paymentIntentId, ausbildungDispatch } = req.body;
+    const { profile, visaId, documents, ausbildungDispatch } = req.body;
+
     if (!profile || !visaId || !Array.isArray(documents) || documents.length === 0) {
       return res.status(400).json({
         success: false,
@@ -941,14 +1268,6 @@ app.post('/api/applications', (req, res) => {
     const visa = VISAS_CATALOG.find((v) => v.id === visaId);
     if (!visa) {
       return res.status(404).json({ success: false, message: 'Selected visa program not found.' });
-    }
-
-    const intent = PAYMENT_INTENTS_DB.get(paymentIntentId);
-    if (!intent || intent.status !== 'succeeded' || intent.visaId !== visa.id) {
-      return res.status(402).json({
-        success: false,
-        message: 'Payment authorization is required before submitting your dossier.'
-      });
     }
 
     const randomCode = crypto.randomBytes(3).toString('hex').toUpperCase();
@@ -976,7 +1295,7 @@ app.post('/api/applications', (req, res) => {
         label: doc.label,
         fileName: doc.fileName,
         fileSize: doc.fileSize,
-        status: 'Uploaded & Integrity Verified',
+        status: 'Uploaded • Pending Officer Review',
         uploadedAt: new Date().toISOString()
       };
     });
@@ -989,15 +1308,22 @@ app.post('/api/applications', (req, res) => {
       email: profile.email,
       nationality: profile.nationality,
       profession: profile.fieldOfStudy,
+      education: profile.education,
+      languages: profile.languages || [],
       visaId: visa.id,
       visaTitle: visa.title,
       visaCountry: visa.country,
+      agencyFee: visa.agencyFee,
       assignedOfficer,
-      status: 'Under Specialist Review',
+      status: 'Under Free Specialist Review',
+      decision: 'pending', // 'pending' | 'approved' | 'rejected'
+      decisionAt: null,
+      decisionDetails: null,
+      paymentStatus: 'not_due_yet', // 'not_due_yet' | 'awaiting_payment' | 'paid'
+      paymentReceipt: null,
       stage: 2,
       submittedAt: new Date().toISOString(),
-      estimatedReviewTime: '24–48 Business Hours',
-      paymentReceipt: intent.receipt,
+      estimatedReviewTime: '24–48 Business Hours (Free)',
       employerDistribution: (visa.id === 'germany-ausbildung-2026' && ausbildungDispatch) ? {
         trade: ausbildungDispatch.trade,
         germanLevel: ausbildungDispatch.germanLevel,
@@ -1005,59 +1331,212 @@ app.post('/api/applications', (req, res) => {
         portalsSynced: ['Make it in Germany', 'Bundesagentur für Arbeit', 'IHK Lehrstellenbörse', 'Ausbildung.de'],
         employerTargets: visa.partnerEmployers,
         consentAuthorized: true,
-        dispatchStatus: 'Queued for Partner Company & IHK/HWK HR Submission'
+        dispatchStatus: 'Queued Pending Free Specialist Approval'
       } : null,
       documents: savedDocuments,
       timeline: [
         {
-          title: 'Payment Authorized & Documents Uploaded',
-          description: `${intent.receipt.cardBrand} •••• ${intent.receipt.last4} ($${intent.receipt.amountPaid} USD) settled and ${savedDocuments.length} document(s) encrypted.`,
+          title: 'Free Assessment Dossier Received',
+          description: `${savedDocuments.length} document(s) encrypted and submitted with $0.00 upfront fee.`,
           completed: true,
           timestamp: new Date().toLocaleString()
         },
         {
-          title: 'Assigned Case Officer Verification',
-          description: `Under review by ${assignedOfficer}. Checking credential equivalence and compliance.`,
+          title: 'Specialist Eligibility & Document Review',
+          description: `Assigned to ${assignedOfficer}. We verify your documents free of charge before any processing fee is requested.`,
           completed: false,
           active: true,
-          timestamp: 'In Progress (Est. 24–48 hrs)'
+          timestamp: 'In Progress (24–48 hrs)'
         },
         {
-          title: 'Employer / Sponsor / Consular Filing',
-          description: `Preparation of official ${visa.country} submission packet and appointment booking.`,
+          title: 'Decision & Next-Step Payment Gate',
+          description: 'If approved, you unlock fee payment to begin official employer/consular filing. If refused, full embassy-style reasons are provided.',
           completed: false,
           active: false,
-          timestamp: 'Pending Verification'
+          timestamp: 'Pending Review'
         },
         {
-          title: 'Final Visa Issuance & Relocation Briefing',
-          description: 'Approval notification, travel coordination, and arrival settlement checklist.',
+          title: 'Official Consular / Employer Progression',
+          description: `Preparation of official ${visa.country} submission packet and appointment coordination.`,
           completed: false,
           active: false,
-          timestamp: 'Pending'
+          timestamp: 'Pending Approval & Fee'
         }
       ]
     };
 
     APPLICATIONS_DB.set(trackingId, applicationRecord);
 
-    res.status(201).json({
-      success: true,
-      application: applicationRecord
-    });
+    setTimeout(() => {
+      res.status(201).json({
+        success: true,
+        application: applicationRecord
+      });
+    }, 550);
   } catch (err) {
     console.error('Application submission error:', err);
     res.status(500).json({
       success: false,
-      message: 'Failed to finalize submission. Please try again.'
+      message: 'Failed to submit dossier. Please try again.'
     });
   }
+});
+
+// ============================================================================
+// STAFF ADMIN PANEL API ROUTES
+// ============================================================================
+function requireAdmin(req, res, next) {
+  const pass = req.headers['x-admin-passcode'];
+  if (pass !== ADMIN_PASSCODE) {
+    return res.status(401).json({ success: false, message: 'Invalid staff access passcode.' });
+  }
+  next();
+}
+
+app.post('/api/admin/login', (req, res) => {
+  const { passcode } = req.body || {};
+  if (passcode !== ADMIN_PASSCODE) {
+    return res.status(401).json({ success: false, message: 'Incorrect staff passcode.' });
+  }
+  res.json({ success: true, message: 'Staff session authorized.' });
+});
+
+app.get('/api/admin/applications', requireAdmin, (req, res) => {
+  enforcePaymentDeadlines();
+  const list = Array.from(APPLICATIONS_DB.values()).sort(
+    (a, b) => new Date(b.submittedAt) - new Date(a.submittedAt)
+  );
+  const stats = {
+    total: list.length,
+    pending: list.filter((a) => a.decision === 'pending').length,
+    approvedAwaitingPay: list.filter((a) => a.decision === 'approved' && a.paymentStatus !== 'paid').length,
+    rejected: list.filter((a) => a.decision === 'rejected').length,
+    paidActive: list.filter((a) => a.paymentStatus === 'paid').length
+  };
+  res.json({ success: true, applications: list, stats });
+});
+
+app.post('/api/admin/applications/:trackingId/decision', requireAdmin, (req, res) => {
+  const id = (req.params.trackingId || '').trim().toUpperCase();
+  const appRecord = APPLICATIONS_DB.get(id);
+
+  if (!appRecord) {
+    return res.status(404).json({ success: false, message: 'Application dossier not found.' });
+  }
+
+  const { decision, officerNotes, refusalReasons, canReapply, reviewerName, paymentWindowMinutes } = req.body || {};
+  if (decision !== 'approved' && decision !== 'rejected') {
+    return res.status(400).json({ success: false, message: 'Decision must be "approved" or "rejected".' });
+  }
+
+  const reviewedBy = (reviewerName || appRecord.assignedOfficer).trim();
+  appRecord.decision = decision;
+  appRecord.decisionAt = new Date().toISOString();
+
+if (decision === 'approved') {
+    const windowMinutes = Math.max(1, Number(paymentWindowMinutes) || 2880); // Default 48 hours (2880 mins)
+    const deadlineIso = new Date(Date.now() + windowMinutes * 60 * 1000).toISOString();
+    appRecord.status = 'Approved — Awaiting Processing Fee';
+    appRecord.paymentStatus = 'awaiting_payment';
+    appRecord.paymentDeadline = deadlineIso;
+    appRecord.paymentWindowMinutes = windowMinutes;
+    appRecord.stage = 3;
+    appRecord.decisionDetails = {
+      code: `APR-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
+      reviewedBy,
+      notes: officerNotes || 'All uploaded documents and eligibility criteria have been verified and approved by our review team. Please settle your processing fee to advance your application to official filing.',
+      refusalReasons: [],
+      canReapply: true
+    };
+    appRecord.documents = appRecord.documents.map((d) => ({
+      ...d,
+      status: 'Approved by Review Specialist'
+    }));
+    if (appRecord.employerDistribution) {
+      appRecord.employerDistribution.dispatchStatus = 'Approved — Ready for Dispatch Upon Fee Settlement';
+    }
+    appRecord.timeline = [
+      appRecord.timeline[0],
+      {
+        title: 'Specialist Review Completed — Approved',
+        description: `Approved by ${reviewedBy}. ${appRecord.decisionDetails.notes}`,
+        completed: true,
+        active: false,
+        timestamp: new Date().toLocaleString()
+      },
+{
+        title: 'Next Step: Pay Before Deadline Timer Expires',
+        description: `To progress your approved dossier to official ${appRecord.visaCountry} filing, complete fee payment before ${new Date(deadlineIso).toLocaleString()} or the case will automatically close.`,
+        completed: false,
+        active: true,
+        timestamp: `Due by ${new Date(deadlineIso).toLocaleString()}`
+      },
+      {
+        title: 'Official Consular / Employer Progression',
+        description: `Formal submission and appointment coordination for ${appRecord.visaCountry}.`,
+        completed: false,
+        active: false,
+        timestamp: 'Awaiting Fee Payment'
+      }
+    ];
+  } else {
+    const reasonsList = Array.isArray(refusalReasons) && refusalReasons.length > 0
+      ? refusalReasons
+      : ['Submitted documentation did not meet minimum program requirements'];
+
+    appRecord.status = 'Decision: Refused';
+    appRecord.paymentStatus = 'not_required';
+    appRecord.stage = 2;
+    appRecord.decisionDetails = {
+      code: `REF-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
+      reviewedBy,
+      notes: officerNotes || 'After careful evaluation of your submitted dossier, our review team is unable to approve this application for progression at this time. Please review the documented refusal grounds above before re-applying.',
+      refusalReasons: reasonsList,
+      canReapply: canReapply !== false
+    };
+    appRecord.documents = appRecord.documents.map((d) => ({
+      ...d,
+      status: 'Reviewed — Refusal Notice Issued'
+    }));
+    appRecord.timeline = [
+      appRecord.timeline[0],
+      {
+        title: 'Specialist Review Completed — Refusal Notice Issued',
+        description: `Decision Ref ${appRecord.decisionDetails.code} issued by ${reviewedBy}. No processing fee was charged.`,
+        completed: true,
+        active: false,
+        timestamp: new Date().toLocaleString()
+      }
+    ];
+  }
+
+  APPLICATIONS_DB.set(id, appRecord);
+  res.json({ success: true, application: appRecord });
+});
+
+app.post('/api/applications/my-cases', (req, res) => {
+  enforcePaymentDeadlines();
+  const { trackingIds, email } = req.body || {};
+  const idSet = new Set(
+    Array.isArray(trackingIds) ? trackingIds.map((id) => String(id).trim().toUpperCase()) : []
+  );
+  const cleanEmail = (email || '').trim().toLowerCase();
+
+  const matched = Array.from(APPLICATIONS_DB.values())
+    .filter((app) => {
+      const byId = idSet.has(app.trackingId);
+      const byEmail = cleanEmail && (app.email || '').toLowerCase() === cleanEmail;
+      return byId || byEmail;
+    })
+    .sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+
+  res.json({ success: true, applications: matched });
 });
 
 app.get('/api/applications/:trackingId', (req, res) => {
   const id = (req.params.trackingId || '').trim().toUpperCase();
   const record = APPLICATIONS_DB.get(id);
-
+  enforcePaymentDeadlines(record);
   if (!record) {
     return res.status(404).json({
       success: false,
